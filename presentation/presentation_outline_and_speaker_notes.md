@@ -1,6 +1,6 @@
 # Final Presentation Outline & Speaker Notes (12-Minute Deck)
 
-1. **Slide 1 — Title & Team:** Formula 1 Performance Analytics (`2015–2026`), FORE School of Management PGDM-BDA, 5 group members & roll numbers.
+1. **Slide 1 — Title & Team:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis (`2015–2026`), FORE School of Management PGDM-BDA, 5 group members & roll numbers.
 2. **Slide 2 — Why F1 & F1DB (`2015–2026`):** Structured multi-entity domain; F1DB `v2026.23.0` (CC BY 4.0); starts in 2015 (Max Verstappen's debut, 256 Grands Prix).
 3. **Slide 3 — Data Quality & Null Preservation:** 47 raw CSVs → 9 core collections (`27,848` docs); 0 duplicates, 0 orphans; structural nulls preserved; pit-lane elapsed time vs. stationary time explained.
 4. **Slide 4 — MongoDB Architecture & Indexing:** 9 referenced collections (`f1_analytics_2015_2026`), 10 unique + 7 supporting indexes, single-field & two-field `$lookup` (`raceId` + `driverId`).
