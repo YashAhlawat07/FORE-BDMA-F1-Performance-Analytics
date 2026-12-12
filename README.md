@@ -1,6 +1,6 @@
 # FORE-BDMA-F1-Performance-Analytics
 
-**Project Title:** Formula 1 Performance Analytics: Driver, Constructor and Race Strategy Analysis  
+**Project Title:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis  
 **Programme:** PGDM – Big Data Analytics (BDMA), FORE School of Management, New Delhi  
 **Technology:** MongoDB Community Server 8.0.4 · MongoDB Compass · Python 3.12 (supporting scripts & charts)  
 **Dataset:** [F1DB — Formula 1 Database](https://github.com/f1db/f1db) (`v2026.23.0`, CC BY 4.0)  
@@ -28,6 +28,7 @@
 2. **BP2 — Constructor Competitiveness & Team Performance:** Team points, wins, podiums, `pointsPerRace`, points-scoring entry %, era shifts, and driver contributions.
 3. **BP3 — Qualifying-to-Race Conversion & Race Execution:** Two-field `$lookup` (`raceId` + `driverId`) comparing qualifying, grid slot, and race finish (`positionsGained`).
 4. **BP4 — Pit-Stop Operational Efficiency & Consistency:** Primary comparison on `timeMillis <= 60000` using **median** pit-lane elapsed time + all-record sensitivity comparison (`9,117` stops retained).
+5. **BP5 — Circuit Characteristics & Race Outcomes:** Compare circuit type, course length and turn count with driver race outcomes, non-classified entries and grid-to-finish position changes (a proxy, not a direct overtaking count).
 
 ---
 
@@ -62,7 +63,7 @@
 - `requirements/` — Course requirements, scope, business problems, checklist, team roles.
 - `documentation/` — Complete Phase 1, Phase 2, Phase 3 reports, draft final report, and Viva guide.
 - `database/` — Schema design, indexes, `$lookup` validation, and MongoDB Compass instructions.
-- `queries/` & `outputs/` — 16 MongoDB aggregation pipelines and their verified JSON outputs.
+- `queries/` & `outputs/` — 16 executed MongoDB aggregation pipelines and verified JSON outputs for BP1–BP4; BP5 query specifications are being added separately pending local execution.
 - `visualisations/charts/` — 6 analytical charts generated from MongoDB outputs.
 - `scripts/` — Reproducible filtering, import/indexing, aggregation, and chart scripts.
 - `presentation/` — Slide deck outline and speaker notes for final submission.
