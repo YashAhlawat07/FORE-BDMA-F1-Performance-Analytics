@@ -58,12 +58,12 @@
 
 ---
 
-## 5. Repository Structure & Reproducibility
+**BP5 implementation status:** The fifth business problem has been added to the project scope. Four Compass-ready, read-only aggregation pipelines and validation guidance are documented in `documentation/phase-4/business_problem_5_circuit_analysis.md`. BP5 has **not yet been executed** against the local MongoDB instance; no BP5 findings, JSON exports or charts are claimed as complete.\n\n## 5. Repository Structure & Reproducibility
 
 - `requirements/` — Course requirements, scope, business problems, checklist, team roles.
 - `documentation/` — Complete Phase 1, Phase 2, Phase 3 reports, draft final report, and Viva guide.
 - `database/` — Schema design, indexes, `$lookup` validation, and MongoDB Compass instructions.
-- `queries/` & `outputs/` — 16 executed MongoDB aggregation pipelines and verified JSON outputs for BP1–BP4; BP5 query specifications are being added separately pending local execution.
+- `queries/` & `outputs/` — 16 executed MongoDB aggregation pipelines and verified JSON outputs for BP1–BP4; BP5 Compass query specifications are documented separately pending local execution.
 - `visualisations/charts/` — 6 analytical charts generated from MongoDB outputs.
 - `scripts/` — Reproducible filtering, import/indexing, aggregation, and chart scripts.
 - `presentation/` — Slide deck outline and speaker notes for final submission.
