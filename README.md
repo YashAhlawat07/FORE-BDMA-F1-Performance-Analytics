@@ -4,13 +4,11 @@
 **Programme:** PGDM – Big Data Analytics (BDMA), FORE School of Management, New Delhi  
 **Technology:** MongoDB Community Server 8.0.4 · MongoDB Compass · Python 3.12 (supporting scripts & charts)  
 **Dataset:** [F1DB — Formula 1 Database](https://github.com/f1db/f1db) (`v2026.23.0`, CC BY 4.0)  
-**Analytical Period:** **2015–2026 inclusive** (256 Grands Prix; starting with Max Verstappen's 2015 F1 debut)
+**Analytical Period:** **2015–2026 inclusive** (256 Grands Prix)
 
 ---
 
 ## 1. Group Members & Proposed Responsibilities
-
-> *Note: Responsibilities below are the **proposed** team plan for group coordination and viva readiness. Members may update this table and log actual contributions in `requirements/team_members_and_responsibilities.md`.*
 
 | Name | Roll Number | Proposed Responsibility |
 |---|---|---|
