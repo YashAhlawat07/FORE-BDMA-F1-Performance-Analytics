@@ -1,11 +1,11 @@
 # Final Project Report (Draft for Group Review)
 
-> **Status:** Prepared for group review and formatting prior to LMS submission. Do not treat as submitted. All metrics are sourced from executed MongoDB queries on `f1_analytics_2015_2026`.
+> **Status:** Draft for group review. BP5 query specification is prepared, but its local execution, outputs and charts are pending. Do not treat as final or submitted. All metrics are sourced from executed MongoDB queries on `f1_analytics_2015_2026`.
 
 ---
 
 ## 1. Cover Page
-- **Title:** Formula 1 Performance Analytics: Driver, Constructor and Race Strategy Analysis
+- **Title:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis
 - **Institution:** FORE School of Management, New Delhi
 - **Programme:** PGDM – Big Data Analytics (Big Data Management & Analytics)
 - **Technology:** MongoDB Community Server 8.0.4 & MongoDB Compass
@@ -15,14 +15,14 @@
 - Yash Ahlawat (`075054`) · Bhanu Priya (`065019`) · Saahil Srivastava (`075038`) · Shreya Khandelwal (`075044`) · Arpit Ganotra (`075012`)
 
 ## 3. Executive Summary
-Using 256 Formula 1 Grands Prix (`2015–2026`, `27,848` MongoDB documents across 9 collections), this project evaluates driver consistency, constructor competitiveness, qualifying-to-race conversion, and pit-stop operational efficiency. Key findings show reliability and top-10 consistency drive cumulative driver points (Hamilton `3,725.5` pts vs. Verstappen `76` wins), dual-car scoring frequency stabilises constructor standings (Mercedes `88.5%`, Ferrari `81.4%`), P1–P2 grid slots capture `78.7%` of all wins, and median pit-lane time (`<= 60s`) is essential to avoid 4x–6x red-flag mean distortion.
+Using 256 Formula 1 Grands Prix (`2015–2026`, `27,848` MongoDB documents across 9 collections), this project evaluates driver consistency, constructor competitiveness, qualifying-to-race conversion, pit-stop operational efficiency, and circuit characteristics. Key findings show reliability and top-10 consistency drive cumulative driver points (Hamilton `3,725.5` pts vs. Verstappen `76` wins), dual-car scoring frequency stabilises constructor standings (Mercedes `88.5%`, Ferrari `81.4%`), P1–P2 grid slots capture `78.7%` of all wins, and median pit-lane time (`<= 60s`) is essential to avoid 4x–6x red-flag mean distortion.
 
 ## 4. Introduction & 5. Business Context
 Formula 1 teams generate structured race, qualifying, pit-stop, and championship data across every Grand Prix weekend. Translating these multi-table records into actionable team-management insights requires a clean relational-to-document model in MongoDB.
 
 ## 6. Problem Statement & 7. Project Objectives
 **Central Problem:** How can F1 teams use historical race, driver, constructor, qualifying, and pit-stop data (`2015–2026`) to evaluate performance, identify operational weaknesses, and improve future race preparation?  
-**Objectives:** (1) Audit & filter F1DB `2015–2026`; (2) Build & index `f1_analytics_2015_2026` in MongoDB; (3) Execute aggregation pipelines & visualisations for BP1–BP4.
+**Objectives:** (1) Audit & filter F1DB `2015–2026`; (2) Build & index `f1_analytics_2015_2026` in MongoDB; (3) Execute aggregation pipelines & visualisations for BP1–BP5.
 
 ## 8. Dataset Source & Description & 9. Analytical Scope
 - **Source:** F1DB `v2026.23.0` (47 CSVs, 1950–2026, CC BY 4.0).
@@ -45,14 +45,15 @@ Formula 1 teams generate structured race, qualifying, pit-stop, and championship
 ## 15. MongoDB Implementation
 - Database `f1_analytics_2015_2026` implemented on MongoDB 8.0.4 with verified BSON types (`int`, `double`, `bool`, `string`, `null`) and Compass inspection guide (`database/compass_instructions/mongodb_compass_steps.md`).
 
-## 16. Four Business Problem Analyses & 17. Query Outputs
+## 16. Five Business Problem Analyses & 17. Query Outputs
 - **BP1:** `documentation/phase-3/business_problem_1_driver_analysis.md`
 - **BP2:** `documentation/phase-3/business_problem_2_constructor_analysis.md`
 - **BP3:** `documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
 - **BP4:** `documentation/phase-3/business_problem_4_pit_stop_analysis.md`
+- **BP5:** `documentation/phase-4/business_problem_5_circuit_analysis.md` (analysis specification and Compass pipelines prepared; local execution and evidence pending).
 
 ## 18. Visualisations
-- Six charts in `visualisations/charts/` linked directly to `outputs/*/*.json`.
+- Six existing charts in `visualisations/charts/` linked directly to `outputs/*/*.json` for BP1–BP4. BP5 charts are pending local query execution and validation.
 
 ## 19. Business Insights & 20. Recommendations
 - Consolidated in `documentation/phase-3/business_insights_and_recommendations.md`.
