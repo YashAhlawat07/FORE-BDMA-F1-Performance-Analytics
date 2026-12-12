@@ -1,0 +1,220 @@
+{
+  "query_id": "BP1_Q1_driver_leaderboard",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$driverId",
+        "entries": {
+          "$sum": 1
+        },
+        "starts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "classifiedFinishes": {
+          "$sum": {
+            "$cond": [
+              {
+                "$ne": [
+                  "$positionNumber",
+                  null
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnfCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNF"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnsCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNS"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dsqCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DSQ"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "ncCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "NC"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "totalGPPoints": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "driverId": "$_id",
+        "driverName": "$driver.name",
+        "entries": 1,
+        "starts": 1,
+        "classifiedFinishes": 1,
+        "dnfCount": 1,
+        "dnsCount": 1,
+        "dsqCount": 1,
+        "ncCount": 1,
+        "wins": 1,
+        "podiums": 1,
+        "totalGPPoints": {
+          "$round": [
+            "$totalGPPoints",
+            1
+          ]
+        },
+        "pointsPerStart": {
+          "$round": [
+            {
+              "$cond": [
+                {
+                  "$gt": [
+                    "$starts",
+                    0
+                  ]
+                },
+                {
+                  "$divide": [
+                    "$totalGPPoints",
+                    "$starts"
+                  ]
+                },
+                0
+              ]
+            },
+            2
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalGPPoints": -1,
+        "wins": -1
+      }
+    },
+    {
+      "$limit": 20
+    }
+  ]
+}

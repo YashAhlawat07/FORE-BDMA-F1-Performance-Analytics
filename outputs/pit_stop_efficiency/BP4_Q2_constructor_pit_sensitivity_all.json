@@ -1,0 +1,236 @@
+{
+  "query_id": "BP4_Q2_constructor_pit_sensitivity_all",
+  "result_count": 23,
+  "results": [
+    {
+      "totalStops": 78,
+      "gt60sCount": 6,
+      "constructorId": "rb",
+      "constructorName": "RB",
+      "gt60sPct": 7.69,
+      "allMedianSec": 23.415,
+      "allMeanSec": 141.46,
+      "allMaxSec": 2385.823
+    },
+    {
+      "totalStops": 918,
+      "gt60sCount": 54,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "gt60sPct": 5.88,
+      "allMedianSec": 23.415,
+      "allMeanSec": 104.808,
+      "allMaxSec": 3046.888
+    },
+    {
+      "totalStops": 921,
+      "gt60sCount": 48,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "gt60sPct": 5.21,
+      "allMedianSec": 23.477,
+      "allMeanSec": 100.773,
+      "allMaxSec": 3037.323
+    },
+    {
+      "totalStops": 876,
+      "gt60sCount": 45,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "gt60sPct": 5.14,
+      "allMedianSec": 23.575,
+      "allMeanSec": 99.056,
+      "allMaxSec": 3036.36
+    },
+    {
+      "totalStops": 134,
+      "gt60sCount": 2,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "gt60sPct": 1.49,
+      "allMedianSec": 23.662,
+      "allMeanSec": 50.975,
+      "allMaxSec": 1842.62
+    },
+    {
+      "totalStops": 160,
+      "gt60sCount": 9,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "gt60sPct": 5.62,
+      "allMedianSec": 23.715,
+      "allMeanSec": 91.102,
+      "allMaxSec": 2394.053
+    },
+    {
+      "totalStops": 118,
+      "gt60sCount": 7,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "gt60sPct": 5.93,
+      "allMedianSec": 23.73,
+      "allMeanSec": 104.669,
+      "allMaxSec": 1524.989
+    },
+    {
+      "totalStops": 897,
+      "gt60sCount": 56,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "gt60sPct": 6.24,
+      "allMedianSec": 23.81,
+      "allMeanSec": 110.559,
+      "allMaxSec": 3063.314
+    },
+    {
+      "totalStops": 451,
+      "gt60sCount": 34,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "gt60sPct": 7.54,
+      "allMedianSec": 23.945,
+      "allMeanSec": 136.306,
+      "allMaxSec": 3055.7
+    },
+    {
+      "totalStops": 936,
+      "gt60sCount": 43,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "gt60sPct": 4.59,
+      "allMedianSec": 23.983,
+      "allMeanSec": 88.137,
+      "allMaxSec": 3051.904
+    },
+    {
+      "totalStops": 481,
+      "gt60sCount": 39,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "gt60sPct": 8.11,
+      "allMedianSec": 24.012,
+      "allMeanSec": 136.657,
+      "allMaxSec": 3069.017
+    },
+    {
+      "totalStops": 348,
+      "gt60sCount": 11,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "gt60sPct": 3.16,
+      "allMedianSec": 24.026,
+      "allMeanSec": 58.033,
+      "allMaxSec": 2011.266
+    },
+    {
+      "totalStops": 312,
+      "gt60sCount": 13,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "gt60sPct": 4.17,
+      "allMedianSec": 24.03,
+      "allMeanSec": 74.935,
+      "allMaxSec": 2008.979
+    },
+    {
+      "totalStops": 290,
+      "gt60sCount": 10,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "gt60sPct": 3.45,
+      "allMedianSec": 24.03,
+      "allMeanSec": 72.209,
+      "allMaxSec": 2008.504
+    },
+    {
+      "totalStops": 322,
+      "gt60sCount": 37,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "gt60sPct": 11.49,
+      "allMedianSec": 24.135,
+      "allMeanSec": 181.162,
+      "allMaxSec": 3048.95
+    },
+    {
+      "totalStops": 66,
+      "gt60sCount": 1,
+      "constructorId": "lotus-f1",
+      "constructorName": "Lotus",
+      "gt60sPct": 1.52,
+      "allMedianSec": 24.292,
+      "allMeanSec": 26.601,
+      "allMaxSec": 107.394
+    },
+    {
+      "totalStops": 76,
+      "gt60sCount": 4,
+      "constructorId": "audi",
+      "constructorName": "Audi",
+      "gt60sPct": 5.26,
+      "allMedianSec": 24.375,
+      "allMeanSec": 74.474,
+      "allMaxSec": 1844.112
+    },
+    {
+      "totalStops": 828,
+      "gt60sCount": 40,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "gt60sPct": 4.83,
+      "allMedianSec": 24.4,
+      "allMeanSec": 93.236,
+      "allMaxSec": 3065.174
+    },
+    {
+      "totalStops": 380,
+      "gt60sCount": 37,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "gt60sPct": 9.74,
+      "allMedianSec": 24.544,
+      "allMeanSec": 148.318,
+      "allMaxSec": 3055.732
+    },
+    {
+      "totalStops": 297,
+      "gt60sCount": 9,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "gt60sPct": 3.03,
+      "allMedianSec": 24.775,
+      "allMeanSec": 59.367,
+      "allMaxSec": 2008.206
+    },
+    {
+      "totalStops": 88,
+      "gt60sCount": 7,
+      "constructorId": "manor",
+      "constructorName": "Manor",
+      "gt60sPct": 7.95,
+      "allMedianSec": 25.419,
+      "allMeanSec": 128.212,
+      "allMaxSec": 2009.052
+    },
+    {
+      "totalStops": 68,
+      "gt60sCount": 0,
+      "constructorId": "marussia",
+      "constructorName": "Marussia",
+      "gt60sPct": 0.0,
+      "allMedianSec": 25.547,
+      "allMeanSec": 26.843,
+      "allMaxSec": 48.861
+    },
+    {
+      "totalStops": 72,
+      "gt60sCount": 2,
+      "constructorId": "cadillac",
+      "constructorName": "Cadillac",
+      "gt60sPct": 2.78,
+      "allMedianSec": 26.005,
+      "allMeanSec": 76.975,
+      "allMaxSec": 1842.569
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "query_id": "BP3_Q1_driver_conversion_min50",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "positionNumber": {
+          "$ne": null
+        },
+        "gridPositionNumber": {
+          "$ne": null
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "qualifying_results",
+        "let": {
+          "rId": "$raceId",
+          "dId": "$driverId"
+        },
+        "pipeline": [
+          {
+            "$match": {
+              "$expr": {
+                "$and": [
+                  {
+                    "$eq": [
+                      "$raceId",
+                      "$$rId"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$driverId",
+                      "$$dId"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 0,
+              "qualPos": "$positionNumber"
+            }
+          }
+        ],
+        "as": "qual"
+      }
+    },
+    {
+      "$unwind": {
+        "path": "$qual",
+        "preserveNullAndEmptyArrays": true
+      }
+    },
+    {
+      "$addFields": {
+        "calcGained": {
+          "$subtract": [
+            "$gridPositionNumber",
+            "$positionNumber"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$driverId",
+        "classifiedStarts": {
+          "$sum": 1
+        },
+        "avgQualPos": {
+          "$avg": "$qual.qualPos"
+        },
+        "avgGridPos": {
+          "$avg": "$gridPositionNumber"
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        },
+        "avgPositionsGained": {
+          "$avg": "$calcGained"
+        },
+        "racesGained": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "racesLost": {
+          "$sum": {
+            "$cond": [
+              {
+                "$lt": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "racesSame": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$match": {
+        "classifiedStarts": {
+          "$gte": 50
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "driverId": "$_id",
+        "driverName": "$driver.name",
+        "classifiedStarts": 1,
+        "avgQualPos": {
+          "$round": [
+            "$avgQualPos",
+            2
+          ]
+        },
+        "avgGridPos": {
+          "$round": [
+            "$avgGridPos",
+            2
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        },
+        "avgPositionsGained": {
+          "$round": [
+            "$avgPositionsGained",
+            2
+          ]
+        },
+        "racesGained": 1,
+        "racesLost": 1,
+        "racesSame": 1
+      }
+    },
+    {
+      "$sort": {
+        "avgPositionsGained": -1
+      }
+    }
+  ]
+}

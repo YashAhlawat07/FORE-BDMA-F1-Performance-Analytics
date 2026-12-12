@@ -1,0 +1,70 @@
+# Final Project Report (Draft for Group Review)
+
+> **Status:** Prepared for group review and formatting prior to LMS submission. Do not treat as submitted. All metrics are sourced from executed MongoDB queries on `f1_analytics_2015_2026`.
+
+---
+
+## 1. Cover Page
+- **Title:** Formula 1 Performance Analytics: Driver, Constructor and Race Strategy Analysis
+- **Institution:** FORE School of Management, New Delhi
+- **Programme:** PGDM – Big Data Analytics (Big Data Management & Analytics)
+- **Technology:** MongoDB Community Server 8.0.4 & MongoDB Compass
+- **Dataset:** F1DB `v2026.23.0` (`2015–2026` inclusive, CC BY 4.0)
+
+## 2. Group Member Details
+- Yash Ahlawat (`075054`) · Bhanu Priya (`065019`) · Saahil Srivastava (`075038`) · Shreya Khandelwal (`075044`) · Arpit Ganotra (`075012`)
+
+## 3. Executive Summary
+Using 256 Formula 1 Grands Prix (`2015–2026`, `27,848` MongoDB documents across 9 collections), this project evaluates driver consistency, constructor competitiveness, qualifying-to-race conversion, and pit-stop operational efficiency. Key findings show reliability and top-10 consistency drive cumulative driver points (Hamilton `3,725.5` pts vs. Verstappen `76` wins), dual-car scoring frequency stabilises constructor standings (Mercedes `88.5%`, Ferrari `81.4%`), P1–P2 grid slots capture `78.7%` of all wins, and median pit-lane time (`<= 60s`) is essential to avoid 4x–6x red-flag mean distortion.
+
+## 4. Introduction & 5. Business Context
+Formula 1 teams generate structured race, qualifying, pit-stop, and championship data across every Grand Prix weekend. Translating these multi-table records into actionable team-management insights requires a clean relational-to-document model in MongoDB.
+
+## 6. Problem Statement & 7. Project Objectives
+**Central Problem:** How can F1 teams use historical race, driver, constructor, qualifying, and pit-stop data (`2015–2026`) to evaluate performance, identify operational weaknesses, and improve future race preparation?  
+**Objectives:** (1) Audit & filter F1DB `2015–2026`; (2) Build & index `f1_analytics_2015_2026` in MongoDB; (3) Execute aggregation pipelines & visualisations for BP1–BP4.
+
+## 8. Dataset Source & Description & 9. Analytical Scope
+- **Source:** F1DB `v2026.23.0` (47 CSVs, 1950–2026, CC BY 4.0).
+- **Scope:** `2015–2026` inclusive (`256` races), starting with Max Verstappen's 2015 debut.
+
+## 10. Data-Quality Assessment
+- 0 exact duplicates, 0 orphan foreign keys across 22 checks, 100% unique candidate keys.
+- Structural `null`s preserved (`778` null `positionNumber` for DNF/DNS/DSQ/NC; `2,647` null `points`; `1,376` null `q2Millis`; `2,697` null `q3Millis`).
+- `pit_stops.timeMillis` identified as total pit-lane elapsed time (median `23.95s`, max `3,069.017s` at 2022 British GP red flag).
+- Full details: `documentation/phase-1/data-audit/data_quality_report.md`.
+
+## 11. Data Dictionary
+- Complete 9-collection field-level dictionary: `documentation/phase-1/data-dictionary/data_dictionary.md`.
+
+## 12. MongoDB Database Design, 13. Relationships & 14. Indexing Strategy
+- **9 Referenced Collections:** `drivers` (59), `constructors` (23), `circuits` (33), `races` (256), `race_results` (5,207), `qualifying_results` (5,190), `pit_stops` (9,117), `driver_standings` (5,364), `constructor_standings` (2,599).
+- **Indexes:** 10 unique indexes + 7 supporting non-unique indexes (`database/indexes/indexing_report.md`).
+- **Relationships:** Validated via 14 `$lookup` checks (`0` orphans) plus two-field compound `$lookup` (`raceId` + `driverId`).
+
+## 15. MongoDB Implementation
+- Database `f1_analytics_2015_2026` implemented on MongoDB 8.0.4 with verified BSON types (`int`, `double`, `bool`, `string`, `null`) and Compass inspection guide (`database/compass_instructions/mongodb_compass_steps.md`).
+
+## 16. Four Business Problem Analyses & 17. Query Outputs
+- **BP1:** `documentation/phase-3/business_problem_1_driver_analysis.md`
+- **BP2:** `documentation/phase-3/business_problem_2_constructor_analysis.md`
+- **BP3:** `documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
+- **BP4:** `documentation/phase-3/business_problem_4_pit_stop_analysis.md`
+
+## 18. Visualisations
+- Six charts in `visualisations/charts/` linked directly to `outputs/*/*.json`.
+
+## 19. Business Insights & 20. Recommendations
+- Consolidated in `documentation/phase-3/business_insights_and_recommendations.md`.
+
+## 21. Limitations
+- Calendar length variation (`17–24` races), `2019–2024` fastest-lap point, 2021 Belgian GP half-points, Sprint points in standings, constructor rebrandings, and pit-lane vs. stationary time (`documentation/phase-3/data_limitations_and_analytical_caveats.md`).
+
+## 22. Conclusion
+A properly indexed 9-collection MongoDB database enables reproducible, beginner-friendly `$lookup` and aggregation analytics across 12 Formula 1 seasons while preserving raw data integrity.
+
+## 23. References & Attribution
+- F1DB `v2026.23.0`: https://github.com/f1db/f1db (CC BY 4.0).
+
+## 24. Appendices (MongoDB Queries)
+- All 16 pipelines and verified outputs: `documentation/phase-3/mongodb_aggregation_query_library.md` and `queries/`.

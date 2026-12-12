@@ -1,0 +1,186 @@
+{
+  "query_id": "BP4_Q4_driver_pit_top_teams_le60s",
+  "result_count": 20,
+  "results": [
+    {
+      "stopCount": 135,
+      "constructorId": "ferrari",
+      "driverId": "carlos-sainz-jr",
+      "driverName": "Carlos Sainz Jr.",
+      "medianSec": 23.089,
+      "meanSec": 24.156,
+      "stdDevSec": 4.484
+    },
+    {
+      "stopCount": 78,
+      "constructorId": "ferrari",
+      "driverId": "lewis-hamilton",
+      "driverName": "Lewis Hamilton",
+      "medianSec": 23.342,
+      "meanSec": 24.169,
+      "stdDevSec": 4.417
+    },
+    {
+      "stopCount": 283,
+      "constructorId": "ferrari",
+      "driverId": "charles-leclerc",
+      "driverName": "Charles Leclerc",
+      "medianSec": 23.346,
+      "meanSec": 24.171,
+      "stdDevSec": 4.269
+    },
+    {
+      "stopCount": 201,
+      "constructorId": "ferrari",
+      "driverId": "sebastian-vettel",
+      "driverName": "Sebastian Vettel",
+      "medianSec": 23.474,
+      "meanSec": 24.387,
+      "stdDevSec": 4.015
+    },
+    {
+      "stopCount": 133,
+      "constructorId": "ferrari",
+      "driverId": "kimi-raikkonen",
+      "driverName": "Kimi R\u00e4ikk\u00f6nen",
+      "medianSec": 23.575,
+      "meanSec": 24.423,
+      "stdDevSec": 4.866
+    },
+    {
+      "stopCount": 71,
+      "constructorId": "mclaren",
+      "driverId": "daniel-ricciardo",
+      "driverName": "Daniel Ricciardo",
+      "medianSec": 23.028,
+      "meanSec": 24.363,
+      "stdDevSec": 4.801
+    },
+    {
+      "stopCount": 153,
+      "constructorId": "mclaren",
+      "driverId": "oscar-piastri",
+      "driverName": "Oscar Piastri",
+      "medianSec": 23.413,
+      "meanSec": 24.423,
+      "stdDevSec": 4.695
+    },
+    {
+      "stopCount": 129,
+      "constructorId": "mclaren",
+      "driverId": "fernando-alonso",
+      "driverName": "Fernando Alonso",
+      "medianSec": 23.526,
+      "meanSec": 24.299,
+      "stdDevSec": 5.129
+    },
+    {
+      "stopCount": 289,
+      "constructorId": "mclaren",
+      "driverId": "lando-norris",
+      "driverName": "Lando Norris",
+      "medianSec": 23.57,
+      "meanSec": 24.57,
+      "stdDevSec": 4.717
+    },
+    {
+      "stopCount": 54,
+      "constructorId": "mclaren",
+      "driverId": "carlos-sainz-jr",
+      "driverName": "Carlos Sainz Jr.",
+      "medianSec": 23.827,
+      "meanSec": 26.092,
+      "stdDevSec": 7.033
+    },
+    {
+      "stopCount": 79,
+      "constructorId": "mclaren",
+      "driverId": "jenson-button",
+      "driverName": "Jenson Button",
+      "medianSec": 23.936,
+      "meanSec": 24.265,
+      "stdDevSec": 4.081
+    },
+    {
+      "stopCount": 66,
+      "constructorId": "mclaren",
+      "driverId": "stoffel-vandoorne",
+      "driverName": "Stoffel Vandoorne",
+      "medianSec": 24.065,
+      "meanSec": 25.036,
+      "stdDevSec": 5.559
+    },
+    {
+      "stopCount": 352,
+      "constructorId": "mercedes",
+      "driverId": "lewis-hamilton",
+      "driverName": "Lewis Hamilton",
+      "medianSec": 23.061,
+      "meanSec": 23.781,
+      "stdDevSec": 3.834
+    },
+    {
+      "stopCount": 162,
+      "constructorId": "mercedes",
+      "driverId": "valtteri-bottas",
+      "driverName": "Valtteri Bottas",
+      "medianSec": 23.157,
+      "meanSec": 24.325,
+      "stdDevSec": 4.477
+    },
+    {
+      "stopCount": 199,
+      "constructorId": "mercedes",
+      "driverId": "george-russell",
+      "driverName": "George Russell",
+      "medianSec": 23.184,
+      "meanSec": 24.289,
+      "stdDevSec": 4.475
+    },
+    {
+      "stopCount": 74,
+      "constructorId": "mercedes",
+      "driverId": "nico-rosberg",
+      "driverName": "Nico Rosberg",
+      "medianSec": 23.241,
+      "meanSec": 23.962,
+      "stdDevSec": 3.268
+    },
+    {
+      "stopCount": 77,
+      "constructorId": "mercedes",
+      "driverId": "kimi-antonelli",
+      "driverName": "Kimi Antonelli",
+      "medianSec": 23.591,
+      "meanSec": 23.963,
+      "stdDevSec": 4.291
+    },
+    {
+      "stopCount": 167,
+      "constructorId": "red-bull",
+      "driverId": "sergio-perez",
+      "driverName": "Sergio P\u00e9rez",
+      "medianSec": 22.99,
+      "meanSec": 24.162,
+      "stdDevSec": 4.693
+    },
+    {
+      "stopCount": 382,
+      "constructorId": "red-bull",
+      "driverId": "max-verstappen",
+      "driverName": "Max Verstappen",
+      "medianSec": 23.121,
+      "meanSec": 23.858,
+      "stdDevSec": 3.857
+    },
+    {
+      "stopCount": 140,
+      "constructorId": "red-bull",
+      "driverId": "daniel-ricciardo",
+      "driverName": "Daniel Ricciardo",
+      "medianSec": 23.534,
+      "meanSec": 24.255,
+      "stdDevSec": 4.27
+    }
+  ]
+}

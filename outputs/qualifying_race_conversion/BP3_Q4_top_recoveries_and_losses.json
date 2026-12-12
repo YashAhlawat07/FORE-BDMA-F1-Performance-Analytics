@@ -1,0 +1,106 @@
+{
+  "query_id": "BP3_Q4_top_recoveries_and_losses",
+  "result_count": 10,
+  "results": [
+    {
+      "year": 2026,
+      "round": 20,
+      "positionNumber": 2,
+      "constructorId": "red-bull",
+      "gridPositionNumber": 21,
+      "raceName": "Formula 1 MSC Cruises Grande Pr\u00eamio de S\u00e3o Paulo 2026",
+      "driverName": "Max Verstappen",
+      "positionsGained": 19
+    },
+    {
+      "year": 2019,
+      "round": 11,
+      "positionNumber": 2,
+      "constructorId": "ferrari",
+      "gridPositionNumber": 20,
+      "raceName": "Formula 1 Mercedes-Benz Grosser Preis von Deutschland 2019",
+      "driverName": "Sebastian Vettel",
+      "positionsGained": 18
+    },
+    {
+      "year": 2026,
+      "round": 13,
+      "positionNumber": 1,
+      "constructorId": "mercedes",
+      "gridPositionNumber": 19,
+      "raceName": "Formula 1 Pirelli Gran Premio d'Italia 2026",
+      "driverName": "Kimi Antonelli",
+      "positionsGained": 18
+    },
+    {
+      "year": 2021,
+      "round": 15,
+      "positionNumber": 2,
+      "constructorId": "red-bull",
+      "gridPositionNumber": 20,
+      "raceName": "Formula 1 VTB Russian Grand Prix 2021",
+      "driverName": "Max Verstappen",
+      "positionsGained": 18
+    },
+    {
+      "year": 2016,
+      "round": 13,
+      "positionNumber": 3,
+      "constructorId": "mercedes",
+      "gridPositionNumber": 21,
+      "raceName": "2016 Formula 1 Belgian Grand Prix",
+      "driverName": "Lewis Hamilton",
+      "positionsGained": 18
+    },
+    {
+      "year": 2016,
+      "round": 15,
+      "positionNumber": 5,
+      "constructorId": "ferrari",
+      "gridPositionNumber": 22,
+      "raceName": "2016 Formula 1 Singapore Airlines Singapore Grand Prix",
+      "driverName": "Sebastian Vettel",
+      "positionsGained": 17
+    },
+    {
+      "year": 2019,
+      "round": 20,
+      "positionNumber": 3,
+      "constructorId": "mclaren",
+      "gridPositionNumber": 20,
+      "raceName": "Formula 1 Heineken Grande Pr\u00eamio do Brasil 2019",
+      "driverName": "Carlos Sainz Jr.",
+      "positionsGained": 17
+    },
+    {
+      "year": 2019,
+      "round": 21,
+      "positionNumber": 4,
+      "constructorId": "mercedes",
+      "gridPositionNumber": 20,
+      "raceName": "Formula 1 Etihad Airways Abu Dhabi Grand Prix 2019",
+      "driverName": "Valtteri Bottas",
+      "positionsGained": 16
+    },
+    {
+      "year": 2024,
+      "round": 21,
+      "positionNumber": 1,
+      "constructorId": "red-bull",
+      "gridPositionNumber": 17,
+      "raceName": "Formula 1 Lenovo Grande Pr\u00eamio de S\u00e3o Paulo 2024",
+      "driverName": "Max Verstappen",
+      "positionsGained": 16
+    },
+    {
+      "year": 2021,
+      "round": 14,
+      "positionNumber": 3,
+      "constructorId": "mercedes",
+      "gridPositionNumber": 19,
+      "raceName": "Formula 1 Heineken Gran Premio d'Italia 2021",
+      "driverName": "Valtteri Bottas",
+      "positionsGained": 16
+    }
+  ]
+}

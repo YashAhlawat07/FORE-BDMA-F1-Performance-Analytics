@@ -1,0 +1,138 @@
+{
+  "query_id": "BP4_Q3_pit_season_trends",
+  "result_count": 12,
+  "results": [
+    {
+      "totalStops": 740,
+      "gt60sCount": 3,
+      "le60sCount": 737,
+      "year": 2015,
+      "gt60sPct": 0.41,
+      "primaryMedianSec": 24.244,
+      "primaryMeanSec": 25.259,
+      "allMedianSec": 24.256,
+      "allMeanSec": 25.486
+    },
+    {
+      "totalStops": 989,
+      "gt60sCount": 77,
+      "le60sCount": 912,
+      "year": 2016,
+      "gt60sPct": 7.79,
+      "primaryMedianSec": 23.812,
+      "primaryMeanSec": 24.641,
+      "allMedianSec": 24.093,
+      "allMeanSec": 124.357
+    },
+    {
+      "totalStops": 694,
+      "gt60sCount": 19,
+      "le60sCount": 675,
+      "year": 2017,
+      "gt60sPct": 2.74,
+      "primaryMedianSec": 23.578,
+      "primaryMeanSec": 24.239,
+      "allMedianSec": 23.725,
+      "allMeanSec": 56.79
+    },
+    {
+      "totalStops": 537,
+      "gt60sCount": 1,
+      "le60sCount": 536,
+      "year": 2018,
+      "gt60sPct": 0.19,
+      "primaryMedianSec": 23.647,
+      "primaryMeanSec": 24.674,
+      "allMedianSec": 23.654,
+      "allMeanSec": 25.365
+    },
+    {
+      "totalStops": 653,
+      "gt60sCount": 4,
+      "le60sCount": 649,
+      "year": 2019,
+      "gt60sPct": 0.61,
+      "primaryMedianSec": 23.52,
+      "primaryMeanSec": 24.871,
+      "allMedianSec": 23.58,
+      "allMeanSec": 25.239
+    },
+    {
+      "totalStops": 594,
+      "gt60sCount": 62,
+      "le60sCount": 532,
+      "year": 2020,
+      "gt60sPct": 10.44,
+      "primaryMedianSec": 24.162,
+      "primaryMeanSec": 25.363,
+      "allMedianSec": 24.612,
+      "allMeanSec": 160.94
+    },
+    {
+      "totalStops": 798,
+      "gt60sCount": 110,
+      "le60sCount": 688,
+      "year": 2021,
+      "gt60sPct": 13.78,
+      "primaryMedianSec": 23.646,
+      "primaryMeanSec": 25.01,
+      "allMedianSec": 24.248,
+      "allMeanSec": 219.75
+    },
+    {
+      "totalStops": 805,
+      "gt60sCount": 53,
+      "le60sCount": 752,
+      "year": 2022,
+      "gt60sPct": 6.58,
+      "primaryMedianSec": 23.688,
+      "primaryMeanSec": 24.632,
+      "allMedianSec": 23.904,
+      "allMeanSec": 122.574
+    },
+    {
+      "totalStops": 912,
+      "gt60sCount": 104,
+      "le60sCount": 808,
+      "year": 2023,
+      "gt60sPct": 11.4,
+      "primaryMedianSec": 23.668,
+      "primaryMeanSec": 24.752,
+      "allMedianSec": 24.077,
+      "allMeanSec": 178.928
+    },
+    {
+      "totalStops": 825,
+      "gt60sCount": 55,
+      "le60sCount": 770,
+      "year": 2024,
+      "gt60sPct": 6.67,
+      "primaryMedianSec": 23.285,
+      "primaryMeanSec": 24.735,
+      "allMedianSec": 23.58,
+      "allMeanSec": 131.461
+    },
+    {
+      "totalStops": 769,
+      "gt60sCount": 0,
+      "le60sCount": 769,
+      "year": 2025,
+      "gt60sPct": 0.0,
+      "primaryMedianSec": 23.32,
+      "primaryMeanSec": 23.709,
+      "allMedianSec": 23.32,
+      "allMeanSec": 23.709
+    },
+    {
+      "totalStops": 801,
+      "gt60sCount": 26,
+      "le60sCount": 775,
+      "year": 2026,
+      "gt60sPct": 3.25,
+      "primaryMedianSec": 24.193,
+      "primaryMeanSec": 25.36,
+      "allMedianSec": 24.304,
+      "allMeanSec": 73.293
+    }
+  ]
+}

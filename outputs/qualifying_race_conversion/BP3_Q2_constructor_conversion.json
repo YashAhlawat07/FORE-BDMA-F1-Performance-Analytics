@@ -1,0 +1,213 @@
+{
+  "query_id": "BP3_Q2_constructor_conversion",
+  "result_count": 23,
+  "results": [
+    {
+      "classifiedStarts": 126,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "avgQualPos": 16.25,
+      "avgGridPos": 15.65,
+      "avgFinishPos": 12.96,
+      "avgPositionsGained": 2.69
+    },
+    {
+      "classifiedStarts": 23,
+      "constructorId": "lotus-f1",
+      "constructorName": "Lotus",
+      "avgQualPos": 11.43,
+      "avgGridPos": 11.78,
+      "avgFinishPos": 9.17,
+      "avgPositionsGained": 2.61
+    },
+    {
+      "classifiedStarts": 34,
+      "constructorId": "manor",
+      "constructorName": "Manor",
+      "avgQualPos": 19.53,
+      "avgGridPos": 19.44,
+      "avgFinishPos": 16.88,
+      "avgPositionsGained": 2.56
+    },
+    {
+      "classifiedStarts": 31,
+      "constructorId": "marussia",
+      "constructorName": "Marussia",
+      "avgQualPos": 19.03,
+      "avgGridPos": 18.0,
+      "avgFinishPos": 15.65,
+      "avgPositionsGained": 2.35
+    },
+    {
+      "classifiedStarts": 28,
+      "constructorId": "cadillac",
+      "constructorName": "Cadillac",
+      "avgQualPos": 20.21,
+      "avgGridPos": 19.25,
+      "avgFinishPos": 16.93,
+      "avgPositionsGained": 2.32
+    },
+    {
+      "classifiedStarts": 64,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "avgQualPos": 11.56,
+      "avgGridPos": 11.34,
+      "avgFinishPos": 9.22,
+      "avgPositionsGained": 2.12
+    },
+    {
+      "classifiedStarts": 155,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "avgQualPos": 12.41,
+      "avgGridPos": 12.85,
+      "avgFinishPos": 11.07,
+      "avgPositionsGained": 1.77
+    },
+    {
+      "classifiedStarts": 213,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "avgQualPos": 12.53,
+      "avgGridPos": 12.36,
+      "avgFinishPos": 10.85,
+      "avgPositionsGained": 1.51
+    },
+    {
+      "classifiedStarts": 79,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "avgQualPos": 15.42,
+      "avgGridPos": 15.3,
+      "avgFinishPos": 13.9,
+      "avgPositionsGained": 1.41
+    },
+    {
+      "classifiedStarts": 172,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "avgQualPos": 14.21,
+      "avgGridPos": 13.98,
+      "avgFinishPos": 12.67,
+      "avgPositionsGained": 1.31
+    },
+    {
+      "classifiedStarts": 410,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "avgQualPos": 14.02,
+      "avgGridPos": 13.8,
+      "avgFinishPos": 12.52,
+      "avgPositionsGained": 1.28
+    },
+    {
+      "classifiedStarts": 152,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "avgQualPos": 11.16,
+      "avgGridPos": 11.49,
+      "avgFinishPos": 10.29,
+      "avgPositionsGained": 1.2
+    },
+    {
+      "classifiedStarts": 433,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "avgQualPos": 5.49,
+      "avgGridPos": 5.94,
+      "avgFinishPos": 4.81,
+      "avgPositionsGained": 1.13
+    },
+    {
+      "classifiedStarts": 141,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "avgQualPos": 9.87,
+      "avgGridPos": 9.7,
+      "avgFinishPos": 8.7,
+      "avgPositionsGained": 1.0
+    },
+    {
+      "classifiedStarts": 38,
+      "constructorId": "audi",
+      "constructorName": "Audi",
+      "avgQualPos": 12.74,
+      "avgGridPos": 12.47,
+      "avgFinishPos": 11.47,
+      "avgPositionsGained": 1.0
+    },
+    {
+      "classifiedStarts": 433,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "avgQualPos": 8.79,
+      "avgGridPos": 8.91,
+      "avgFinishPos": 7.94,
+      "avgPositionsGained": 0.96
+    },
+    {
+      "classifiedStarts": 229,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "avgQualPos": 11.73,
+      "avgGridPos": 11.76,
+      "avgFinishPos": 10.84,
+      "avgPositionsGained": 0.92
+    },
+    {
+      "classifiedStarts": 138,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "avgQualPos": 11.93,
+      "avgGridPos": 12.02,
+      "avgFinishPos": 11.15,
+      "avgPositionsGained": 0.87
+    },
+    {
+      "classifiedStarts": 379,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "avgQualPos": 13.81,
+      "avgGridPos": 13.63,
+      "avgFinishPos": 12.96,
+      "avgPositionsGained": 0.66
+    },
+    {
+      "classifiedStarts": 446,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "avgQualPos": 5.22,
+      "avgGridPos": 5.5,
+      "avgFinishPos": 4.89,
+      "avgPositionsGained": 0.61
+    },
+    {
+      "classifiedStarts": 474,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "avgQualPos": 3.95,
+      "avgGridPos": 4.24,
+      "avgFinishPos": 3.91,
+      "avgPositionsGained": 0.33
+    },
+    {
+      "classifiedStarts": 79,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "avgQualPos": 10.36,
+      "avgGridPos": 10.48,
+      "avgFinishPos": 10.57,
+      "avgPositionsGained": -0.09
+    },
+    {
+      "classifiedStarts": 42,
+      "constructorId": "rb",
+      "constructorName": "RB",
+      "avgQualPos": 11.88,
+      "avgGridPos": 11.93,
+      "avgFinishPos": 12.43,
+      "avgPositionsGained": -0.5
+    }
+  ]
+}

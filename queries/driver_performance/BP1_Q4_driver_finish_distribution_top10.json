@@ -1,0 +1,164 @@
+{
+  "query_id": "BP1_Q4_driver_finish_distribution_top10",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "driverId": {
+          "$in": [
+            "max-verstappen",
+            "lewis-hamilton",
+            "charles-leclerc",
+            "lando-norris",
+            "valtteri-bottas",
+            "sergio-perez",
+            "carlos-sainz-jr",
+            "george-russell",
+            "fernando-alonso",
+            "oscar-piastri"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$driverId",
+        "entries": {
+          "$sum": 1
+        },
+        "pos1": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "pos2_3": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionNumber",
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "pos4_10": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$gte": [
+                      "$positionNumber",
+                      4
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      10
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "pos11Plus": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  "$positionNumber",
+                  10
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnf": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNF"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "otherNonFinish": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP",
+                    "DSQ",
+                    "NC"
+                  ]
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "driverId": "$_id",
+        "driverName": "$driver.name",
+        "entries": 1,
+        "pos1": 1,
+        "pos2_3": 1,
+        "pos4_10": 1,
+        "pos11Plus": 1,
+        "dnf": 1,
+        "otherNonFinish": 1
+      }
+    },
+    {
+      "$sort": {
+        "pos1": -1
+      }
+    }
+  ]
+}

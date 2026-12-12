@@ -1,0 +1,138 @@
+{
+  "query_id": "BP3_Q2_constructor_conversion",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "positionNumber": {
+          "$ne": null
+        },
+        "gridPositionNumber": {
+          "$ne": null
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "qualifying_results",
+        "let": {
+          "rId": "$raceId",
+          "dId": "$driverId"
+        },
+        "pipeline": [
+          {
+            "$match": {
+              "$expr": {
+                "$and": [
+                  {
+                    "$eq": [
+                      "$raceId",
+                      "$$rId"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$driverId",
+                      "$$dId"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 0,
+              "qualPos": "$positionNumber"
+            }
+          }
+        ],
+        "as": "qual"
+      }
+    },
+    {
+      "$unwind": {
+        "path": "$qual",
+        "preserveNullAndEmptyArrays": true
+      }
+    },
+    {
+      "$addFields": {
+        "calcGained": {
+          "$subtract": [
+            "$gridPositionNumber",
+            "$positionNumber"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$constructorId",
+        "classifiedStarts": {
+          "$sum": 1
+        },
+        "avgQualPos": {
+          "$avg": "$qual.qualPos"
+        },
+        "avgGridPos": {
+          "$avg": "$gridPositionNumber"
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        },
+        "avgPositionsGained": {
+          "$avg": "$calcGained"
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "constructors",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "constructor"
+      }
+    },
+    {
+      "$unwind": "$constructor"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id",
+        "constructorName": "$constructor.name",
+        "classifiedStarts": 1,
+        "avgQualPos": {
+          "$round": [
+            "$avgQualPos",
+            2
+          ]
+        },
+        "avgGridPos": {
+          "$round": [
+            "$avgGridPos",
+            2
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        },
+        "avgPositionsGained": {
+          "$round": [
+            "$avgPositionsGained",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "avgPositionsGained": -1
+      }
+    }
+  ]
+}

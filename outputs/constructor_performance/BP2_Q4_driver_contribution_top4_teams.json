@@ -1,0 +1,258 @@
+{
+  "query_id": "BP2_Q4_driver_contribution_top4_teams",
+  "result_count": 28,
+  "results": [
+    {
+      "starts": 173,
+      "wins": 9,
+      "podiums": 56,
+      "constructorId": "ferrari",
+      "driverId": "charles-leclerc",
+      "driverName": "Charles Leclerc",
+      "driverPointsForTeam": 1777.0
+    },
+    {
+      "starts": 118,
+      "wins": 14,
+      "podiums": 55,
+      "constructorId": "ferrari",
+      "driverId": "sebastian-vettel",
+      "driverName": "Sebastian Vettel",
+      "driverPointsForTeam": 1400.0
+    },
+    {
+      "starts": 88,
+      "wins": 4,
+      "podiums": 25,
+      "constructorId": "ferrari",
+      "driverId": "carlos-sainz-jr",
+      "driverName": "Carlos Sainz Jr.",
+      "driverPointsForTeam": 831.5
+    },
+    {
+      "starts": 80,
+      "wins": 1,
+      "podiums": 26,
+      "constructorId": "ferrari",
+      "driverId": "kimi-raikkonen",
+      "driverName": "Kimi R\u00e4ikk\u00f6nen",
+      "driverPointsForTeam": 792.0
+    },
+    {
+      "starts": 47,
+      "wins": 1,
+      "podiums": 7,
+      "constructorId": "ferrari",
+      "driverId": "lewis-hamilton",
+      "driverName": "Lewis Hamilton",
+      "driverPointsForTeam": 391.0
+    },
+    {
+      "starts": 1,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "ferrari",
+      "driverId": "oliver-bearman",
+      "driverName": "Oliver Bearman",
+      "driverPointsForTeam": 6.0
+    },
+    {
+      "starts": 174,
+      "wins": 14,
+      "podiums": 51,
+      "constructorId": "mclaren",
+      "driverId": "lando-norris",
+      "driverName": "Lando Norris",
+      "driverPointsForTeam": 1595.0
+    },
+    {
+      "starts": 91,
+      "wins": 9,
+      "podiums": 31,
+      "constructorId": "mclaren",
+      "driverId": "oscar-piastri",
+      "driverName": "Oscar Piastri",
+      "driverPointsForTeam": 907.0
+    },
+    {
+      "starts": 37,
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "mclaren",
+      "driverId": "carlos-sainz-jr",
+      "driverName": "Carlos Sainz Jr.",
+      "driverPointsForTeam": 201.0
+    },
+    {
+      "starts": 44,
+      "wins": 1,
+      "podiums": 1,
+      "constructorId": "mclaren",
+      "driverId": "daniel-ricciardo",
+      "driverName": "Daniel Ricciardo",
+      "driverPointsForTeam": 148.0
+    },
+    {
+      "starts": 77,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "mclaren",
+      "driverId": "fernando-alonso",
+      "driverName": "Fernando Alonso",
+      "driverPointsForTeam": 132.0
+    },
+    {
+      "starts": 40,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "mclaren",
+      "driverId": "jenson-button",
+      "driverName": "Jenson Button",
+      "driverPointsForTeam": 37.0
+    },
+    {
+      "starts": 41,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "mclaren",
+      "driverId": "stoffel-vandoorne",
+      "driverName": "Stoffel Vandoorne",
+      "driverPointsForTeam": 26.0
+    },
+    {
+      "starts": 0,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "mclaren",
+      "driverId": "kevin-magnussen",
+      "driverName": "Kevin Magnussen",
+      "driverPointsForTeam": 0
+    },
+    {
+      "starts": 208,
+      "wins": 72,
+      "podiums": 132,
+      "constructorId": "mercedes",
+      "driverId": "lewis-hamilton",
+      "driverName": "Lewis Hamilton",
+      "driverPointsForTeam": 3334.5
+    },
+    {
+      "starts": 101,
+      "wins": 10,
+      "podiums": 58,
+      "constructorId": "mercedes",
+      "driverId": "valtteri-bottas",
+      "driverName": "Valtteri Bottas",
+      "driverPointsForTeam": 1320.0
+    },
+    {
+      "starts": 116,
+      "wins": 8,
+      "podiums": 32,
+      "constructorId": "mercedes",
+      "driverId": "george-russell",
+      "driverName": "George Russell",
+      "driverPointsForTeam": 1197.0
+    },
+    {
+      "starts": 40,
+      "wins": 15,
+      "podiums": 31,
+      "constructorId": "mercedes",
+      "driverId": "nico-rosberg",
+      "driverName": "Nico Rosberg",
+      "driverPointsForTeam": 707.0
+    },
+    {
+      "starts": 47,
+      "wins": 10,
+      "podiums": 21,
+      "constructorId": "mercedes",
+      "driverId": "kimi-antonelli",
+      "driverName": "Kimi Antonelli",
+      "driverPointsForTeam": 546.0
+    },
+    {
+      "starts": 233,
+      "wins": 76,
+      "podiums": 141,
+      "constructorId": "red-bull",
+      "driverId": "max-verstappen",
+      "driverName": "Max Verstappen",
+      "driverPointsForTeam": 3560.5
+    },
+    {
+      "starts": 90,
+      "wins": 5,
+      "podiums": 29,
+      "constructorId": "red-bull",
+      "driverId": "sergio-perez",
+      "driverName": "Sergio P\u00e9rez",
+      "driverPointsForTeam": 879.0
+    },
+    {
+      "starts": 81,
+      "wins": 4,
+      "podiums": 21,
+      "constructorId": "red-bull",
+      "driverId": "daniel-ricciardo",
+      "driverName": "Daniel Ricciardo",
+      "driverPointsForTeam": 718.0
+    },
+    {
+      "starts": 26,
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "red-bull",
+      "driverId": "alexander-albon",
+      "driverName": "Alexander Albon",
+      "driverPointsForTeam": 181.0
+    },
+    {
+      "starts": 20,
+      "wins": 0,
+      "podiums": 3,
+      "constructorId": "red-bull",
+      "driverId": "isack-hadjar",
+      "driverName": "Isack Hadjar",
+      "driverPointsForTeam": 130.0
+    },
+    {
+      "starts": 21,
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "red-bull",
+      "driverId": "daniil-kvyat",
+      "driverName": "Daniil Kvyat",
+      "driverPointsForTeam": 116.0
+    },
+    {
+      "starts": 12,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "red-bull",
+      "driverId": "pierre-gasly",
+      "driverName": "Pierre Gasly",
+      "driverPointsForTeam": 63.0
+    },
+    {
+      "starts": 22,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "red-bull",
+      "driverId": "yuki-tsunoda",
+      "driverName": "Yuki Tsunoda",
+      "driverPointsForTeam": 21.0
+    },
+    {
+      "starts": 5,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "red-bull",
+      "driverId": "liam-lawson",
+      "driverName": "Liam Lawson",
+      "driverPointsForTeam": 14.0
+    }
+  ]
+}

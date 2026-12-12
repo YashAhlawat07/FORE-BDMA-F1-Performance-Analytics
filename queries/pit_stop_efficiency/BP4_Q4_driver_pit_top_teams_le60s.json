@@ -1,0 +1,110 @@
+{
+  "query_id": "BP4_Q4_driver_pit_top_teams_le60s",
+  "collection": "pit_stops",
+  "pipeline": [
+    {
+      "$match": {
+        "timeMillis": {
+          "$lte": 60000
+        },
+        "constructorId": {
+          "$in": [
+            "red-bull",
+            "mercedes",
+            "ferrari",
+            "mclaren"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "constructorId": "$constructorId",
+          "driverId": "$driverId"
+        },
+        "stopCount": {
+          "$sum": 1
+        },
+        "medianMs": {
+          "$median": {
+            "input": "$timeMillis",
+            "method": "approximate"
+          }
+        },
+        "meanMs": {
+          "$avg": "$timeMillis"
+        },
+        "stdDevMs": {
+          "$stdDevPop": "$timeMillis"
+        }
+      }
+    },
+    {
+      "$match": {
+        "stopCount": {
+          "$gte": 50
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id.driverId",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id.constructorId",
+        "driverId": "$_id.driverId",
+        "driverName": "$driver.name",
+        "stopCount": 1,
+        "medianSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$medianMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "meanSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$meanMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "stdDevSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$stdDevMs",
+                1000
+              ]
+            },
+            3
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "constructorId": 1,
+        "medianSec": 1
+      }
+    }
+  ]
+}

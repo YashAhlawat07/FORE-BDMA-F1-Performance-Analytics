@@ -1,0 +1,122 @@
+{
+  "query_id": "BP2_Q3_constructor_era_comparison",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$addFields": {
+        "era": {
+          "$cond": [
+            {
+              "$lte": [
+                "$year",
+                2021
+              ]
+            },
+            "2015-2021",
+            "2022-2026"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "constructorId": "$constructorId",
+          "era": "$era"
+        },
+        "racesSet": {
+          "$addToSet": "$raceId"
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "totalGPPoints": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "constructors",
+        "localField": "_id.constructorId",
+        "foreignField": "id",
+        "as": "constructor"
+      }
+    },
+    {
+      "$unwind": "$constructor"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id.constructorId",
+        "constructorName": "$constructor.name",
+        "era": "$_id.era",
+        "races": {
+          "$size": "$racesSet"
+        },
+        "wins": 1,
+        "podiums": 1,
+        "pointsPerRace": {
+          "$round": [
+            {
+              "$divide": [
+                "$totalGPPoints",
+                {
+                  "$size": "$racesSet"
+                }
+              ]
+            },
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "constructorId": 1,
+        "era": 1
+      }
+    }
+  ]
+}

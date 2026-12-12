@@ -1,0 +1,146 @@
+{
+  "query_id": "BP4_Q3_pit_season_trends",
+  "collection": "pit_stops",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$year",
+        "totalStops": {
+          "$sum": 1
+        },
+        "gt60sCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  "$timeMillis",
+                  60000
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "allMedianMs": {
+          "$median": {
+            "input": "$timeMillis",
+            "method": "approximate"
+          }
+        },
+        "allMeanMs": {
+          "$avg": "$timeMillis"
+        },
+        "le60sCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$lte": [
+                  "$timeMillis",
+                  60000
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "le60sTimes": {
+          "$push": {
+            "$cond": [
+              {
+                "$lte": [
+                  "$timeMillis",
+                  60000
+                ]
+              },
+              "$timeMillis",
+              "$$REMOVE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "year": "$_id",
+        "totalStops": 1,
+        "le60sCount": 1,
+        "gt60sCount": 1,
+        "gt60sPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$gt60sCount",
+                    "$totalStops"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        },
+        "primaryMedianSec": {
+          "$round": [
+            {
+              "$divide": [
+                {
+                  "$median": {
+                    "input": "$le60sTimes",
+                    "method": "approximate"
+                  }
+                },
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "primaryMeanSec": {
+          "$round": [
+            {
+              "$divide": [
+                {
+                  "$avg": "$le60sTimes"
+                },
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "allMedianSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$allMedianMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "allMeanSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$allMeanMs",
+                1000
+              ]
+            },
+            3
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "year": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "query_id": "BP1_Q2_driver_consistency_min50",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$driverId",
+        "starts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "classifiedFinishes": {
+          "$sum": {
+            "$cond": [
+              {
+                "$ne": [
+                  "$positionNumber",
+                  null
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnfCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNF"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "top10Finishes": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      10
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "totalGPPoints": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        },
+        "stdDevFinishPos": {
+          "$stdDevPop": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$match": {
+        "starts": {
+          "$gte": 50
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "driverId": "$_id",
+        "driverName": "$driver.name",
+        "starts": 1,
+        "wins": 1,
+        "podiums": 1,
+        "top10Finishes": 1,
+        "top10RatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$top10Finishes",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "classifiedRatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$classifiedFinishes",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "dnfRatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$dnfCount",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "pointsPerStart": {
+          "$round": [
+            {
+              "$divide": [
+                "$totalGPPoints",
+                "$starts"
+              ]
+            },
+            2
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        },
+        "stdDevFinishPos": {
+          "$round": [
+            "$stdDevFinishPos",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "top10RatePct": -1,
+        "avgFinishPos": 1
+      }
+    }
+  ]
+}

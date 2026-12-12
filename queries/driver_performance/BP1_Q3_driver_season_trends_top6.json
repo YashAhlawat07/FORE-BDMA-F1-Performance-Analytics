@@ -1,0 +1,156 @@
+{
+  "query_id": "BP1_Q3_driver_season_trends_top6",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "driverId": {
+          "$in": [
+            "max-verstappen",
+            "lewis-hamilton",
+            "charles-leclerc",
+            "lando-norris",
+            "valtteri-bottas",
+            "george-russell"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "year": "$year",
+          "driverId": "$driverId"
+        },
+        "starts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "totalGPPoints": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id.driverId",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "year": "$_id.year",
+        "driverId": "$_id.driverId",
+        "driverName": "$driver.name",
+        "starts": 1,
+        "wins": 1,
+        "podiums": 1,
+        "totalGPPoints": {
+          "$round": [
+            "$totalGPPoints",
+            1
+          ]
+        },
+        "pointsPerStart": {
+          "$round": [
+            {
+              "$cond": [
+                {
+                  "$gt": [
+                    "$starts",
+                    0
+                  ]
+                },
+                {
+                  "$divide": [
+                    "$totalGPPoints",
+                    "$starts"
+                  ]
+                },
+                0
+              ]
+            },
+            2
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "year": 1,
+        "totalGPPoints": -1
+      }
+    }
+  ]
+}

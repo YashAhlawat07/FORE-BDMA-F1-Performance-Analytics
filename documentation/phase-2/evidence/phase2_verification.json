@@ -1,0 +1,950 @@
+{
+  "database": "f1_analytics_2015_2026",
+  "import_results": [
+    {
+      "collection": "drivers",
+      "source_csv": "f1db-drivers.csv",
+      "expected_count": 59,
+      "actual_count": 59,
+      "status": "PASS"
+    },
+    {
+      "collection": "constructors",
+      "source_csv": "f1db-constructors.csv",
+      "expected_count": 23,
+      "actual_count": 23,
+      "status": "PASS"
+    },
+    {
+      "collection": "circuits",
+      "source_csv": "f1db-circuits.csv",
+      "expected_count": 33,
+      "actual_count": 33,
+      "status": "PASS"
+    },
+    {
+      "collection": "races",
+      "source_csv": "f1db-races.csv",
+      "expected_count": 256,
+      "actual_count": 256,
+      "status": "PASS"
+    },
+    {
+      "collection": "race_results",
+      "source_csv": "f1db-races-race-results.csv",
+      "expected_count": 5207,
+      "actual_count": 5207,
+      "status": "PASS"
+    },
+    {
+      "collection": "qualifying_results",
+      "source_csv": "f1db-races-qualifying-results.csv",
+      "expected_count": 5190,
+      "actual_count": 5190,
+      "status": "PASS"
+    },
+    {
+      "collection": "pit_stops",
+      "source_csv": "f1db-races-pit-stops.csv",
+      "expected_count": 9117,
+      "actual_count": 9117,
+      "status": "PASS"
+    },
+    {
+      "collection": "driver_standings",
+      "source_csv": "f1db-races-driver-standings.csv",
+      "expected_count": 5364,
+      "actual_count": 5364,
+      "status": "PASS"
+    },
+    {
+      "collection": "constructor_standings",
+      "source_csv": "f1db-races-constructor-standings.csv",
+      "expected_count": 2599,
+      "actual_count": 2599,
+      "status": "PASS"
+    }
+  ],
+  "null_checks": {
+    "race_results_null_positionNumber": 778,
+    "race_results_zero_positionNumber": 0,
+    "race_results_null_points": 2647,
+    "race_results_zero_points": 0,
+    "qualifying_results_null_q2Millis": 1376,
+    "qualifying_results_null_q3Millis": 2697
+  },
+  "sample_docs": {
+    "drivers": {
+      "sample": {
+        "id": "alexander-albon",
+        "name": "Alexander Albon",
+        "firstName": "Alexander",
+        "lastName": "Albon",
+        "fullName": "Alexander Philippe Albon Ansusinha",
+        "abbreviation": "ALB",
+        "permanentNumber": 23,
+        "gender": "MALE",
+        "dateOfBirth": "1996-03-23",
+        "dateOfDeath": null,
+        "placeOfBirth": "London",
+        "countryOfBirthCountryId": "united-kingdom",
+        "nationalityCountryId": "thailand",
+        "secondNationalityCountryId": null,
+        "bestChampionshipPosition": 7,
+        "bestStartingGridPosition": 4,
+        "bestRaceResult": 3,
+        "bestSprintRaceResult": 6,
+        "totalChampionshipWins": 0,
+        "totalRaceEntries": 152,
+        "totalRaceStarts": 149,
+        "totalRaceWins": 0,
+        "totalRaceLaps": 8077,
+        "totalPodiums": 2,
+        "totalPoints": 318.0,
+        "totalChampionshipPoints": 318.0,
+        "totalPolePositions": 0,
+        "totalFastestLaps": 1,
+        "totalSprintRaceStarts": 27,
+        "totalSprintRaceWins": 0,
+        "totalDriverOfTheDay": 4,
+        "totalGrandSlams": 0
+      },
+      "types": {
+        "id": "str",
+        "name": "str",
+        "firstName": "str",
+        "lastName": "str",
+        "fullName": "str",
+        "abbreviation": "str",
+        "permanentNumber": "int",
+        "gender": "str",
+        "dateOfBirth": "str",
+        "dateOfDeath": "NoneType",
+        "placeOfBirth": "str",
+        "countryOfBirthCountryId": "str",
+        "nationalityCountryId": "str",
+        "secondNationalityCountryId": "NoneType",
+        "bestChampionshipPosition": "int",
+        "bestStartingGridPosition": "int",
+        "bestRaceResult": "int",
+        "bestSprintRaceResult": "int",
+        "totalChampionshipWins": "int",
+        "totalRaceEntries": "int",
+        "totalRaceStarts": "int",
+        "totalRaceWins": "int",
+        "totalRaceLaps": "int",
+        "totalPodiums": "int",
+        "totalPoints": "float",
+        "totalChampionshipPoints": "float",
+        "totalPolePositions": "int",
+        "totalFastestLaps": "int",
+        "totalSprintRaceStarts": "int",
+        "totalSprintRaceWins": "int",
+        "totalDriverOfTheDay": "int",
+        "totalGrandSlams": "int"
+      }
+    },
+    "constructors": {
+      "sample": {
+        "id": "alfa-romeo",
+        "name": "Alfa Romeo",
+        "fullName": "Alfa Romeo Racing",
+        "countryId": "italy",
+        "bestChampionshipPosition": 6,
+        "bestStartingGridPosition": 1,
+        "bestRaceResult": 1,
+        "bestSprintRaceResult": 7,
+        "totalChampionshipWins": 0,
+        "totalRaceEntries": 214,
+        "totalRaceStarts": 214,
+        "totalRaceWins": 10,
+        "total1And2Finishes": 4,
+        "totalRaceLaps": 20608,
+        "totalPodiums": 26,
+        "totalPodiumRaces": 18,
+        "totalPoints": 199.0,
+        "totalChampionshipPoints": 199.0,
+        "totalPolePositions": 12,
+        "totalFastestLaps": 16,
+        "totalSprintRaceStarts": 12,
+        "totalSprintRaceWins": 0
+      },
+      "types": {
+        "id": "str",
+        "name": "str",
+        "fullName": "str",
+        "countryId": "str",
+        "bestChampionshipPosition": "int",
+        "bestStartingGridPosition": "int",
+        "bestRaceResult": "int",
+        "bestSprintRaceResult": "int",
+        "totalChampionshipWins": "int",
+        "totalRaceEntries": "int",
+        "totalRaceStarts": "int",
+        "totalRaceWins": "int",
+        "total1And2Finishes": "int",
+        "totalRaceLaps": "int",
+        "totalPodiums": "int",
+        "totalPodiumRaces": "int",
+        "totalPoints": "float",
+        "totalChampionshipPoints": "float",
+        "totalPolePositions": "int",
+        "totalFastestLaps": "int",
+        "totalSprintRaceStarts": "int",
+        "totalSprintRaceWins": "int"
+      }
+    },
+    "circuits": {
+      "sample": {
+        "id": "austin",
+        "name": "Americas",
+        "fullName": "Circuit of the Americas",
+        "previousNames": null,
+        "type": "RACE",
+        "direction": "ANTI_CLOCKWISE",
+        "placeName": "Austin",
+        "countryId": "united-states-of-america",
+        "latitude": 30.132778,
+        "longitude": -97.641111,
+        "length": 5.513,
+        "turns": 20,
+        "totalRacesHeld": 14
+      },
+      "types": {
+        "id": "str",
+        "name": "str",
+        "fullName": "str",
+        "previousNames": "NoneType",
+        "type": "str",
+        "direction": "str",
+        "placeName": "str",
+        "countryId": "str",
+        "latitude": "float",
+        "longitude": "float",
+        "length": "float",
+        "turns": "int",
+        "totalRacesHeld": "int"
+      }
+    },
+    "races": {
+      "sample": {
+        "id": 917,
+        "year": 2015,
+        "round": 1,
+        "date": "2015-03-15",
+        "time": null,
+        "grandPrixId": "australia",
+        "officialName": "2015 Formula 1 Rolex Australian Grand Prix",
+        "qualifyingFormat": "KNOCKOUT",
+        "sprintQualifyingFormat": null,
+        "circuitId": "melbourne",
+        "circuitLayoutId": "melbourne-1",
+        "circuitType": "STREET",
+        "direction": "CLOCKWISE",
+        "courseLength": 5.303,
+        "turns": 16,
+        "laps": 58,
+        "distance": 307.574,
+        "scheduledLaps": null,
+        "scheduledDistance": null,
+        "driversChampionshipDecider": false,
+        "constructorsChampionshipDecider": false,
+        "preQualifyingDate": null,
+        "preQualifyingTime": null,
+        "freePractice1Date": null,
+        "freePractice1Time": null,
+        "freePractice2Date": null,
+        "freePractice2Time": null,
+        "freePractice3Date": null,
+        "freePractice3Time": null,
+        "freePractice4Date": null,
+        "freePractice4Time": null,
+        "qualifying1Date": null,
+        "qualifying1Time": null,
+        "qualifying2Date": null,
+        "qualifying2Time": null,
+        "qualifyingDate": null,
+        "qualifyingTime": null,
+        "sprintQualifyingDate": null,
+        "sprintQualifyingTime": null,
+        "sprintRaceDate": null,
+        "sprintRaceTime": null,
+        "sprintRaceLaps": null,
+        "sprintRaceDistance": null,
+        "sprintRaceScheduledLaps": null,
+        "sprintRaceScheduledDistance": null,
+        "warmingUpDate": null,
+        "warmingUpTime": null
+      },
+      "types": {
+        "id": "int",
+        "year": "int",
+        "round": "int",
+        "date": "str",
+        "time": "NoneType",
+        "grandPrixId": "str",
+        "officialName": "str",
+        "qualifyingFormat": "str",
+        "sprintQualifyingFormat": "NoneType",
+        "circuitId": "str",
+        "circuitLayoutId": "str",
+        "circuitType": "str",
+        "direction": "str",
+        "courseLength": "float",
+        "turns": "int",
+        "laps": "int",
+        "distance": "float",
+        "scheduledLaps": "NoneType",
+        "scheduledDistance": "NoneType",
+        "driversChampionshipDecider": "bool",
+        "constructorsChampionshipDecider": "bool",
+        "preQualifyingDate": "NoneType",
+        "preQualifyingTime": "NoneType",
+        "freePractice1Date": "NoneType",
+        "freePractice1Time": "NoneType",
+        "freePractice2Date": "NoneType",
+        "freePractice2Time": "NoneType",
+        "freePractice3Date": "NoneType",
+        "freePractice3Time": "NoneType",
+        "freePractice4Date": "NoneType",
+        "freePractice4Time": "NoneType",
+        "qualifying1Date": "NoneType",
+        "qualifying1Time": "NoneType",
+        "qualifying2Date": "NoneType",
+        "qualifying2Time": "NoneType",
+        "qualifyingDate": "NoneType",
+        "qualifyingTime": "NoneType",
+        "sprintQualifyingDate": "NoneType",
+        "sprintQualifyingTime": "NoneType",
+        "sprintRaceDate": "NoneType",
+        "sprintRaceTime": "NoneType",
+        "sprintRaceLaps": "NoneType",
+        "sprintRaceDistance": "NoneType",
+        "sprintRaceScheduledLaps": "NoneType",
+        "sprintRaceScheduledDistance": "NoneType",
+        "warmingUpDate": "NoneType",
+        "warmingUpTime": "NoneType"
+      }
+    },
+    "race_results": {
+      "sample": {
+        "raceId": 917,
+        "year": 2015,
+        "round": 1,
+        "positionDisplayOrder": 1,
+        "positionNumber": 1,
+        "positionText": "1",
+        "driverNumber": 44,
+        "driverId": "lewis-hamilton",
+        "constructorId": "mercedes",
+        "engineManufacturerId": "mercedes",
+        "tyreManufacturerId": "pirelli",
+        "sharedCar": false,
+        "laps": 58,
+        "time": "1:31:54.067",
+        "timeMillis": 5514067,
+        "timePenalty": null,
+        "timePenaltyMillis": null,
+        "gap": null,
+        "gapMillis": null,
+        "gapLaps": null,
+        "interval": null,
+        "intervalMillis": null,
+        "reasonRetired": null,
+        "points": 25.0,
+        "polePosition": true,
+        "qualificationPositionNumber": 1,
+        "qualificationPositionText": "1",
+        "gridPositionNumber": 1,
+        "gridPositionText": "1",
+        "positionsGained": 0,
+        "pitStops": 1,
+        "fastestLap": true,
+        "driverOfTheDay": null,
+        "grandSlam": false
+      },
+      "types": {
+        "raceId": "int",
+        "year": "int",
+        "round": "int",
+        "positionDisplayOrder": "int",
+        "positionNumber": "int",
+        "positionText": "str",
+        "driverNumber": "int",
+        "driverId": "str",
+        "constructorId": "str",
+        "engineManufacturerId": "str",
+        "tyreManufacturerId": "str",
+        "sharedCar": "bool",
+        "laps": "int",
+        "time": "str",
+        "timeMillis": "int",
+        "timePenalty": "NoneType",
+        "timePenaltyMillis": "NoneType",
+        "gap": "NoneType",
+        "gapMillis": "NoneType",
+        "gapLaps": "NoneType",
+        "interval": "NoneType",
+        "intervalMillis": "NoneType",
+        "reasonRetired": "NoneType",
+        "points": "float",
+        "polePosition": "bool",
+        "qualificationPositionNumber": "int",
+        "qualificationPositionText": "str",
+        "gridPositionNumber": "int",
+        "gridPositionText": "str",
+        "positionsGained": "int",
+        "pitStops": "int",
+        "fastestLap": "bool",
+        "driverOfTheDay": "NoneType",
+        "grandSlam": "bool"
+      }
+    },
+    "qualifying_results": {
+      "sample": {
+        "raceId": 917,
+        "year": 2015,
+        "round": 1,
+        "positionDisplayOrder": 1,
+        "positionNumber": 1,
+        "positionText": "1",
+        "driverNumber": 44,
+        "driverId": "lewis-hamilton",
+        "constructorId": "mercedes",
+        "engineManufacturerId": "mercedes",
+        "tyreManufacturerId": "pirelli",
+        "time": null,
+        "timeMillis": null,
+        "q1": "1:28.586",
+        "q1Millis": 88586,
+        "q2": "1:26.894",
+        "q2Millis": 86894,
+        "q3": "1:26.327",
+        "q3Millis": 86327,
+        "gap": null,
+        "gapMillis": null,
+        "interval": null,
+        "intervalMillis": null,
+        "laps": 16
+      },
+      "types": {
+        "raceId": "int",
+        "year": "int",
+        "round": "int",
+        "positionDisplayOrder": "int",
+        "positionNumber": "int",
+        "positionText": "str",
+        "driverNumber": "int",
+        "driverId": "str",
+        "constructorId": "str",
+        "engineManufacturerId": "str",
+        "tyreManufacturerId": "str",
+        "time": "NoneType",
+        "timeMillis": "NoneType",
+        "q1": "str",
+        "q1Millis": "int",
+        "q2": "str",
+        "q2Millis": "int",
+        "q3": "str",
+        "q3Millis": "int",
+        "gap": "NoneType",
+        "gapMillis": "NoneType",
+        "interval": "NoneType",
+        "intervalMillis": "NoneType",
+        "laps": "int"
+      }
+    },
+    "pit_stops": {
+      "sample": {
+        "raceId": 917,
+        "year": 2015,
+        "round": 1,
+        "positionDisplayOrder": 1,
+        "positionNumber": 1,
+        "positionText": "1",
+        "driverNumber": 9,
+        "driverId": "marcus-ericsson",
+        "constructorId": "sauber",
+        "engineManufacturerId": "ferrari",
+        "tyreManufacturerId": "pirelli",
+        "stop": 1,
+        "lap": 1,
+        "time": "22.681",
+        "timeMillis": 22681
+      },
+      "types": {
+        "raceId": "int",
+        "year": "int",
+        "round": "int",
+        "positionDisplayOrder": "int",
+        "positionNumber": "int",
+        "positionText": "str",
+        "driverNumber": "int",
+        "driverId": "str",
+        "constructorId": "str",
+        "engineManufacturerId": "str",
+        "tyreManufacturerId": "str",
+        "stop": "int",
+        "lap": "int",
+        "time": "str",
+        "timeMillis": "int"
+      }
+    },
+    "driver_standings": {
+      "sample": {
+        "raceId": 917,
+        "year": 2015,
+        "round": 1,
+        "positionDisplayOrder": 1,
+        "positionNumber": 1,
+        "positionText": "1",
+        "driverId": "lewis-hamilton",
+        "points": 25.0,
+        "positionsGained": null,
+        "championshipWon": false
+      },
+      "types": {
+        "raceId": "int",
+        "year": "int",
+        "round": "int",
+        "positionDisplayOrder": "int",
+        "positionNumber": "int",
+        "positionText": "str",
+        "driverId": "str",
+        "points": "float",
+        "positionsGained": "NoneType",
+        "championshipWon": "bool"
+      }
+    },
+    "constructor_standings": {
+      "sample": {
+        "raceId": 917,
+        "year": 2015,
+        "round": 1,
+        "positionDisplayOrder": 1,
+        "positionNumber": 1,
+        "positionText": "1",
+        "constructorId": "mercedes",
+        "engineManufacturerId": "mercedes",
+        "points": 43.0,
+        "positionsGained": null,
+        "championshipWon": false
+      },
+      "types": {
+        "raceId": "int",
+        "year": "int",
+        "round": "int",
+        "positionDisplayOrder": "int",
+        "positionNumber": "int",
+        "positionText": "str",
+        "constructorId": "str",
+        "engineManufacturerId": "str",
+        "points": "float",
+        "positionsGained": "NoneType",
+        "championshipWon": "bool"
+      }
+    }
+  },
+  "index_results": {
+    "drivers": [
+      {
+        "name": "uniq_driver_id",
+        "keys": [
+          [
+            "id",
+            1
+          ]
+        ],
+        "unique": true
+      }
+    ],
+    "constructors": [
+      {
+        "name": "uniq_constructor_id",
+        "keys": [
+          [
+            "id",
+            1
+          ]
+        ],
+        "unique": true
+      }
+    ],
+    "circuits": [
+      {
+        "name": "uniq_circuit_id",
+        "keys": [
+          [
+            "id",
+            1
+          ]
+        ],
+        "unique": true
+      }
+    ],
+    "races": [
+      {
+        "name": "uniq_race_id",
+        "keys": [
+          [
+            "id",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "uniq_year_round",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "round",
+            1
+          ]
+        ],
+        "unique": true
+      }
+    ],
+    "race_results": [
+      {
+        "name": "uniq_race_driver",
+        "keys": [
+          [
+            "raceId",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "idx_year_driver",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "name": "idx_year_constructor",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "constructorId",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "qualifying_results": [
+      {
+        "name": "uniq_qual_race_driver",
+        "keys": [
+          [
+            "raceId",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "idx_qual_year_driver",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "pit_stops": [
+      {
+        "name": "uniq_pit_race_driver_stop",
+        "keys": [
+          [
+            "raceId",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ],
+          [
+            "stop",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "idx_pit_year_constructor",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "constructorId",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "name": "idx_pit_year_race",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "raceId",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "driver_standings": [
+      {
+        "name": "uniq_ds_race_driver",
+        "keys": [
+          [
+            "raceId",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "idx_ds_year_driver",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "driverId",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "constructor_standings": [
+      {
+        "name": "uniq_cs_race_constructor",
+        "keys": [
+          [
+            "raceId",
+            1
+          ],
+          [
+            "constructorId",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "name": "idx_cs_year_constructor",
+        "keys": [
+          [
+            "year",
+            1
+          ],
+          [
+            "constructorId",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ]
+  },
+  "relationship_results": [
+    {
+      "relationship": "races.circuitId -> circuits.id",
+      "total_docs": 256,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "race_results.raceId -> races.id",
+      "total_docs": 5207,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "race_results.driverId -> drivers.id",
+      "total_docs": 5207,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "race_results.constructorId -> constructors.id",
+      "total_docs": 5207,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "qualifying_results.raceId -> races.id",
+      "total_docs": 5190,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "qualifying_results.driverId -> drivers.id",
+      "total_docs": 5190,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "qualifying_results.constructorId -> constructors.id",
+      "total_docs": 5190,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "pit_stops.raceId -> races.id",
+      "total_docs": 9117,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "pit_stops.driverId -> drivers.id",
+      "total_docs": 9117,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "pit_stops.constructorId -> constructors.id",
+      "total_docs": 9117,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "driver_standings.raceId -> races.id",
+      "total_docs": 5364,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "driver_standings.driverId -> drivers.id",
+      "total_docs": 5364,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "constructor_standings.raceId -> races.id",
+      "total_docs": 2599,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "relationship": "constructor_standings.constructorId -> constructors.id",
+      "total_docs": 2599,
+      "orphans": 0,
+      "status": "PASS"
+    }
+  ],
+  "demo_single_lookup": [
+    {
+      "positionNumber": 1,
+      "constructorId": "mercedes",
+      "points": 25.0,
+      "race": "2015 Formula 1 Rolex Australian Grand Prix",
+      "driverName": "Lewis Hamilton"
+    },
+    {
+      "positionNumber": 2,
+      "constructorId": "mercedes",
+      "points": 18.0,
+      "race": "2015 Formula 1 Rolex Australian Grand Prix",
+      "driverName": "Nico Rosberg"
+    },
+    {
+      "positionNumber": 3,
+      "constructorId": "ferrari",
+      "points": 15.0,
+      "race": "2015 Formula 1 Rolex Australian Grand Prix",
+      "driverName": "Sebastian Vettel"
+    }
+  ],
+  "demo_two_field_lookup": [
+    {
+      "raceId": 917,
+      "driverId": "lewis-hamilton",
+      "positionsGained": 0,
+      "qualPos": 1,
+      "gridPos": 1,
+      "racePos": 1,
+      "q3": "1:26.327"
+    },
+    {
+      "raceId": 917,
+      "driverId": "nico-rosberg",
+      "positionsGained": 0,
+      "qualPos": 2,
+      "gridPos": 2,
+      "racePos": 2,
+      "q3": "1:26.921"
+    },
+    {
+      "raceId": 917,
+      "driverId": "sebastian-vettel",
+      "positionsGained": 1,
+      "qualPos": 4,
+      "gridPos": 4,
+      "racePos": 3,
+      "q3": "1:27.757"
+    },
+    {
+      "raceId": 917,
+      "driverId": "felipe-massa",
+      "positionsGained": -1,
+      "qualPos": 3,
+      "gridPos": 3,
+      "racePos": 4,
+      "q3": "1:27.718"
+    },
+    {
+      "raceId": 917,
+      "driverId": "felipe-nasr",
+      "positionsGained": 5,
+      "qualPos": 11,
+      "gridPos": 10,
+      "racePos": 5,
+      "q3": null
+    }
+  ]
+}

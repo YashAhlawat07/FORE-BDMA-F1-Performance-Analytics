@@ -1,0 +1,123 @@
+{
+  "query_id": "BP2_Q4_driver_contribution_top4_teams",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "constructorId": {
+          "$in": [
+            "mercedes",
+            "red-bull",
+            "ferrari",
+            "mclaren"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "constructorId": "$constructorId",
+          "driverId": "$driverId"
+        },
+        "starts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "driverPointsForTeam": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "_id.driverId",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id.constructorId",
+        "driverId": "$_id.driverId",
+        "driverName": "$driver.name",
+        "starts": 1,
+        "wins": 1,
+        "podiums": 1,
+        "driverPointsForTeam": {
+          "$round": [
+            "$driverPointsForTeam",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "constructorId": 1,
+        "driverPointsForTeam": -1
+      }
+    }
+  ]
+}

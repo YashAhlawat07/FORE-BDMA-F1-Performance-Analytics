@@ -1,0 +1,1226 @@
+{
+  "query_id": "BP2_Q2_constructor_season_trends",
+  "result_count": 122,
+  "results": [
+    {
+      "wins": 16,
+      "podiums": 32,
+      "year": 2015,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 19,
+      "seasonGPPoints": 703.0,
+      "pointsPerRace": 37.0
+    },
+    {
+      "wins": 3,
+      "podiums": 16,
+      "year": 2015,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 19,
+      "seasonGPPoints": 428.0,
+      "pointsPerRace": 22.53
+    },
+    {
+      "wins": 0,
+      "podiums": 4,
+      "year": 2015,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 19,
+      "seasonGPPoints": 257.0,
+      "pointsPerRace": 13.53
+    },
+    {
+      "wins": 0,
+      "podiums": 3,
+      "year": 2015,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 19,
+      "seasonGPPoints": 187.0,
+      "pointsPerRace": 9.84
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2015,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "races": 19,
+      "seasonGPPoints": 136.0,
+      "pointsPerRace": 7.16
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2015,
+      "constructorId": "lotus-f1",
+      "constructorName": "Lotus",
+      "races": 19,
+      "seasonGPPoints": 78.0,
+      "pointsPerRace": 4.11
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2015,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "races": 19,
+      "seasonGPPoints": 67.0,
+      "pointsPerRace": 3.53
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2015,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "races": 19,
+      "seasonGPPoints": 36.0,
+      "pointsPerRace": 1.89
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2015,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 19,
+      "seasonGPPoints": 27.0,
+      "pointsPerRace": 1.42
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2015,
+      "constructorId": "marussia",
+      "constructorName": "Marussia",
+      "races": 19,
+      "seasonGPPoints": 0,
+      "pointsPerRace": 0.0
+    },
+    {
+      "wins": 19,
+      "podiums": 33,
+      "year": 2016,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 21,
+      "seasonGPPoints": 765.0,
+      "pointsPerRace": 36.43
+    },
+    {
+      "wins": 2,
+      "podiums": 16,
+      "year": 2016,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 21,
+      "seasonGPPoints": 468.0,
+      "pointsPerRace": 22.29
+    },
+    {
+      "wins": 0,
+      "podiums": 11,
+      "year": 2016,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 21,
+      "seasonGPPoints": 398.0,
+      "pointsPerRace": 18.95
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2016,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "races": 21,
+      "seasonGPPoints": 173.0,
+      "pointsPerRace": 8.24
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2016,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 21,
+      "seasonGPPoints": 138.0,
+      "pointsPerRace": 6.57
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 21,
+      "seasonGPPoints": 76.0,
+      "pointsPerRace": 3.62
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "races": 21,
+      "seasonGPPoints": 63.0,
+      "pointsPerRace": 3.0
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 21,
+      "seasonGPPoints": 29.0,
+      "pointsPerRace": 1.38
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "races": 21,
+      "seasonGPPoints": 8.0,
+      "pointsPerRace": 0.38
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "races": 21,
+      "seasonGPPoints": 2.0,
+      "pointsPerRace": 0.1
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2016,
+      "constructorId": "manor",
+      "constructorName": "Manor",
+      "races": 21,
+      "seasonGPPoints": 1.0,
+      "pointsPerRace": 0.05
+    },
+    {
+      "wins": 12,
+      "podiums": 26,
+      "year": 2017,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 20,
+      "seasonGPPoints": 668.0,
+      "pointsPerRace": 33.4
+    },
+    {
+      "wins": 5,
+      "podiums": 20,
+      "year": 2017,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 20,
+      "seasonGPPoints": 522.0,
+      "pointsPerRace": 26.1
+    },
+    {
+      "wins": 3,
+      "podiums": 13,
+      "year": 2017,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 20,
+      "seasonGPPoints": 368.0,
+      "pointsPerRace": 18.4
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "races": 20,
+      "seasonGPPoints": 187.0,
+      "pointsPerRace": 9.35
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2017,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 20,
+      "seasonGPPoints": 83.0,
+      "pointsPerRace": 4.15
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "races": 20,
+      "seasonGPPoints": 57.0,
+      "pointsPerRace": 2.85
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "races": 20,
+      "seasonGPPoints": 53.0,
+      "pointsPerRace": 2.65
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 20,
+      "seasonGPPoints": 47.0,
+      "pointsPerRace": 2.35
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 20,
+      "seasonGPPoints": 30.0,
+      "pointsPerRace": 1.5
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2017,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "races": 20,
+      "seasonGPPoints": 5.0,
+      "pointsPerRace": 0.25
+    },
+    {
+      "wins": 11,
+      "podiums": 25,
+      "year": 2018,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 21,
+      "seasonGPPoints": 655.0,
+      "pointsPerRace": 31.19
+    },
+    {
+      "wins": 6,
+      "podiums": 24,
+      "year": 2018,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 21,
+      "seasonGPPoints": 571.0,
+      "pointsPerRace": 27.19
+    },
+    {
+      "wins": 4,
+      "podiums": 13,
+      "year": 2018,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 21,
+      "seasonGPPoints": 419.0,
+      "pointsPerRace": 19.95
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "races": 21,
+      "seasonGPPoints": 122.0,
+      "pointsPerRace": 5.81
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2018,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "races": 21,
+      "seasonGPPoints": 111.0,
+      "pointsPerRace": 5.29
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 21,
+      "seasonGPPoints": 93.0,
+      "pointsPerRace": 4.43
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 21,
+      "seasonGPPoints": 62.0,
+      "pointsPerRace": 2.95
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "races": 21,
+      "seasonGPPoints": 48.0,
+      "pointsPerRace": 2.29
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "races": 21,
+      "seasonGPPoints": 33.0,
+      "pointsPerRace": 1.57
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2018,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 21,
+      "seasonGPPoints": 7.0,
+      "pointsPerRace": 0.33
+    },
+    {
+      "wins": 15,
+      "podiums": 32,
+      "year": 2019,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 21,
+      "seasonGPPoints": 739.0,
+      "pointsPerRace": 35.19
+    },
+    {
+      "wins": 3,
+      "podiums": 19,
+      "year": 2019,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 21,
+      "seasonGPPoints": 504.0,
+      "pointsPerRace": 24.0
+    },
+    {
+      "wins": 3,
+      "podiums": 9,
+      "year": 2019,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 21,
+      "seasonGPPoints": 417.0,
+      "pointsPerRace": 19.86
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2019,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 21,
+      "seasonGPPoints": 145.0,
+      "pointsPerRace": 6.9
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2019,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "races": 21,
+      "seasonGPPoints": 91.0,
+      "pointsPerRace": 4.33
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2019,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "races": 21,
+      "seasonGPPoints": 85.0,
+      "pointsPerRace": 4.05
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2019,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "races": 21,
+      "seasonGPPoints": 73.0,
+      "pointsPerRace": 3.48
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2019,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "races": 21,
+      "seasonGPPoints": 57.0,
+      "pointsPerRace": 2.71
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2019,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 21,
+      "seasonGPPoints": 28.0,
+      "pointsPerRace": 1.33
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2019,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 21,
+      "seasonGPPoints": 1.0,
+      "pointsPerRace": 0.05
+    },
+    {
+      "wins": 13,
+      "podiums": 25,
+      "year": 2020,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 17,
+      "seasonGPPoints": 573.0,
+      "pointsPerRace": 33.71
+    },
+    {
+      "wins": 2,
+      "podiums": 13,
+      "year": 2020,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 17,
+      "seasonGPPoints": 319.0,
+      "pointsPerRace": 18.76
+    },
+    {
+      "wins": 1,
+      "podiums": 4,
+      "year": 2020,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "races": 17,
+      "seasonGPPoints": 210.0,
+      "pointsPerRace": 12.35
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2020,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 17,
+      "seasonGPPoints": 202.0,
+      "pointsPerRace": 11.88
+    },
+    {
+      "wins": 0,
+      "podiums": 3,
+      "year": 2020,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "races": 17,
+      "seasonGPPoints": 181.0,
+      "pointsPerRace": 10.65
+    },
+    {
+      "wins": 0,
+      "podiums": 3,
+      "year": 2020,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 17,
+      "seasonGPPoints": 131.0,
+      "pointsPerRace": 7.71
+    },
+    {
+      "wins": 1,
+      "podiums": 1,
+      "year": 2020,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "races": 17,
+      "seasonGPPoints": 107.0,
+      "pointsPerRace": 6.29
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2020,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "races": 17,
+      "seasonGPPoints": 8.0,
+      "pointsPerRace": 0.47
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2020,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 17,
+      "seasonGPPoints": 3.0,
+      "pointsPerRace": 0.18
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2020,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 17,
+      "seasonGPPoints": 0,
+      "pointsPerRace": 0.0
+    },
+    {
+      "wins": 9,
+      "podiums": 28,
+      "year": 2021,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 22,
+      "seasonGPPoints": 604.5,
+      "pointsPerRace": 27.48
+    },
+    {
+      "wins": 11,
+      "podiums": 23,
+      "year": 2021,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 22,
+      "seasonGPPoints": 578.5,
+      "pointsPerRace": 26.3
+    },
+    {
+      "wins": 0,
+      "podiums": 5,
+      "year": 2021,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 22,
+      "seasonGPPoints": 322.5,
+      "pointsPerRace": 14.66
+    },
+    {
+      "wins": 1,
+      "podiums": 5,
+      "year": 2021,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 22,
+      "seasonGPPoints": 274.0,
+      "pointsPerRace": 12.45
+    },
+    {
+      "wins": 1,
+      "podiums": 2,
+      "year": 2021,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 22,
+      "seasonGPPoints": 155.0,
+      "pointsPerRace": 7.05
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2021,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "races": 22,
+      "seasonGPPoints": 142.0,
+      "pointsPerRace": 6.45
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2021,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 22,
+      "seasonGPPoints": 77.0,
+      "pointsPerRace": 3.5
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2021,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 22,
+      "seasonGPPoints": 23.0,
+      "pointsPerRace": 1.05
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2021,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "races": 22,
+      "seasonGPPoints": 13.0,
+      "pointsPerRace": 0.59
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2021,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 22,
+      "seasonGPPoints": 0,
+      "pointsPerRace": 0.0
+    },
+    {
+      "wins": 17,
+      "podiums": 28,
+      "year": 2022,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 22,
+      "seasonGPPoints": 724.0,
+      "pointsPerRace": 32.91
+    },
+    {
+      "wins": 4,
+      "podiums": 20,
+      "year": 2022,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 22,
+      "seasonGPPoints": 519.0,
+      "pointsPerRace": 23.59
+    },
+    {
+      "wins": 1,
+      "podiums": 17,
+      "year": 2022,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 22,
+      "seasonGPPoints": 495.0,
+      "pointsPerRace": 22.5
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 22,
+      "seasonGPPoints": 170.0,
+      "pointsPerRace": 7.73
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2022,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 22,
+      "seasonGPPoints": 150.0,
+      "pointsPerRace": 6.82
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 22,
+      "seasonGPPoints": 55.0,
+      "pointsPerRace": 2.5
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "races": 22,
+      "seasonGPPoints": 53.0,
+      "pointsPerRace": 2.41
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "races": 22,
+      "seasonGPPoints": 35.0,
+      "pointsPerRace": 1.59
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 22,
+      "seasonGPPoints": 33.0,
+      "pointsPerRace": 1.5
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2022,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 22,
+      "seasonGPPoints": 8.0,
+      "pointsPerRace": 0.36
+    },
+    {
+      "wins": 21,
+      "podiums": 30,
+      "year": 2023,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 22,
+      "seasonGPPoints": 790.0,
+      "pointsPerRace": 35.91
+    },
+    {
+      "wins": 0,
+      "podiums": 8,
+      "year": 2023,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 22,
+      "seasonGPPoints": 374.0,
+      "pointsPerRace": 17.0
+    },
+    {
+      "wins": 1,
+      "podiums": 9,
+      "year": 2023,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 22,
+      "seasonGPPoints": 363.0,
+      "pointsPerRace": 16.5
+    },
+    {
+      "wins": 0,
+      "podiums": 9,
+      "year": 2023,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 22,
+      "seasonGPPoints": 266.0,
+      "pointsPerRace": 12.09
+    },
+    {
+      "wins": 0,
+      "podiums": 8,
+      "year": 2023,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 22,
+      "seasonGPPoints": 266.0,
+      "pointsPerRace": 12.09
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2023,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 22,
+      "seasonGPPoints": 110.0,
+      "pointsPerRace": 5.0
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2023,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 22,
+      "seasonGPPoints": 26.0,
+      "pointsPerRace": 1.18
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2023,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "races": 22,
+      "seasonGPPoints": 22.0,
+      "pointsPerRace": 1.0
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2023,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "races": 22,
+      "seasonGPPoints": 16.0,
+      "pointsPerRace": 0.73
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2023,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 22,
+      "seasonGPPoints": 9.0,
+      "pointsPerRace": 0.41
+    },
+    {
+      "wins": 6,
+      "podiums": 21,
+      "year": 2024,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 24,
+      "seasonGPPoints": 609.0,
+      "pointsPerRace": 25.38
+    },
+    {
+      "wins": 5,
+      "podiums": 22,
+      "year": 2024,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 24,
+      "seasonGPPoints": 595.0,
+      "pointsPerRace": 24.79
+    },
+    {
+      "wins": 9,
+      "podiums": 18,
+      "year": 2024,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 24,
+      "seasonGPPoints": 537.0,
+      "pointsPerRace": 22.38
+    },
+    {
+      "wins": 4,
+      "podiums": 9,
+      "year": 2024,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 24,
+      "seasonGPPoints": 433.0,
+      "pointsPerRace": 18.04
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2024,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 24,
+      "seasonGPPoints": 94.0,
+      "pointsPerRace": 3.92
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2024,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 24,
+      "seasonGPPoints": 63.0,
+      "pointsPerRace": 2.62
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2024,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 24,
+      "seasonGPPoints": 51.0,
+      "pointsPerRace": 2.12
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2024,
+      "constructorId": "rb",
+      "constructorName": "RB",
+      "races": 24,
+      "seasonGPPoints": 40.0,
+      "pointsPerRace": 1.67
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2024,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 24,
+      "seasonGPPoints": 17.0,
+      "pointsPerRace": 0.71
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2024,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "races": 24,
+      "seasonGPPoints": 4.0,
+      "pointsPerRace": 0.17
+    },
+    {
+      "wins": 14,
+      "podiums": 34,
+      "year": 2025,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 24,
+      "seasonGPPoints": 775.0,
+      "pointsPerRace": 32.29
+    },
+    {
+      "wins": 2,
+      "podiums": 12,
+      "year": 2025,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 24,
+      "seasonGPPoints": 424.0,
+      "pointsPerRace": 17.67
+    },
+    {
+      "wins": 8,
+      "podiums": 15,
+      "year": 2025,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 24,
+      "seasonGPPoints": 410.0,
+      "pointsPerRace": 17.08
+    },
+    {
+      "wins": 0,
+      "podiums": 7,
+      "year": 2025,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 24,
+      "seasonGPPoints": 360.0,
+      "pointsPerRace": 15.0
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "year": 2025,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 24,
+      "seasonGPPoints": 124.0,
+      "pointsPerRace": 5.17
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2025,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "races": 24,
+      "seasonGPPoints": 88.0,
+      "pointsPerRace": 3.67
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2025,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 24,
+      "seasonGPPoints": 80.0,
+      "pointsPerRace": 3.33
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2025,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 24,
+      "seasonGPPoints": 73.0,
+      "pointsPerRace": 3.04
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "year": 2025,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "races": 24,
+      "seasonGPPoints": 70.0,
+      "pointsPerRace": 2.92
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2025,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 24,
+      "seasonGPPoints": 20.0,
+      "pointsPerRace": 0.83
+    },
+    {
+      "wins": 13,
+      "podiums": 27,
+      "year": 2026,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "races": 23,
+      "seasonGPPoints": 671.0,
+      "pointsPerRace": 29.17
+    },
+    {
+      "wins": 2,
+      "podiums": 13,
+      "year": 2026,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "races": 23,
+      "seasonGPPoints": 484.0,
+      "pointsPerRace": 21.04
+    },
+    {
+      "wins": 5,
+      "podiums": 17,
+      "year": 2026,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "races": 23,
+      "seasonGPPoints": 465.0,
+      "pointsPerRace": 20.22
+    },
+    {
+      "wins": 3,
+      "podiums": 12,
+      "year": 2026,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "races": 23,
+      "seasonGPPoints": 430.0,
+      "pointsPerRace": 18.7
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "races": 23,
+      "seasonGPPoints": 108.0,
+      "pointsPerRace": 4.7
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "races": 23,
+      "seasonGPPoints": 87.0,
+      "pointsPerRace": 3.78
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "races": 23,
+      "seasonGPPoints": 28.0,
+      "pointsPerRace": 1.22
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "audi",
+      "constructorName": "Audi",
+      "races": 23,
+      "seasonGPPoints": 27.0,
+      "pointsPerRace": 1.17
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "races": 23,
+      "seasonGPPoints": 16.0,
+      "pointsPerRace": 0.7
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "races": 23,
+      "seasonGPPoints": 7.0,
+      "pointsPerRace": 0.3
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "year": 2026,
+      "constructorId": "cadillac",
+      "constructorName": "Cadillac",
+      "races": 23,
+      "seasonGPPoints": 0,
+      "pointsPerRace": 0.0
+    }
+  ]
+}

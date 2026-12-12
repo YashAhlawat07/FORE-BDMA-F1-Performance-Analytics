@@ -1,0 +1,112 @@
+{
+  "query_id": "BP2_Q2_constructor_season_trends",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": {
+          "year": "$year",
+          "constructorId": "$constructorId"
+        },
+        "racesSet": {
+          "$addToSet": "$raceId"
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "seasonGPPoints": {
+          "$sum": {
+            "$ifNull": [
+              "$points",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "constructors",
+        "localField": "_id.constructorId",
+        "foreignField": "id",
+        "as": "constructor"
+      }
+    },
+    {
+      "$unwind": "$constructor"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "year": "$_id.year",
+        "constructorId": "$_id.constructorId",
+        "constructorName": "$constructor.name",
+        "races": {
+          "$size": "$racesSet"
+        },
+        "wins": 1,
+        "podiums": 1,
+        "seasonGPPoints": {
+          "$round": [
+            "$seasonGPPoints",
+            1
+          ]
+        },
+        "pointsPerRace": {
+          "$round": [
+            {
+              "$divide": [
+                "$seasonGPPoints",
+                {
+                  "$size": "$racesSet"
+                }
+              ]
+            },
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "year": 1,
+        "seasonGPPoints": -1
+      }
+    }
+  ]
+}

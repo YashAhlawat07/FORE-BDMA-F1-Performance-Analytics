@@ -1,0 +1,114 @@
+{
+  "query_id": "BP4_Q2_constructor_pit_sensitivity_all",
+  "collection": "pit_stops",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$constructorId",
+        "totalStops": {
+          "$sum": 1
+        },
+        "gt60sCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  "$timeMillis",
+                  60000
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "allMedianMs": {
+          "$median": {
+            "input": "$timeMillis",
+            "method": "approximate"
+          }
+        },
+        "allMeanMs": {
+          "$avg": "$timeMillis"
+        },
+        "allMaxMs": {
+          "$max": "$timeMillis"
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "constructors",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "constructor"
+      }
+    },
+    {
+      "$unwind": "$constructor"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id",
+        "constructorName": "$constructor.name",
+        "totalStops": 1,
+        "gt60sCount": 1,
+        "gt60sPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$gt60sCount",
+                    "$totalStops"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        },
+        "allMedianSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$allMedianMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "allMeanSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$allMeanMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "allMaxSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$allMaxMs",
+                1000
+              ]
+            },
+            3
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "allMedianSec": 1
+      }
+    }
+  ]
+}

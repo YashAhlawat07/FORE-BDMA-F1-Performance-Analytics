@@ -1,0 +1,69 @@
+{
+  "query_id": "BP3_Q4_top_recoveries_and_losses",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "positionNumber": {
+          "$ne": null
+        },
+        "gridPositionNumber": {
+          "$ne": null
+        }
+      }
+    },
+    {
+      "$addFields": {
+        "calcGained": {
+          "$subtract": [
+            "$gridPositionNumber",
+            "$positionNumber"
+          ]
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "drivers",
+        "localField": "driverId",
+        "foreignField": "id",
+        "as": "driver"
+      }
+    },
+    {
+      "$unwind": "$driver"
+    },
+    {
+      "$lookup": {
+        "from": "races",
+        "localField": "raceId",
+        "foreignField": "id",
+        "as": "race"
+      }
+    },
+    {
+      "$unwind": "$race"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "year": 1,
+        "round": 1,
+        "raceName": "$race.officialName",
+        "driverName": "$driver.name",
+        "constructorId": 1,
+        "gridPositionNumber": 1,
+        "positionNumber": 1,
+        "positionsGained": "$calcGained"
+      }
+    },
+    {
+      "$sort": {
+        "positionsGained": -1
+      }
+    },
+    {
+      "$limit": 10
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "query_id": "BP4_Q1_constructor_pit_primary_le60s",
+  "collection": "pit_stops",
+  "pipeline": [
+    {
+      "$match": {
+        "timeMillis": {
+          "$lte": 60000
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$constructorId",
+        "stopCount": {
+          "$sum": 1
+        },
+        "medianMs": {
+          "$median": {
+            "input": "$timeMillis",
+            "method": "approximate"
+          }
+        },
+        "meanMs": {
+          "$avg": "$timeMillis"
+        },
+        "minMs": {
+          "$min": "$timeMillis"
+        },
+        "maxMs": {
+          "$max": "$timeMillis"
+        },
+        "stdDevMs": {
+          "$stdDevPop": "$timeMillis"
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "constructors",
+        "localField": "_id",
+        "foreignField": "id",
+        "as": "constructor"
+      }
+    },
+    {
+      "$unwind": "$constructor"
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "constructorId": "$_id",
+        "constructorName": "$constructor.name",
+        "stopCount": 1,
+        "medianSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$medianMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "meanSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$meanMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "minSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$minMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "maxSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$maxMs",
+                1000
+              ]
+            },
+            3
+          ]
+        },
+        "stdDevSec": {
+          "$round": [
+            {
+              "$divide": [
+                "$stdDevMs",
+                1000
+              ]
+            },
+            3
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "medianSec": 1
+      }
+    }
+  ]
+}

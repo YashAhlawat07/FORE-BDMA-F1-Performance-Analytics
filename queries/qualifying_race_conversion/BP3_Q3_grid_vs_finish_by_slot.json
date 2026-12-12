@@ -1,0 +1,128 @@
+{
+  "query_id": "BP3_Q3_grid_vs_finish_by_slot",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "gridPositionNumber": {
+          "$gte": 1,
+          "$lte": 20
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$gridPositionNumber",
+        "startsFromSlot": {
+          "$sum": 1
+        },
+        "classifiedCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$ne": [
+                  "$positionNumber",
+                  null
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "wins": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  1
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "gridPosition": "$_id",
+        "startsFromSlot": 1,
+        "classifiedCount": 1,
+        "winRatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$wins",
+                    "$startsFromSlot"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "podiumRatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$podiums",
+                    "$startsFromSlot"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "gridPosition": 1
+      }
+    }
+  ]
+}

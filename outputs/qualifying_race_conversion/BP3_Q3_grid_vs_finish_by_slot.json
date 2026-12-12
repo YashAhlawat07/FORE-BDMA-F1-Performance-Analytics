@@ -1,0 +1,166 @@
+{
+  "query_id": "BP3_Q3_grid_vs_finish_by_slot",
+  "result_count": 20,
+  "results": [
+    {
+      "startsFromSlot": 255,
+      "classifiedCount": 236,
+      "gridPosition": 1,
+      "winRatePct": 55.3,
+      "podiumRatePct": 82.0,
+      "avgFinishPos": 1.97
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 243,
+      "gridPosition": 2,
+      "winRatePct": 23.4,
+      "podiumRatePct": 71.5,
+      "avgFinishPos": 3.26
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 234,
+      "gridPosition": 3,
+      "winRatePct": 9.8,
+      "podiumRatePct": 53.5,
+      "avgFinishPos": 4.06
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 231,
+      "gridPosition": 4,
+      "winRatePct": 3.9,
+      "podiumRatePct": 36.3,
+      "avgFinishPos": 4.48
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 223,
+      "gridPosition": 5,
+      "winRatePct": 1.6,
+      "podiumRatePct": 17.6,
+      "avgFinishPos": 5.89
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 228,
+      "gridPosition": 6,
+      "winRatePct": 2.0,
+      "podiumRatePct": 12.5,
+      "avgFinishPos": 6.45
+    },
+    {
+      "startsFromSlot": 253,
+      "classifiedCount": 229,
+      "gridPosition": 7,
+      "winRatePct": 0.4,
+      "podiumRatePct": 7.5,
+      "avgFinishPos": 7.66
+    },
+    {
+      "startsFromSlot": 255,
+      "classifiedCount": 212,
+      "gridPosition": 8,
+      "winRatePct": 0.4,
+      "podiumRatePct": 2.7,
+      "avgFinishPos": 8.38
+    },
+    {
+      "startsFromSlot": 256,
+      "classifiedCount": 216,
+      "gridPosition": 9,
+      "winRatePct": 0.4,
+      "podiumRatePct": 2.0,
+      "avgFinishPos": 8.86
+    },
+    {
+      "startsFromSlot": 253,
+      "classifiedCount": 213,
+      "gridPosition": 10,
+      "winRatePct": 1.6,
+      "podiumRatePct": 3.2,
+      "avgFinishPos": 9.72
+    },
+    {
+      "startsFromSlot": 254,
+      "classifiedCount": 214,
+      "gridPosition": 11,
+      "winRatePct": 0.0,
+      "podiumRatePct": 1.6,
+      "avgFinishPos": 10.31
+    },
+    {
+      "startsFromSlot": 255,
+      "classifiedCount": 204,
+      "gridPosition": 12,
+      "winRatePct": 0.0,
+      "podiumRatePct": 1.2,
+      "avgFinishPos": 10.94
+    },
+    {
+      "startsFromSlot": 254,
+      "classifiedCount": 206,
+      "gridPosition": 13,
+      "winRatePct": 0.0,
+      "podiumRatePct": 0.8,
+      "avgFinishPos": 11.47
+    },
+    {
+      "startsFromSlot": 253,
+      "classifiedCount": 214,
+      "gridPosition": 14,
+      "winRatePct": 0.8,
+      "podiumRatePct": 1.2,
+      "avgFinishPos": 12.48
+    },
+    {
+      "startsFromSlot": 255,
+      "classifiedCount": 218,
+      "gridPosition": 15,
+      "winRatePct": 0.0,
+      "podiumRatePct": 1.2,
+      "avgFinishPos": 12.25
+    },
+    {
+      "startsFromSlot": 253,
+      "classifiedCount": 201,
+      "gridPosition": 16,
+      "winRatePct": 0.0,
+      "podiumRatePct": 0.4,
+      "avgFinishPos": 13.29
+    },
+    {
+      "startsFromSlot": 254,
+      "classifiedCount": 213,
+      "gridPosition": 17,
+      "winRatePct": 0.4,
+      "podiumRatePct": 1.2,
+      "avgFinishPos": 13.58
+    },
+    {
+      "startsFromSlot": 248,
+      "classifiedCount": 202,
+      "gridPosition": 18,
+      "winRatePct": 0.0,
+      "podiumRatePct": 0.4,
+      "avgFinishPos": 14.07
+    },
+    {
+      "startsFromSlot": 235,
+      "classifiedCount": 191,
+      "gridPosition": 19,
+      "winRatePct": 0.4,
+      "podiumRatePct": 1.7,
+      "avgFinishPos": 13.95
+    },
+    {
+      "startsFromSlot": 181,
+      "classifiedCount": 141,
+      "gridPosition": 20,
+      "winRatePct": 0.0,
+      "podiumRatePct": 1.7,
+      "avgFinishPos": 14.23
+    }
+  ]
+}

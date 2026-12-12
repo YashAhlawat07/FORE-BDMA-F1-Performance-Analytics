@@ -1,0 +1,303 @@
+{
+  "query_id": "BP2_Q3_constructor_era_comparison",
+  "result_count": 33,
+  "results": [
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "era": "2015-2021",
+      "races": 60,
+      "pointsPerRace": 1.3
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "era": "2022-2026",
+      "races": 44,
+      "pointsPerRace": 1.57
+    },
+    {
+      "wins": 1,
+      "podiums": 2,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "era": "2015-2021",
+      "races": 39,
+      "pointsPerRace": 6.38
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "era": "2022-2026",
+      "races": 44,
+      "pointsPerRace": 1.3
+    },
+    {
+      "wins": 1,
+      "podiums": 2,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "era": "2015-2021",
+      "races": 22,
+      "pointsPerRace": 7.05
+    },
+    {
+      "wins": 0,
+      "podiums": 4,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 3.91
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "era": "2015-2021",
+      "races": 22,
+      "pointsPerRace": 3.5
+    },
+    {
+      "wins": 0,
+      "podiums": 8,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 4.37
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "audi",
+      "constructorName": "Audi",
+      "era": "2022-2026",
+      "races": 23,
+      "pointsPerRace": 1.17
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "cadillac",
+      "constructorName": "Cadillac",
+      "era": "2022-2026",
+      "races": 23,
+      "pointsPerRace": 0.0
+    },
+    {
+      "wins": 17,
+      "podiums": 98,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "era": "2015-2021",
+      "races": 141,
+      "pointsPerRace": 20.4
+    },
+    {
+      "wins": 12,
+      "podiums": 71,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 20.18
+    },
+    {
+      "wins": 0,
+      "podiums": 4,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "era": "2015-2021",
+      "races": 81,
+      "pointsPerRace": 7.49
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "era": "2015-2021",
+      "races": 122,
+      "pointsPerRace": 1.64
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 1.69
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "era": "2022-2026",
+      "races": 48,
+      "pointsPerRace": 1.54
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "lotus-f1",
+      "constructorName": "Lotus",
+      "era": "2015-2021",
+      "races": 19,
+      "pointsPerRace": 4.11
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "manor",
+      "constructorName": "Manor",
+      "era": "2015-2021",
+      "races": 21,
+      "pointsPerRace": 0.05
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "marussia",
+      "constructorName": "Marussia",
+      "era": "2015-2021",
+      "races": 19,
+      "pointsPerRace": 0.0
+    },
+    {
+      "wins": 1,
+      "podiums": 8,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "era": "2015-2021",
+      "races": 141,
+      "pointsPerRace": 5.79
+    },
+    {
+      "wins": 23,
+      "podiums": 77,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 19.39
+    },
+    {
+      "wins": 95,
+      "podiums": 201,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "era": "2015-2021",
+      "races": 141,
+      "pointsPerRace": 33.39
+    },
+    {
+      "wins": 20,
+      "podiums": 73,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 20.84
+    },
+    {
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "era": "2022-2026",
+      "races": 47,
+      "pointsPerRace": 4.17
+    },
+    {
+      "wins": 1,
+      "podiums": 4,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "era": "2015-2021",
+      "races": 38,
+      "pointsPerRace": 7.45
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "rb",
+      "constructorName": "RB",
+      "era": "2022-2026",
+      "races": 24,
+      "pointsPerRace": 1.67
+    },
+    {
+      "wins": 25,
+      "podiums": 90,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "era": "2015-2021",
+      "races": 141,
+      "pointsPerRace": 19.55
+    },
+    {
+      "wins": 60,
+      "podiums": 108,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 25.44
+    },
+    {
+      "wins": 0,
+      "podiums": 3,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "era": "2015-2021",
+      "races": 100,
+      "pointsPerRace": 4.59
+    },
+    {
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "era": "2015-2021",
+      "races": 81,
+      "pointsPerRace": 1.12
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "era": "2015-2021",
+      "races": 102,
+      "pointsPerRace": 2.95
+    },
+    {
+      "wins": 0,
+      "podiums": 7,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "era": "2015-2021",
+      "races": 141,
+      "pointsPerRace": 3.61
+    },
+    {
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "era": "2022-2026",
+      "races": 115,
+      "pointsPerRace": 1.66
+    }
+  ]
+}

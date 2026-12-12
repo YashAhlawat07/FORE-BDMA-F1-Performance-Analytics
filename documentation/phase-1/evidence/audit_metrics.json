@@ -1,0 +1,2518 @@
+{
+  "filtering_report": {
+    "races": {
+      "source_file": "f1db-races.csv",
+      "output_file": "f1db-races.csv",
+      "original_rows": 1172,
+      "filtered_rows": 256,
+      "excluded_rows": 916,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 47
+    },
+    "race_results": {
+      "source_file": "f1db-races-race-results.csv",
+      "output_file": "f1db-races-race-results.csv",
+      "original_rows": 27797,
+      "filtered_rows": 5207,
+      "excluded_rows": 22590,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 34
+    },
+    "qualifying_results": {
+      "source_file": "f1db-races-qualifying-results.csv",
+      "output_file": "f1db-races-qualifying-results.csv",
+      "original_rows": 27214,
+      "filtered_rows": 5190,
+      "excluded_rows": 22024,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 24
+    },
+    "pit_stops": {
+      "source_file": "f1db-races-pit-stops.csv",
+      "output_file": "f1db-races-pit-stops.csv",
+      "original_rows": 22867,
+      "filtered_rows": 9117,
+      "excluded_rows": 13750,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 15
+    },
+    "driver_standings": {
+      "source_file": "f1db-races-driver-standings.csv",
+      "output_file": "f1db-races-driver-standings.csv",
+      "original_rows": 21735,
+      "filtered_rows": 5364,
+      "excluded_rows": 16371,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 10
+    },
+    "constructor_standings": {
+      "source_file": "f1db-races-constructor-standings.csv",
+      "output_file": "f1db-races-constructor-standings.csv",
+      "original_rows": 10742,
+      "filtered_rows": 2599,
+      "excluded_rows": 8143,
+      "condition": "2015 <= year <= 2026",
+      "min_year": 2015,
+      "max_year": 2026,
+      "columns": 11
+    },
+    "drivers": {
+      "source_file": "f1db-drivers.csv",
+      "output_file": "f1db-drivers.csv",
+      "original_rows": 921,
+      "filtered_rows": 59,
+      "excluded_rows": 862,
+      "condition": "id in union(driverId from race_results, qualifying_results, pit_stops, driver_standings)",
+      "min_year": null,
+      "max_year": null,
+      "columns": 32,
+      "referenced_unique_ids": 59
+    },
+    "constructors": {
+      "source_file": "f1db-constructors.csv",
+      "output_file": "f1db-constructors.csv",
+      "original_rows": 187,
+      "filtered_rows": 23,
+      "excluded_rows": 164,
+      "condition": "id in union(constructorId from race_results, qualifying_results, pit_stops, constructor_standings)",
+      "min_year": null,
+      "max_year": null,
+      "columns": 22,
+      "referenced_unique_ids": 23
+    },
+    "circuits": {
+      "source_file": "f1db-circuits.csv",
+      "output_file": "f1db-circuits.csv",
+      "original_rows": 78,
+      "filtered_rows": 33,
+      "excluded_rows": 45,
+      "condition": "id in circuits referenced by filtered races (circuitId)",
+      "min_year": null,
+      "max_year": null,
+      "columns": 13,
+      "referenced_unique_ids": 33
+    }
+  },
+  "missing_audit": {
+    "races": {
+      "row_count": 256,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 256
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "date": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "2015-03-15",
+          "unique_non_null": 256
+        },
+        "time": {
+          "null_count": 185,
+          "null_pct": 72.27,
+          "observed_type": "string",
+          "example": "15:00",
+          "unique_non_null": 15
+        },
+        "grandPrixId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "australia",
+          "unique_non_null": 38
+        },
+        "officialName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "2015 Formula 1 Rolex Australian Grand Prix",
+          "unique_non_null": 256
+        },
+        "qualifyingFormat": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "KNOCKOUT",
+          "unique_non_null": 3
+        },
+        "sprintQualifyingFormat": {
+          "null_count": 232,
+          "null_pct": 90.62,
+          "observed_type": "string",
+          "example": "SPRINT_SHOOTOUT",
+          "unique_non_null": 1
+        },
+        "circuitId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "melbourne",
+          "unique_non_null": 33
+        },
+        "circuitLayoutId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "melbourne-1",
+          "unique_non_null": 39
+        },
+        "circuitType": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "STREET",
+          "unique_non_null": 3
+        },
+        "direction": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "CLOCKWISE",
+          "unique_non_null": 2
+        },
+        "courseLength": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "5.303",
+          "unique_non_null": 42
+        },
+        "turns": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "16",
+          "unique_non_null": 13
+        },
+        "laps": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "58",
+          "unique_non_null": 27
+        },
+        "distance": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "307.574",
+          "unique_non_null": 67
+        },
+        "scheduledLaps": {
+          "null_count": 235,
+          "null_pct": 91.8,
+          "observed_type": "integer",
+          "example": "70",
+          "unique_non_null": 11
+        },
+        "scheduledDistance": {
+          "null_count": 235,
+          "null_pct": 91.8,
+          "observed_type": "float",
+          "example": "306.630",
+          "unique_non_null": 17
+        },
+        "driversChampionshipDecider": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        },
+        "constructorsChampionshipDecider": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        },
+        "preQualifyingDate": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "preQualifyingTime": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "freePractice1Date": {
+          "null_count": 185,
+          "null_pct": 72.27,
+          "observed_type": "string",
+          "example": "2024-02-29",
+          "unique_non_null": 71
+        },
+        "freePractice1Time": {
+          "null_count": 185,
+          "null_pct": 72.27,
+          "observed_type": "string",
+          "example": "11:30",
+          "unique_non_null": 16
+        },
+        "freePractice2Date": {
+          "null_count": 203,
+          "null_pct": 79.3,
+          "observed_type": "string",
+          "example": "2024-02-29",
+          "unique_non_null": 53
+        },
+        "freePractice2Time": {
+          "null_count": 203,
+          "null_pct": 79.3,
+          "observed_type": "string",
+          "example": "15:00",
+          "unique_non_null": 12
+        },
+        "freePractice3Date": {
+          "null_count": 203,
+          "null_pct": 79.3,
+          "observed_type": "string",
+          "example": "2024-03-01",
+          "unique_non_null": 53
+        },
+        "freePractice3Time": {
+          "null_count": 203,
+          "null_pct": 79.3,
+          "observed_type": "string",
+          "example": "12:30",
+          "unique_non_null": 12
+        },
+        "freePractice4Date": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "freePractice4Time": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "qualifying1Date": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "qualifying1Time": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "qualifying2Date": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "qualifying2Time": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "qualifyingDate": {
+          "null_count": 185,
+          "null_pct": 72.27,
+          "observed_type": "string",
+          "example": "2024-03-01",
+          "unique_non_null": 71
+        },
+        "qualifyingTime": {
+          "null_count": 185,
+          "null_pct": 72.27,
+          "observed_type": "string",
+          "example": "16:00",
+          "unique_non_null": 16
+        },
+        "sprintQualifyingDate": {
+          "null_count": 238,
+          "null_pct": 92.97,
+          "observed_type": "string",
+          "example": "2024-04-19",
+          "unique_non_null": 18
+        },
+        "sprintQualifyingTime": {
+          "null_count": 238,
+          "null_pct": 92.97,
+          "observed_type": "string",
+          "example": "07:30",
+          "unique_non_null": 8
+        },
+        "sprintRaceDate": {
+          "null_count": 238,
+          "null_pct": 92.97,
+          "observed_type": "string",
+          "example": "2024-04-20",
+          "unique_non_null": 18
+        },
+        "sprintRaceTime": {
+          "null_count": 238,
+          "null_pct": 92.97,
+          "observed_type": "string",
+          "example": "03:00",
+          "unique_non_null": 8
+        },
+        "sprintRaceLaps": {
+          "null_count": 226,
+          "null_pct": 88.28,
+          "observed_type": "integer",
+          "example": "17",
+          "unique_non_null": 8
+        },
+        "sprintRaceDistance": {
+          "null_count": 226,
+          "null_pct": 88.28,
+          "observed_type": "float",
+          "example": "100.013",
+          "unique_non_null": 19
+        },
+        "sprintRaceScheduledLaps": {
+          "null_count": 252,
+          "null_pct": 98.44,
+          "observed_type": "integer",
+          "example": "24",
+          "unique_non_null": 3
+        },
+        "sprintRaceScheduledDistance": {
+          "null_count": 252,
+          "null_pct": 98.44,
+          "observed_type": "float",
+          "example": "103.506",
+          "unique_non_null": 3
+        },
+        "warmingUpDate": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "warmingUpTime": {
+          "null_count": 256,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        }
+      }
+    },
+    "race_results": {
+      "row_count": 5207,
+      "columns": {
+        "raceId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 256
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "positionDisplayOrder": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "positionNumber": {
+          "null_count": 778,
+          "null_pct": 14.94,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "positionText": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "1",
+          "unique_non_null": 27
+        },
+        "driverNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "44",
+          "unique_non_null": 52
+        },
+        "driverId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "lewis-hamilton",
+          "unique_non_null": 59
+        },
+        "constructorId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 23
+        },
+        "engineManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 11
+        },
+        "tyreManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "pirelli",
+          "unique_non_null": 1
+        },
+        "sharedCar": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 1
+        },
+        "laps": {
+          "null_count": 43,
+          "null_pct": 0.83,
+          "observed_type": "integer",
+          "example": "58",
+          "unique_non_null": 79
+        },
+        "time": {
+          "null_count": 2404,
+          "null_pct": 46.17,
+          "observed_type": "string",
+          "example": "1:31:54.067",
+          "unique_non_null": 2801
+        },
+        "timeMillis": {
+          "null_count": 2404,
+          "null_pct": 46.17,
+          "observed_type": "integer",
+          "example": "5514067",
+          "unique_non_null": 2801
+        },
+        "timePenalty": {
+          "null_count": 4963,
+          "null_pct": 95.31,
+          "observed_type": "float",
+          "example": "5.000",
+          "unique_non_null": 7
+        },
+        "timePenaltyMillis": {
+          "null_count": 4963,
+          "null_pct": 95.31,
+          "observed_type": "integer",
+          "example": "5000",
+          "unique_non_null": 6
+        },
+        "gap": {
+          "null_count": 1124,
+          "null_pct": 21.59,
+          "observed_type": "string",
+          "example": "+1.360",
+          "unique_non_null": 2524
+        },
+        "gapMillis": {
+          "null_count": 2660,
+          "null_pct": 51.09,
+          "observed_type": "integer",
+          "example": "1360",
+          "unique_non_null": 2515
+        },
+        "gapLaps": {
+          "null_count": 3671,
+          "null_pct": 70.5,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 9
+        },
+        "interval": {
+          "null_count": 2665,
+          "null_pct": 51.18,
+          "observed_type": "string",
+          "example": "+1.360",
+          "unique_non_null": 2291
+        },
+        "intervalMillis": {
+          "null_count": 2665,
+          "null_pct": 51.18,
+          "observed_type": "integer",
+          "example": "1360",
+          "unique_non_null": 2291
+        },
+        "reasonRetired": {
+          "null_count": 4330,
+          "null_pct": 83.16,
+          "observed_type": "string",
+          "example": "Wheel",
+          "unique_non_null": 77
+        },
+        "points": {
+          "null_count": 2647,
+          "null_pct": 50.84,
+          "observed_type": "float",
+          "example": "25",
+          "unique_non_null": 22
+        },
+        "polePosition": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "true",
+          "unique_non_null": 2
+        },
+        "qualificationPositionNumber": {
+          "null_count": 96,
+          "null_pct": 1.84,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "qualificationPositionText": {
+          "null_count": 17,
+          "null_pct": 0.33,
+          "observed_type": "string",
+          "example": "1",
+          "unique_non_null": 27
+        },
+        "gridPositionNumber": {
+          "null_count": 147,
+          "null_pct": 2.82,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "gridPositionText": {
+          "null_count": 15,
+          "null_pct": 0.29,
+          "observed_type": "string",
+          "example": "1",
+          "unique_non_null": 23
+        },
+        "positionsGained": {
+          "null_count": 778,
+          "null_pct": 14.94,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 38
+        },
+        "pitStops": {
+          "null_count": 20,
+          "null_pct": 0.38,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 8
+        },
+        "fastestLap": {
+          "null_count": 20,
+          "null_pct": 0.38,
+          "observed_type": "boolean",
+          "example": "true",
+          "unique_non_null": 2
+        },
+        "driverOfTheDay": {
+          "null_count": 400,
+          "null_pct": 7.68,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        },
+        "grandSlam": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        }
+      }
+    },
+    "qualifying_results": {
+      "row_count": 5190,
+      "columns": {
+        "raceId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 256
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "positionDisplayOrder": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "positionNumber": {
+          "null_count": 77,
+          "null_pct": 1.48,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 22
+        },
+        "positionText": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "1",
+          "unique_non_null": 25
+        },
+        "driverNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "44",
+          "unique_non_null": 52
+        },
+        "driverId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "lewis-hamilton",
+          "unique_non_null": 59
+        },
+        "constructorId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 23
+        },
+        "engineManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 11
+        },
+        "tyreManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "pirelli",
+          "unique_non_null": 1
+        },
+        "time": {
+          "null_count": 5190,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "timeMillis": {
+          "null_count": 5190,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "q1": {
+          "null_count": 55,
+          "null_pct": 1.06,
+          "observed_type": "string",
+          "example": "1:28.586",
+          "unique_non_null": 4829
+        },
+        "q1Millis": {
+          "null_count": 55,
+          "null_pct": 1.06,
+          "observed_type": "integer",
+          "example": "88586",
+          "unique_non_null": 4829
+        },
+        "q2": {
+          "null_count": 1376,
+          "null_pct": 26.51,
+          "observed_type": "string",
+          "example": "1:26.894",
+          "unique_non_null": 3637
+        },
+        "q2Millis": {
+          "null_count": 1376,
+          "null_pct": 26.51,
+          "observed_type": "integer",
+          "example": "86894",
+          "unique_non_null": 3637
+        },
+        "q3": {
+          "null_count": 2697,
+          "null_pct": 51.97,
+          "observed_type": "string",
+          "example": "1:26.327",
+          "unique_non_null": 2401
+        },
+        "q3Millis": {
+          "null_count": 2697,
+          "null_pct": 51.97,
+          "observed_type": "integer",
+          "example": "86327",
+          "unique_non_null": 2401
+        },
+        "gap": {
+          "null_count": 2956,
+          "null_pct": 56.96,
+          "observed_type": "float",
+          "example": "+0.594",
+          "unique_non_null": 1396
+        },
+        "gapMillis": {
+          "null_count": 2956,
+          "null_pct": 56.96,
+          "observed_type": "integer",
+          "example": "594",
+          "unique_non_null": 1396
+        },
+        "interval": {
+          "null_count": 2957,
+          "null_pct": 56.97,
+          "observed_type": "float",
+          "example": "+0.594",
+          "unique_non_null": 621
+        },
+        "intervalMillis": {
+          "null_count": 2957,
+          "null_pct": 56.97,
+          "observed_type": "integer",
+          "example": "594",
+          "unique_non_null": 621
+        },
+        "laps": {
+          "null_count": 13,
+          "null_pct": 0.25,
+          "observed_type": "integer",
+          "example": "16",
+          "unique_non_null": 35
+        }
+      }
+    },
+    "pit_stops": {
+      "row_count": 9117,
+      "columns": {
+        "raceId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 255
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "positionDisplayOrder": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 101
+        },
+        "positionNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 101
+        },
+        "positionText": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 101
+        },
+        "driverNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "9",
+          "unique_non_null": 52
+        },
+        "driverId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "marcus-ericsson",
+          "unique_non_null": 59
+        },
+        "constructorId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "sauber",
+          "unique_non_null": 23
+        },
+        "engineManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "ferrari",
+          "unique_non_null": 11
+        },
+        "tyreManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "pirelli",
+          "unique_non_null": 1
+        },
+        "stop": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 7
+        },
+        "lap": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 75
+        },
+        "time": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "22.681",
+          "unique_non_null": 6610
+        },
+        "timeMillis": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "22681",
+          "unique_non_null": 6610
+        }
+      }
+    },
+    "driver_standings": {
+      "row_count": 5364,
+      "columns": {
+        "raceId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 256
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "positionDisplayOrder": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 25
+        },
+        "positionNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 25
+        },
+        "positionText": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 25
+        },
+        "driverId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "lewis-hamilton",
+          "unique_non_null": 58
+        },
+        "points": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "25",
+          "unique_non_null": 396
+        },
+        "positionsGained": {
+          "null_count": 194,
+          "null_pct": 3.62,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 21
+        },
+        "championshipWon": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        }
+      }
+    },
+    "constructor_standings": {
+      "row_count": 2599,
+      "columns": {
+        "raceId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "917",
+          "unique_non_null": 256
+        },
+        "year": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2015",
+          "unique_non_null": 12
+        },
+        "round": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 24
+        },
+        "positionDisplayOrder": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 11
+        },
+        "positionNumber": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 11
+        },
+        "positionText": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 11
+        },
+        "constructorId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 23
+        },
+        "engineManufacturerId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "mercedes",
+          "unique_non_null": 11
+        },
+        "points": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "43",
+          "unique_non_null": 505
+        },
+        "positionsGained": {
+          "null_count": 117,
+          "null_pct": 4.5,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 11
+        },
+        "championshipWon": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "boolean",
+          "example": "false",
+          "unique_non_null": 2
+        }
+      }
+    },
+    "drivers": {
+      "row_count": 59,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "alexander-albon",
+          "unique_non_null": 59
+        },
+        "name": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Alexander Albon",
+          "unique_non_null": 59
+        },
+        "firstName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Alexander",
+          "unique_non_null": 53
+        },
+        "lastName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Albon",
+          "unique_non_null": 59
+        },
+        "fullName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Alexander Philippe Albon Ansusinha",
+          "unique_non_null": 59
+        },
+        "abbreviation": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "ALB",
+          "unique_non_null": 58
+        },
+        "permanentNumber": {
+          "null_count": 31,
+          "null_pct": 52.54,
+          "observed_type": "integer",
+          "example": "23",
+          "unique_non_null": 28
+        },
+        "gender": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "MALE",
+          "unique_non_null": 1
+        },
+        "dateOfBirth": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "1996-03-23",
+          "unique_non_null": 59
+        },
+        "dateOfDeath": {
+          "null_count": 59,
+          "null_pct": 100.0,
+          "observed_type": "all-null",
+          "example": null,
+          "unique_non_null": 0
+        },
+        "placeOfBirth": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "London",
+          "unique_non_null": 56
+        },
+        "countryOfBirthCountryId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "united-kingdom",
+          "unique_non_null": 25
+        },
+        "nationalityCountryId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "thailand",
+          "unique_non_null": 25
+        },
+        "secondNationalityCountryId": {
+          "null_count": 57,
+          "null_pct": 96.61,
+          "observed_type": "string",
+          "example": "mauritania",
+          "unique_non_null": 2
+        },
+        "bestChampionshipPosition": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "7",
+          "unique_non_null": 23
+        },
+        "bestStartingGridPosition": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "4",
+          "unique_non_null": 17
+        },
+        "bestRaceResult": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "3",
+          "unique_non_null": 16
+        },
+        "bestSprintRaceResult": {
+          "null_count": 23,
+          "null_pct": 38.98,
+          "observed_type": "integer",
+          "example": "6",
+          "unique_non_null": 15
+        },
+        "totalChampionshipWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 5
+        },
+        "totalRaceEntries": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "152",
+          "unique_non_null": 53
+        },
+        "totalRaceStarts": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "149",
+          "unique_non_null": 55
+        },
+        "totalRaceWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 16
+        },
+        "totalRaceLaps": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "8077",
+          "unique_non_null": 59
+        },
+        "totalPodiums": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "2",
+          "unique_non_null": 25
+        },
+        "totalPoints": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "318",
+          "unique_non_null": 46
+        },
+        "totalChampionshipPoints": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "318",
+          "unique_non_null": 46
+        },
+        "totalPolePositions": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 16
+        },
+        "totalFastestLaps": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 18
+        },
+        "totalSprintRaceStarts": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "27",
+          "unique_non_null": 19
+        },
+        "totalSprintRaceWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 6
+        },
+        "totalDriverOfTheDay": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "4",
+          "unique_non_null": 15
+        },
+        "totalGrandSlams": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 5
+        }
+      }
+    },
+    "constructors": {
+      "row_count": 23,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "alfa-romeo",
+          "unique_non_null": 23
+        },
+        "name": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Alfa Romeo",
+          "unique_non_null": 23
+        },
+        "fullName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Alfa Romeo Racing",
+          "unique_non_null": 22
+        },
+        "countryId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "italy",
+          "unique_non_null": 8
+        },
+        "bestChampionshipPosition": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "6",
+          "unique_non_null": 7
+        },
+        "bestStartingGridPosition": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 7
+        },
+        "bestRaceResult": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "1",
+          "unique_non_null": 9
+        },
+        "bestSprintRaceResult": {
+          "null_count": 8,
+          "null_pct": 34.78,
+          "observed_type": "integer",
+          "example": "7",
+          "unique_non_null": 8
+        },
+        "totalChampionshipWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 6
+        },
+        "totalRaceEntries": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "214",
+          "unique_non_null": 22
+        },
+        "totalRaceStarts": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "214",
+          "unique_non_null": 22
+        },
+        "totalRaceWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "10",
+          "unique_non_null": 10
+        },
+        "total1And2Finishes": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "4",
+          "unique_non_null": 8
+        },
+        "totalRaceLaps": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "20608",
+          "unique_non_null": 23
+        },
+        "totalPodiums": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "26",
+          "unique_non_null": 15
+        },
+        "totalPodiumRaces": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "18",
+          "unique_non_null": 16
+        },
+        "totalPoints": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "199",
+          "unique_non_null": 23
+        },
+        "totalChampionshipPoints": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "199",
+          "unique_non_null": 23
+        },
+        "totalPolePositions": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "12",
+          "unique_non_null": 9
+        },
+        "totalFastestLaps": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "16",
+          "unique_non_null": 12
+        },
+        "totalSprintRaceStarts": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "12",
+          "unique_non_null": 4
+        },
+        "totalSprintRaceWins": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "0",
+          "unique_non_null": 4
+        }
+      }
+    },
+    "circuits": {
+      "row_count": 33,
+      "columns": {
+        "id": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "austin",
+          "unique_non_null": 33
+        },
+        "name": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Americas",
+          "unique_non_null": 33
+        },
+        "fullName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Circuit of the Americas",
+          "unique_non_null": 33
+        },
+        "previousNames": {
+          "null_count": 24,
+          "null_pct": 72.73,
+          "observed_type": "string",
+          "example": "Circuit de Catalunya",
+          "unique_non_null": 9
+        },
+        "type": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "RACE",
+          "unique_non_null": 3
+        },
+        "direction": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "ANTI_CLOCKWISE",
+          "unique_non_null": 2
+        },
+        "placeName": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "Austin",
+          "unique_non_null": 33
+        },
+        "countryId": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "string",
+          "example": "united-states-of-america",
+          "unique_non_null": 27
+        },
+        "latitude": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "30.132778",
+          "unique_non_null": 33
+        },
+        "longitude": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "-97.641111",
+          "unique_non_null": 33
+        },
+        "length": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "float",
+          "example": "5.513",
+          "unique_non_null": 32
+        },
+        "turns": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "20",
+          "unique_non_null": 11
+        },
+        "totalRacesHeld": {
+          "null_count": 0,
+          "null_pct": 0.0,
+          "observed_type": "integer",
+          "example": "14",
+          "unique_non_null": 26
+        }
+      }
+    }
+  },
+  "key_audit": {
+    "races": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "id"
+          ],
+          "total_rows": 256,
+          "unique_combinations": 256,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "year",
+            "round"
+          ],
+          "total_rows": 256,
+          "unique_combinations": 256,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "race_results": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "raceId",
+            "driverId"
+          ],
+          "total_rows": 5207,
+          "unique_combinations": 5207,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "driverId",
+            "constructorId"
+          ],
+          "total_rows": 5207,
+          "unique_combinations": 5207,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "positionDisplayOrder"
+          ],
+          "total_rows": 5207,
+          "unique_combinations": 5207,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ],
+      "shared_car_true_count": 0
+    },
+    "qualifying_results": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "raceId",
+            "driverId"
+          ],
+          "total_rows": 5190,
+          "unique_combinations": 5190,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "positionDisplayOrder"
+          ],
+          "total_rows": 5190,
+          "unique_combinations": 5190,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "pit_stops": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "raceId",
+            "driverId",
+            "stop"
+          ],
+          "total_rows": 9117,
+          "unique_combinations": 9117,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "positionDisplayOrder"
+          ],
+          "total_rows": 9117,
+          "unique_combinations": 9117,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "driver_standings": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "raceId",
+            "driverId"
+          ],
+          "total_rows": 5364,
+          "unique_combinations": 5364,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "positionDisplayOrder"
+          ],
+          "total_rows": 5364,
+          "unique_combinations": 5364,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "constructor_standings": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "raceId",
+            "constructorId"
+          ],
+          "total_rows": 2599,
+          "unique_combinations": 2599,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "constructorId",
+            "engineManufacturerId"
+          ],
+          "total_rows": 2599,
+          "unique_combinations": 2599,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        },
+        {
+          "key_fields": [
+            "raceId",
+            "positionDisplayOrder"
+          ],
+          "total_rows": 2599,
+          "unique_combinations": 2599,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "drivers": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "id"
+          ],
+          "total_rows": 59,
+          "unique_combinations": 59,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "constructors": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "id"
+          ],
+          "total_rows": 23,
+          "unique_combinations": 23,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    },
+    "circuits": {
+      "exact_row_duplicates": 0,
+      "candidate_keys": [
+        {
+          "key_fields": [
+            "id"
+          ],
+          "total_rows": 33,
+          "unique_combinations": 33,
+          "duplicate_combinations_count": 0,
+          "extra_duplicate_rows": 0,
+          "null_key_rows": 0,
+          "is_unique": true,
+          "sample_duplicates": {}
+        }
+      ]
+    }
+  },
+  "fk_audit": [
+    {
+      "relationship": "races.circuitId -> circuits.id",
+      "total_rows": 256,
+      "non_null_checked": 256,
+      "null_fk_rows": 0,
+      "valid_references": 256,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "races.grandPrixId -> grands_prix.id",
+      "total_rows": 256,
+      "non_null_checked": 256,
+      "null_fk_rows": 0,
+      "valid_references": 256,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "race_results.raceId -> races.id",
+      "total_rows": 5207,
+      "non_null_checked": 5207,
+      "null_fk_rows": 0,
+      "valid_references": 5207,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "race_results.driverId -> drivers.id",
+      "total_rows": 5207,
+      "non_null_checked": 5207,
+      "null_fk_rows": 0,
+      "valid_references": 5207,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "race_results.constructorId -> constructors.id",
+      "total_rows": 5207,
+      "non_null_checked": 5207,
+      "null_fk_rows": 0,
+      "valid_references": 5207,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "race_results.engineManufacturerId -> engine_manufacturers.id",
+      "total_rows": 5207,
+      "non_null_checked": 5207,
+      "null_fk_rows": 0,
+      "valid_references": 5207,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "race_results.tyreManufacturerId -> tyre_manufacturers.id",
+      "total_rows": 5207,
+      "non_null_checked": 5207,
+      "null_fk_rows": 0,
+      "valid_references": 5207,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "qualifying_results.raceId -> races.id",
+      "total_rows": 5190,
+      "non_null_checked": 5190,
+      "null_fk_rows": 0,
+      "valid_references": 5190,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "qualifying_results.driverId -> drivers.id",
+      "total_rows": 5190,
+      "non_null_checked": 5190,
+      "null_fk_rows": 0,
+      "valid_references": 5190,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "qualifying_results.constructorId -> constructors.id",
+      "total_rows": 5190,
+      "non_null_checked": 5190,
+      "null_fk_rows": 0,
+      "valid_references": 5190,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "qualifying_results.engineManufacturerId -> engine_manufacturers.id",
+      "total_rows": 5190,
+      "non_null_checked": 5190,
+      "null_fk_rows": 0,
+      "valid_references": 5190,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "qualifying_results.tyreManufacturerId -> tyre_manufacturers.id",
+      "total_rows": 5190,
+      "non_null_checked": 5190,
+      "null_fk_rows": 0,
+      "valid_references": 5190,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "pit_stops.raceId -> races.id",
+      "total_rows": 9117,
+      "non_null_checked": 9117,
+      "null_fk_rows": 0,
+      "valid_references": 9117,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "pit_stops.driverId -> drivers.id",
+      "total_rows": 9117,
+      "non_null_checked": 9117,
+      "null_fk_rows": 0,
+      "valid_references": 9117,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "pit_stops.constructorId -> constructors.id",
+      "total_rows": 9117,
+      "non_null_checked": 9117,
+      "null_fk_rows": 0,
+      "valid_references": 9117,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "pit_stops.engineManufacturerId -> engine_manufacturers.id",
+      "total_rows": 9117,
+      "non_null_checked": 9117,
+      "null_fk_rows": 0,
+      "valid_references": 9117,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "pit_stops.tyreManufacturerId -> tyre_manufacturers.id",
+      "total_rows": 9117,
+      "non_null_checked": 9117,
+      "null_fk_rows": 0,
+      "valid_references": 9117,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "driver_standings.raceId -> races.id",
+      "total_rows": 5364,
+      "non_null_checked": 5364,
+      "null_fk_rows": 0,
+      "valid_references": 5364,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "driver_standings.driverId -> drivers.id",
+      "total_rows": 5364,
+      "non_null_checked": 5364,
+      "null_fk_rows": 0,
+      "valid_references": 5364,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "constructor_standings.raceId -> races.id",
+      "total_rows": 2599,
+      "non_null_checked": 2599,
+      "null_fk_rows": 0,
+      "valid_references": 2599,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "constructor_standings.constructorId -> constructors.id",
+      "total_rows": 2599,
+      "non_null_checked": 2599,
+      "null_fk_rows": 0,
+      "valid_references": 2599,
+      "orphan_references": 0,
+      "missing_ids": {}
+    },
+    {
+      "relationship": "constructor_standings.engineManufacturerId -> engine_manufacturers.id",
+      "total_rows": 2599,
+      "non_null_checked": 2599,
+      "null_fk_rows": 0,
+      "valid_references": 2599,
+      "orphan_references": 0,
+      "missing_ids": {}
+    }
+  ],
+  "pit_audit": {
+    "total_rows": 9117,
+    "non_null_timeMillis": 9117,
+    "null_timeMillis": 0,
+    "min_ms": 12804,
+    "p5_ms": 18578,
+    "median_ms": 23946,
+    "mean_ms": 101960.38,
+    "p95_ms": 732022,
+    "p99_ms": 2008789,
+    "max_ms": 3069017,
+    "gt_60s_count": 514,
+    "gt_120s_count": 479,
+    "gt_300s_count": 477,
+    "gt_1000s_count": 406,
+    "lt_10s_count": 0,
+    "by_year_summary": {
+      "2015": {
+        "count": 740,
+        "min_ms": 16128,
+        "median_ms": 24257.5,
+        "max_ms": 107394,
+        "gt_60s": 3
+      },
+      "2016": {
+        "count": 989,
+        "min_ms": 16218,
+        "median_ms": 24093,
+        "max_ms": 2011266,
+        "gt_60s": 77
+      },
+      "2017": {
+        "count": 694,
+        "min_ms": 14943,
+        "median_ms": 23726.5,
+        "max_ms": 1594609,
+        "gt_60s": 19
+      },
+      "2018": {
+        "count": 537,
+        "min_ms": 14998,
+        "median_ms": 23654,
+        "max_ms": 395824,
+        "gt_60s": 1
+      },
+      "2019": {
+        "count": 653,
+        "min_ms": 15069,
+        "median_ms": 23580,
+        "max_ms": 123388,
+        "gt_60s": 4
+      },
+      "2020": {
+        "count": 594,
+        "min_ms": 16365,
+        "median_ms": 24614.5,
+        "max_ms": 1530188,
+        "gt_60s": 62
+      },
+      "2021": {
+        "count": 798,
+        "min_ms": 14881,
+        "median_ms": 24255.0,
+        "max_ms": 2077164,
+        "gt_60s": 110
+      },
+      "2022": {
+        "count": 805,
+        "min_ms": 13973,
+        "median_ms": 23904,
+        "max_ms": 3069017,
+        "gt_60s": 53
+      },
+      "2023": {
+        "count": 912,
+        "min_ms": 16246,
+        "median_ms": 24081.5,
+        "max_ms": 2485913,
+        "gt_60s": 104
+      },
+      "2024": {
+        "count": 825,
+        "min_ms": 15790,
+        "median_ms": 23580,
+        "max_ms": 2394053,
+        "gt_60s": 55
+      },
+      "2025": {
+        "count": 769,
+        "min_ms": 12804,
+        "median_ms": 23320,
+        "max_ms": 56757,
+        "gt_60s": 0
+      },
+      "2026": {
+        "count": 801,
+        "min_ms": 17082,
+        "median_ms": 24304,
+        "max_ms": 1846248,
+        "gt_60s": 26
+      }
+    },
+    "top_15_longest": [
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "lance-stroll",
+        "constructorId": "aston-martin",
+        "stop": "1",
+        "lap": "1",
+        "time": "51:09.017",
+        "timeMillis": 3069017
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "sebastian-vettel",
+        "constructorId": "aston-martin",
+        "stop": "1",
+        "lap": "1",
+        "time": "51:07.301",
+        "timeMillis": 3067301
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "mick-schumacher",
+        "constructorId": "haas",
+        "stop": "1",
+        "lap": "1",
+        "time": "51:05.174",
+        "timeMillis": 3065174
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "kevin-magnussen",
+        "constructorId": "haas",
+        "stop": "1",
+        "lap": "1",
+        "time": "51:03.613",
+        "timeMillis": 3063613
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "daniel-ricciardo",
+        "constructorId": "mclaren",
+        "stop": "1",
+        "lap": "1",
+        "time": "51:03.314",
+        "timeMillis": 3063314
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "valtteri-bottas",
+        "constructorId": "alfa-romeo",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:55.732",
+        "timeMillis": 3055732
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "fernando-alonso",
+        "constructorId": "alpine",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:55.700",
+        "timeMillis": 3055700
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "nicholas-latifi",
+        "constructorId": "williams",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:51.904",
+        "timeMillis": 3051904
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "pierre-gasly",
+        "constructorId": "alphatauri",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:48.950",
+        "timeMillis": 3048950
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "lewis-hamilton",
+        "constructorId": "mercedes",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:46.888",
+        "timeMillis": 3046888
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "lando-norris",
+        "constructorId": "mclaren",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:43.215",
+        "timeMillis": 3043215
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "max-verstappen",
+        "constructorId": "red-bull",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:37.323",
+        "timeMillis": 3037323
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "charles-leclerc",
+        "constructorId": "ferrari",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:36.360",
+        "timeMillis": 3036360
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "sergio-perez",
+        "constructorId": "red-bull",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:34.772",
+        "timeMillis": 3034772
+      },
+      {
+        "raceId": "1067",
+        "year": "2022",
+        "round": "10",
+        "driverId": "carlos-sainz-jr",
+        "constructorId": "ferrari",
+        "stop": "1",
+        "lap": "1",
+        "time": "50:31.752",
+        "timeMillis": 3031752
+      }
+    ],
+    "bottom_10_shortest": [
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "lando-norris",
+        "constructorId": "mclaren",
+        "stop": "3",
+        "lap": "4",
+        "time": "12.804",
+        "timeMillis": 12804
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "oscar-piastri",
+        "constructorId": "mclaren",
+        "stop": "3",
+        "lap": "4",
+        "time": "12.816",
+        "timeMillis": 12816
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "lando-norris",
+        "constructorId": "mclaren",
+        "stop": "2",
+        "lap": "3",
+        "time": "12.910",
+        "timeMillis": 12910
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "max-verstappen",
+        "constructorId": "red-bull",
+        "stop": "3",
+        "lap": "4",
+        "time": "12.938",
+        "timeMillis": 12938
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "oscar-piastri",
+        "constructorId": "mclaren",
+        "stop": "1",
+        "lap": "2",
+        "time": "13.078",
+        "timeMillis": 13078
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "lando-norris",
+        "constructorId": "mclaren",
+        "stop": "1",
+        "lap": "2",
+        "time": "13.341",
+        "timeMillis": 13341
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "max-verstappen",
+        "constructorId": "red-bull",
+        "stop": "1",
+        "lap": "2",
+        "time": "13.416",
+        "timeMillis": 13416
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "yuki-tsunoda",
+        "constructorId": "racing-bulls",
+        "stop": "3",
+        "lap": "4",
+        "time": "13.605",
+        "timeMillis": 13605
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "george-russell",
+        "constructorId": "mercedes",
+        "stop": "1",
+        "lap": "2",
+        "time": "13.672",
+        "timeMillis": 13672
+      },
+      {
+        "raceId": "1126",
+        "year": "2025",
+        "round": "1",
+        "driverId": "george-russell",
+        "constructorId": "mercedes",
+        "stop": "3",
+        "lap": "4",
+        "time": "13.696",
+        "timeMillis": 13696
+      }
+    ]
+  },
+  "unusual_audit": {
+    "race_results_non_numeric_positionText": {
+      "DNF": 714,
+      "DNS": 43,
+      "DNP": 2,
+      "DSQ": 17,
+      "NC": 2
+    },
+    "race_results_negative_positionsGained_count": 1267,
+    "race_results_min_positionsGained": -18,
+    "race_results_distinct_points": [
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      7.5,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      12.5,
+      13.0,
+      15.0,
+      16.0,
+      18.0,
+      19.0,
+      25.0,
+      26.0
+    ],
+    "race_results_half_point_races": [
+      [
+        "1047",
+        "2021",
+        "12"
+      ]
+    ],
+    "race_results_points_gt_26": [],
+    "race_results_pitStops_null_count": 20,
+    "race_results_pitStops_zero_count": 343,
+    "races_per_year": {
+      "2015": 19,
+      "2016": 21,
+      "2017": 20,
+      "2018": 21,
+      "2019": 21,
+      "2020": 17,
+      "2021": 22,
+      "2022": 22,
+      "2023": 22,
+      "2024": 24,
+      "2025": 24,
+      "2026": 23
+    }
+  }
+}

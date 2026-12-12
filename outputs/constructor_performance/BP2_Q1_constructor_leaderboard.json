@@ -1,0 +1,259 @@
+{
+  "query_id": "BP2_Q1_constructor_leaderboard",
+  "result_count": 23,
+  "results": [
+    {
+      "entries": 512,
+      "wins": 115,
+      "podiums": 274,
+      "constructorId": "mercedes",
+      "constructorName": "Mercedes",
+      "racesParticipated": 256,
+      "totalGPPoints": 7104.5,
+      "pointsPerRace": 27.75,
+      "pointsScoringEntryPct": 88.5
+    },
+    {
+      "entries": 512,
+      "wins": 85,
+      "podiums": 198,
+      "constructorId": "red-bull",
+      "constructorName": "Red Bull",
+      "racesParticipated": 256,
+      "totalGPPoints": 5682.5,
+      "pointsPerRace": 22.2,
+      "pointsScoringEntryPct": 78.3
+    },
+    {
+      "entries": 512,
+      "wins": 29,
+      "podiums": 169,
+      "constructorId": "ferrari",
+      "constructorName": "Ferrari",
+      "racesParticipated": 256,
+      "totalGPPoints": 5197.5,
+      "pointsPerRace": 20.3,
+      "pointsScoringEntryPct": 81.4
+    },
+    {
+      "entries": 512,
+      "wins": 24,
+      "podiums": 85,
+      "constructorId": "mclaren",
+      "constructorName": "McLaren",
+      "racesParticipated": 256,
+      "totalGPPoints": 3046.0,
+      "pointsPerRace": 11.9,
+      "pointsScoringEntryPct": 58.8
+    },
+    {
+      "entries": 511,
+      "wins": 0,
+      "podiums": 9,
+      "constructorId": "williams",
+      "constructorName": "Williams",
+      "racesParticipated": 256,
+      "totalGPPoints": 700.0,
+      "pointsPerRace": 2.73,
+      "pointsScoringEntryPct": 25.6
+    },
+    {
+      "entries": 162,
+      "wins": 0,
+      "podiums": 4,
+      "constructorId": "force-india",
+      "constructorName": "Force India",
+      "racesParticipated": 81,
+      "totalGPPoints": 607.0,
+      "pointsPerRace": 7.49,
+      "pointsScoringEntryPct": 66.7
+    },
+    {
+      "entries": 274,
+      "wins": 1,
+      "podiums": 6,
+      "constructorId": "alpine",
+      "constructorName": "Alpine",
+      "racesParticipated": 137,
+      "totalGPPoints": 605.0,
+      "pointsPerRace": 4.42,
+      "pointsScoringEntryPct": 44.5
+    },
+    {
+      "entries": 274,
+      "wins": 0,
+      "podiums": 9,
+      "constructorId": "aston-martin",
+      "constructorName": "Aston Martin",
+      "racesParticipated": 137,
+      "totalGPPoints": 579.0,
+      "pointsPerRace": 4.23,
+      "pointsScoringEntryPct": 38.0
+    },
+    {
+      "entries": 200,
+      "wins": 0,
+      "podiums": 3,
+      "constructorId": "renault",
+      "constructorName": "Renault",
+      "racesParticipated": 100,
+      "totalGPPoints": 459.0,
+      "pointsPerRace": 4.59,
+      "pointsScoringEntryPct": 39.5
+    },
+    {
+      "entries": 474,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "haas",
+      "constructorName": "Haas",
+      "racesParticipated": 237,
+      "totalGPPoints": 394.0,
+      "pointsPerRace": 1.66,
+      "pointsScoringEntryPct": 21.1
+    },
+    {
+      "entries": 166,
+      "wins": 1,
+      "podiums": 2,
+      "constructorId": "alphatauri",
+      "constructorName": "AlphaTauri",
+      "racesParticipated": 83,
+      "totalGPPoints": 306.0,
+      "pointsPerRace": 3.69,
+      "pointsScoringEntryPct": 34.3
+    },
+    {
+      "entries": 204,
+      "wins": 0,
+      "podiums": 2,
+      "constructorId": "toro-rosso",
+      "constructorName": "Toro Rosso",
+      "racesParticipated": 102,
+      "totalGPPoints": 301.0,
+      "pointsPerRace": 2.95,
+      "pointsScoringEntryPct": 35.8
+    },
+    {
+      "entries": 76,
+      "wins": 1,
+      "podiums": 4,
+      "constructorId": "racing-point",
+      "constructorName": "Racing Point",
+      "racesParticipated": 38,
+      "totalGPPoints": 283.0,
+      "pointsPerRace": 7.45,
+      "pointsScoringEntryPct": 55.3
+    },
+    {
+      "entries": 94,
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "racing-bulls",
+      "constructorName": "Racing Bulls",
+      "racesParticipated": 47,
+      "totalGPPoints": 196.0,
+      "pointsPerRace": 4.17,
+      "pointsScoringEntryPct": 45.7
+    },
+    {
+      "entries": 208,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "alfa-romeo",
+      "constructorName": "Alfa Romeo",
+      "racesParticipated": 104,
+      "totalGPPoints": 147.0,
+      "pointsPerRace": 1.41,
+      "pointsScoringEntryPct": 20.7
+    },
+    {
+      "entries": 162,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "sauber",
+      "constructorName": "Sauber",
+      "racesParticipated": 81,
+      "totalGPPoints": 91.0,
+      "pointsPerRace": 1.12,
+      "pointsScoringEntryPct": 18.5
+    },
+    {
+      "entries": 38,
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "lotus-f1",
+      "constructorName": "Lotus",
+      "racesParticipated": 19,
+      "totalGPPoints": 78.0,
+      "pointsPerRace": 4.11,
+      "pointsScoringEntryPct": 42.1
+    },
+    {
+      "entries": 96,
+      "wins": 0,
+      "podiums": 1,
+      "constructorId": "kick-sauber",
+      "constructorName": "Kick Sauber",
+      "racesParticipated": 48,
+      "totalGPPoints": 74.0,
+      "pointsPerRace": 1.54,
+      "pointsScoringEntryPct": 15.6
+    },
+    {
+      "entries": 48,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "rb",
+      "constructorName": "RB",
+      "racesParticipated": 24,
+      "totalGPPoints": 40.0,
+      "pointsPerRace": 1.67,
+      "pointsScoringEntryPct": 29.2
+    },
+    {
+      "entries": 46,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "audi",
+      "constructorName": "Audi",
+      "racesParticipated": 23,
+      "totalGPPoints": 27.0,
+      "pointsPerRace": 1.17,
+      "pointsScoringEntryPct": 21.7
+    },
+    {
+      "entries": 42,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "manor",
+      "constructorName": "Manor",
+      "racesParticipated": 21,
+      "totalGPPoints": 1.0,
+      "pointsPerRace": 0.05,
+      "pointsScoringEntryPct": 2.4
+    },
+    {
+      "entries": 38,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "marussia",
+      "constructorName": "Marussia",
+      "racesParticipated": 19,
+      "totalGPPoints": 0,
+      "pointsPerRace": 0.0,
+      "pointsScoringEntryPct": 0.0
+    },
+    {
+      "entries": 46,
+      "wins": 0,
+      "podiums": 0,
+      "constructorId": "cadillac",
+      "constructorName": "Cadillac",
+      "racesParticipated": 23,
+      "totalGPPoints": 0,
+      "pointsPerRace": 0.0,
+      "pointsScoringEntryPct": 0.0
+    }
+  ]
+}
