@@ -18,7 +18,8 @@ A MongoDB-based analysis of Formula 1 driver, constructor, qualifying, pit-stop 
 | **Dataset** | [F1DB](https://github.com/f1db/f1db), release `v2026.23.0` |
 | **Licence** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | **Period analysed** | 2015–2026 inclusive |
-| **Database** | `f1_analytics_2015_2026` |
+| **Local database** | `f1_analytics_2015_2026` |
+| **Atlas database** | `F1_analytics_2015-2026` (verified copy) |
 | **Tools** | MongoDB Community Server 8.0.4, MongoDB Compass, Python supporting scripts |
 
 ## Project objective
@@ -61,6 +62,8 @@ The project database contains **27,848 documents across nine collections**.
 | **Total** | **27,848** | **9 collections** |
 
 The database uses reference collections, event records and fact/snapshot collections connected through identifiers. Unique compound indexes protect the key race-entry and pit-stop combinations; supporting indexes assist common analytical filters and joins.
+
+A copy was transferred to MongoDB Atlas and verified against the local source: all **27,848 documents** matched by collection counts and canonical document-content hashes; all 17 user-created indexes, BSON type checks and 14 relationship checks also passed. The Atlas database is the source for the planned Atlas Charts dashboards; the local database remains the original analytical source.
 
 ## Selected findings
 
