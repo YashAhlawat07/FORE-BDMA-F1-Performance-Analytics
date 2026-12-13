@@ -41,7 +41,7 @@
   3. **Kimi Antonelli** (`+18`, P19 → P1, 2026 Italian GP)
   4. **Max Verstappen** (`+18`, P20 → P2, 2021 Russian GP)
   5. **Lewis Hamilton** (`+18`, P21 → P3, 2016 Belgian GP)
-- **Chart:** ![Grid vs Finish and Conversion](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp3_grid_vs_finish_and_conversion.png)
+- **Chart:** ![Grid vs Finish and Conversion](../../visualisations/charts/bp3_grid_vs_finish_and_conversion.png)
 
 ---
 
