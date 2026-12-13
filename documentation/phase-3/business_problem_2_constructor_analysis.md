@@ -2,6 +2,13 @@
 
 **Central Question:** How do constructors compare in Grand Prix points, wins, podiums, consistency, and season-by-season competitiveness (`2015–2026`)?  
 **Collections Used:** `race_results` (5,207 docs), `constructors` (23 docs), `drivers` (59 docs).  
+
+## Managerial problem and decision supported
+
+**Managerial challenge:** Constructor totals can hide differences in how consistently each car scores and how much each driver contributes. Teams need a fairer view of overall competitiveness than wins or total points alone.
+
+**Decision supported:** Benchmark constructor points and results per race, points-scoring entry frequency, and the balance of contributions across both drivers. Historical results do not reveal budgets, cost-cap efficiency or financial return.
+
 **MongoDB Queries:** `BP2_Q1`, `BP2_Q2`, `BP2_Q3`, `BP2_Q4`.
 
 ---
