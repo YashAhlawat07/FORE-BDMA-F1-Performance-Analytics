@@ -29,13 +29,17 @@ The project uses MongoDB collections and aggregation pipelines to turn historica
 
 ## Five business problems
 
-| # | Business problem | Main analytical focus |
+Each business problem describes a managerial challenge faced by a Formula 1 team. The analytical questions and metrics are used to investigate that challenge; they are not the business problem by themselves.
+
+| # | Business problem and managerial challenge | Decision the analysis is intended to support |
 |---|---|---|
-| **BP1** | Driver Performance and Consistency | Points, wins, podiums, top-10 rate, DNFs and points per start |
-| **BP2** | Constructor Competitiveness | Team points, wins, podiums, scoring-entry rate and driver contributions |
-| **BP3** | Qualifying-to-Race Conversion | Starting grid, qualifying performance, finishing position and net positions gained |
-| **BP4** | Pit-Stop Operational Efficiency | Pit-lane elapsed time, median performance, consistency and long-duration outliers |
-| **BP5** | Circuit Characteristics and Race Outcomes | Circuit type, track length, turn count, race outcomes, non-classification and net position movement |
+| **BP1** | **Driver Performance and Consistency Management:** Teams need to evaluate drivers beyond headline wins and podiums. Uneven points contributions, inconsistent finishes and non-finishes can affect a team's ability to score reliably across a season. | How can teams compare drivers using points contribution, points per start, top-10 consistency and DNF indicators, while recognising the influence of car competitiveness? |
+| **BP2** | **Constructor Competitiveness and Team Performance:** Teams need to understand how effectively their overall driver line-up converts race entries into points and strong results. A constructor's total performance can conceal an imbalance between its two drivers. | How can teams benchmark constructor results and assess whether points are being contributed consistently across both cars? |
+| **BP3** | **Qualifying-to-Race Conversion and Race Execution:** Teams need to understand whether their qualifying performance is being converted into expected race results. A strong starting position may not translate into a similarly strong finish, while grid-to-finish movement can reveal where outcomes differ from the starting position. | How can teams evaluate race outcomes against starting-grid position and identify patterns in conversion, recovery and lost positions? |
+| **BP4** | **Pit-Stop Operational Efficiency and Consistency:** Pit-stop operations are a time-sensitive part of race execution. Teams need to assess whether their pit-lane performance is consistently competitive and distinguish routine stops from unusually long events that can distort averages. | How can teams compare typical pit-lane elapsed time and variability, while separately investigating unusually long stops? |
+| **BP5** | **Circuit Characteristics and Race Preparation:** Teams compete at circuits with different layouts and physical characteristics. They need to understand how historical outcomes and reliability patterns vary across circuit types, lap lengths and turn counts when preparing for different venues. | How can teams use historical circuit profiles and race outcomes to inform preparation, while avoiding unsupported assumptions that circuit characteristics alone caused an outcome? |
+
+The project investigates these challenges using historical data from 2015–2026. The available data supports performance comparisons and descriptive associations; it does not isolate every factor affecting results or establish causation.
 
 ## Dataset and scope
 
