@@ -2,6 +2,13 @@
 
 **Central Question:** How do recorded pit-lane times vary across constructors, drivers, and seasons (`2015–2026`), and how do unusually long stops affect summary metrics?  
 **Collections Used:** `pit_stops` (9,117 docs), `constructors` (23 docs), `drivers` (59 docs).  
+
+## Managerial problem and decision supported
+
+**Managerial challenge:** Pit-lane operations are time-sensitive, but unusually long recorded stops can distort averages and make team comparisons misleading. Teams need to distinguish typical operational performance from exceptional events.
+
+**Decision supported:** Compare typical pit-lane elapsed time and variability using robust summaries, then investigate unusually long stops separately. The available field measures total pit-lane elapsed time, not stationary tyre-change time.
+
 **MongoDB Queries:** `BP4_Q1`, `BP4_Q2`, `BP4_Q3`, `BP4_Q4`.
 
 ---
