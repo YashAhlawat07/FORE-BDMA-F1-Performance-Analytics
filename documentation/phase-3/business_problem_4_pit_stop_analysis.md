@@ -45,8 +45,8 @@
 ### C. Intra-Team Driver Comparison (`BP4_Q4`)
 - Within Ferrari (`<= 60s`, min 50 stops), median pit-lane times are tightly clustered (`23.089s` Sainz, `23.342s` Hamilton, `23.346s` Leclerc, `23.474s` Vettel), confirming pit-lane execution is primarily a team-level process.
 - **Charts:**
-  - ![Constructor Pit Median vs Mean](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp4_constructor_pit_median_vs_mean.png)
-  - ![Season Pit Trends](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp4_pit_season_trends.png)
+  - ![Constructor Pit Median vs Mean](../../visualisations/charts/bp4_constructor_pit_median_vs_mean.png)
+  - ![Season Pit Trends](../../visualisations/charts/bp4_pit_season_trends.png)
 
 ---
 
