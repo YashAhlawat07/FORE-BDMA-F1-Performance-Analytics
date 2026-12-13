@@ -19,13 +19,13 @@
 - **Limitation:** Team rebrandings and regulation resets (`2017`, `2022`, `2026`) shift competitive baselines; financial budgets cannot be inferred.
 
 ### Insight 3: Saturday Grid Position Dominates Win Probability (BP3)
-- **Finding:** Pole position (`P1`) converted to a **55.3% win rate** and **82.0% podium rate**, while `P1 + P2` accounted for **78.7%** of all Grand Prix wins (`2015–2026`). Midfield drivers show higher `avgPositionsGained` (`+1.7` to `+2.97`) largely due to starting-grid ceiling/floor effects.
+- **Finding:** Pole position (`P1`) converted to a **55.3% win rate** and **82.0% podium rate**, while P1 and P2 starters won **201 of 256 Grands Prix (78.5%)** (`2015–2026`). Midfield drivers show higher `avgPositionsGained` (`+1.7` to `+2.97`) largely due to starting-grid ceiling/floor effects.
 - **Interpretation:** Qualifying execution is the strongest observable predictor of race podiums, whereas raw `positionsGained` rewards lower starting grids.
 - **Recommendation:** Prioritise Saturday qualifying pace and benchmark drivers against **grid-slot-adjusted expected finish** (`BP3_Q3`) rather than raw `positionsGained`.
 - **Limitation:** Correlation does not prove causation; Safety Cars, weather, and tyre strategy also shape race outcomes.
 
 ### Insight 4: Median Pit-Lane Time & Outlier Separation Are Essential for Pit Operations (BP4)
-- **Finding:** Across `9,117` stops, `514` stops (`5.64%`) exceeded `60s` (up to `3,069.017s` during the 2022 British GP red flag), inflating constructor means by **4x–6x** while medians shifted by `< 0.3s` (`23.18s–23.58s` for top teams).
-- **Interpretation:** Unfiltered mean pit-stop times are statistically invalid for comparing pit-crew efficiency.
+- **Finding:** Across `9,117` stops, `514` stops (`5.64%`) exceeded `60s` (up to `3,069.017s` during the 2022 British GP red flag), inflating means by roughly **4x–6x** for several high-volume teams. For Mercedes, Red Bull, Ferrari and McLaren, medians shifted by less than `0.3s`; the separate `RB` constructor record (72 primary stops) is an exception, shifting by `0.678s`.
+- **Interpretation:** Unfiltered mean pit-lane times can mislead direct operational comparisons because exceptional long-duration events strongly distort the average.
 - **Recommendation:** Use **median** and **standard deviation** on `timeMillis <= 60000` for operational benchmarking, and audit `> 60s` stops in a separate exception log.
 - **Limitation:** `timeMillis` captures total pit-lane transit time (not stationary tyre-change time) and omits tyre compound/strategy context.
