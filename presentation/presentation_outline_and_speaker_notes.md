@@ -1,13 +1,32 @@
-# Final Presentation Outline & Speaker Notes (12-Minute Deck)
+# Final Presentation — 8 Slides / 7 Minutes
 
-1. **Slide 1 — Title & Team:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis (`2015–2026`), FORE School of Management PGDM-BDA, 5 group members & roll numbers.
-2. **Slide 2 — Why F1 & F1DB (`2015–2026`):** Structured multi-entity domain; F1DB `v2026.23.0` (CC BY 4.0); starts in 2015 (Max Verstappen's debut, 256 Grands Prix).
-3. **Slide 3 — Data Quality & Null Preservation:** 47 raw CSVs → 9 core collections (`27,848` docs); 0 duplicates, 0 orphans; structural nulls preserved; pit-lane elapsed time vs. stationary time explained.
-4. **Slide 4 — MongoDB Architecture & Indexing:** 9 referenced collections (`f1_analytics_2015_2026`), 10 unique + 7 supporting indexes, single-field & two-field `$lookup` (`raceId` + `driverId`).
-5. **Slide 5 — BP1 (Driver Performance):** Chart `bp1_driver_points_and_efficiency.png` — Hamilton (`3,725.5` pts, `92.2%` top-10, `4.7%` DNF) vs. Verstappen (`76` wins, `141` podiums, `3.62` avg finish).
-6. **Slide 6 — BP2 (Constructor Competitiveness):** Chart `bp2_constructor_points_and_trends.png` — Mercedes (`7,104.5` pts, `88.5%` scoring entries), Red Bull (`5,682.5` pts), Ferrari (`5,197.5` pts, `81.4%` scoring entries).
-7. **Slide 7 — BP3 (Qualifying-to-Race Conversion):** Chart `bp3_grid_vs_finish_and_conversion.png` — P1 `55.3%` win / `82.0%` podium rate; grid ceiling/floor effects in `positionsGained`.
-8. **Slide 8 — BP4 (Pit-Stop Efficiency):** Charts `bp4_constructor_pit_median_vs_mean.png` & `bp4_pit_season_trends.png` — `<= 60s` medians (`23.18s–23.58s`) vs. roughly 4.1x–4.5x mean inflation for high-volume teams.
-9. **Slide 9 — BP5 (Circuit Characteristics):** Circuit-type and track-profile comparisons — podium/points-scoring rates are similar across circuit types, while observed DNF rates vary; emphasise small ROAD sample and non-causal interpretation. Reference the committed BP5 charts (`bp5_1`–`bp5_6`) in `visualisations/charts/` and JSON outputs in `outputs/circuit_characteristics/`.
-10. **Slide 10 — Recommendations & Limitations:** Actionable team KPIs (DNF rate, dual-car scoring %, grid-adjusted conversion, median pit-lane time, circuit-profile review) + caveats (no financial/causal claims).
-11. **Slide 11 — Conclusion & Q&A:** Reproducible MongoDB analytics workflow and dashboard walkthrough.
+**Project:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis  
+**Period:** 2015–2026  
+**Format:** 16:9 widescreen · 8 slides · 420 seconds total
+
+| Slide | Topic | Presenter(s) | Time |
+|---|---|---|---:|
+| 1 | Title & team | Yash Ahlawat | 24 sec |
+| 2 | Dataset & methodology | Yash Ahlawat | 62 sec |
+| 3 | BP1 — Driver performance | Bhanu Priya | 55 sec |
+| 4 | BP2 — Constructor performance | Saahil Srivastava | 50 sec |
+| 5 | BP3 — Qualifying to race conversion | Shreya Khandelwal | 60 sec |
+| 6 | BP4 — Pit-stop efficiency | Arpit Ganotra | 52 sec |
+| 7 | BP5 — Circuit analysis | Arpit Ganotra | 52 sec |
+| 8 | Conclusion & recommendations | Shreya Khandelwal + Saahil Srivastava | 65 sec |
+| **Total** |  |  | **420 sec** |
+
+The editable PowerPoint contains the complete presenter notes. The standalone speaking script is stored in `7_Minute_Presentation_Speaking_Script.md`.
+
+## Slide sequence
+
+1. **Title:** Formula 1 Performance Analytics and team members.
+2. **Dataset & Methodology:** F1DB source, 47 CSVs, 9 MongoDB collections, 27,848 documents, validation and aggregation workflow.
+3. **BP1 — Driver Performance:** Evaluate drivers beyond wins and points using points per start, top-10 consistency and DNF rate.
+4. **BP2 — Constructor Performance:** Compare constructors using points, wins, points per race and scoring-entry percentage.
+5. **BP3 — Qualifying to Race Conversion:** Measure the advantage of front-row starts and illustrate a recovery drive.
+6. **BP4 — Pit-stop Efficiency:** Compare median pit-lane elapsed time and explain the effect of unusually long stops.
+7. **BP5 — Circuit Analysis:** Compare circuit types, race counts, average turns and DNF rates; disclose the small ROAD sample.
+8. **Conclusion:** Strategic recommendations and analytical limitations.
+
+**Presentation caveats:** Results are descriptive, not causal. Pit-stop time is total pit-lane elapsed time, not stationary tyre-change time. Net grid-to-finish movement is not an overtaking count. ROAD covers only seven races at one circuit.

@@ -29,7 +29,7 @@ Formula 1 teams generate structured race, qualifying, pit-stop, and championship
 - **Scope:** `2015–2026` inclusive (`256` races), starting with Max Verstappen's 2015 debut.
 
 ## 10. Data-Quality Assessment
-- 0 exact duplicates, 0 orphan foreign keys across 22 checks, 100% unique candidate keys.
+- 0 exact duplicates, 0 orphan foreign keys across 14 MongoDB `$lookup` relationship checks, 100% unique candidate keys.
 - Structural `null`s preserved (`778` null `positionNumber` for DNF/DNS/DSQ/NC; `2,647` null `points`; `1,376` null `q2Millis`; `2,697` null `q3Millis`).
 - `pit_stops.timeMillis` identified as total pit-lane elapsed time (median `23.95s`, max `3,069.017s` at 2022 British GP red flag).
 - Full details: `documentation/phase-1/data-audit/data_quality_report.md`.
@@ -67,5 +67,9 @@ A properly indexed 9-collection MongoDB database enables reproducible, beginner-
 ## 23. References & Attribution
 - F1DB `v2026.23.0`: https://github.com/f1db/f1db (CC BY 4.0).
 
-## 24. Appendices (MongoDB Queries)
+## 24. Presentation Deliverables
+- Editable 8-slide PowerPoint with embedded speaker notes: `presentation/F1_Performance_Analytics_DBMS_Final_Presentation.pptx`.
+- Seven-minute speaking script (420 seconds): `presentation/7_Minute_Presentation_Speaking_Script.md`.
+
+## 25. Appendices (MongoDB Queries)
 - All 16 pipelines and verified outputs: `documentation/phase-3/mongodb_aggregation_query_library.md` and `queries/`.
