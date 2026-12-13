@@ -9,7 +9,7 @@
 
 **Decision supported:** Compare typical pit-lane elapsed time and variability using robust summaries, then investigate unusually long stops separately. The available field measures total pit-lane elapsed time, not stationary tyre-change time.
 
-**MongoDB Queries:** `BP4_Q1`, `BP4_Q2`, `BP4_Q3`, `BP4_Q4`.
+**MongoDB Queries:** `BP4_Q1`–`BP4_Q4` (JSON exports: [`outputs/pit_stop_efficiency/`](../../outputs/pit_stop_efficiency/)).
 
 ---
 
