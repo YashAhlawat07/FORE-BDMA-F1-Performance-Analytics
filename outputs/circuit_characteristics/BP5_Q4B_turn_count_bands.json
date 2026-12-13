@@ -1,0 +1,244 @@
+{
+  "query_id": "BP5_Q4B_turn_count_bands",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$lookup": {
+        "from": "races",
+        "localField": "raceId",
+        "foreignField": "id",
+        "as": "race"
+      }
+    },
+    {
+      "$unwind": "$race"
+    },
+    {
+      "$addFields": {
+        "turnsBand": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$lte": [
+                    "$race.turns",
+                    14
+                  ]
+                },
+                "then": "Low (<= 14 turns)"
+              },
+              {
+                "case": {
+                  "$lte": [
+                    "$race.turns",
+                    18
+                  ]
+                },
+                "then": "Medium (15 - 18 turns)"
+              }
+            ],
+            "default": "High (>= 19 turns)"
+          }
+        },
+        "sortOrder": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$lte": [
+                    "$race.turns",
+                    14
+                  ]
+                },
+                "then": 1
+              },
+              {
+                "case": {
+                  "$lte": [
+                    "$race.turns",
+                    18
+                  ]
+                },
+                "then": 2
+              }
+            ],
+            "default": 3
+          }
+        },
+        "validMove": {
+          "$and": [
+            {
+              "$ne": [
+                "$positionNumber",
+                null
+              ]
+            },
+            {
+              "$ne": [
+                "$gridPositionNumber",
+                null
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "band": "$turnsBand",
+          "order": "$sortOrder"
+        },
+        "racesSet": {
+          "$addToSet": "$raceId"
+        },
+        "totalEntries": {
+          "$sum": 1
+        },
+        "actualStarts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "validMoveCount": {
+          "$sum": {
+            "$cond": [
+              "$validMove",
+              1,
+              0
+            ]
+          }
+        },
+        "avgPositionsGained": {
+          "$avg": {
+            "$cond": [
+              "$validMove",
+              {
+                "$subtract": [
+                  "$gridPositionNumber",
+                  "$positionNumber"
+                ]
+              },
+              null
+            ]
+          }
+        },
+        "dnfCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNF"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "sortOrder": "$_id.order",
+        "turnsBand": "$_id.band",
+        "racesCount": {
+          "$size": "$racesSet"
+        },
+        "totalEntries": 1,
+        "actualStarts": 1,
+        "validMoveCount": 1,
+        "avgPositionsGained": {
+          "$round": [
+            "$avgPositionsGained",
+            3
+          ]
+        },
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        },
+        "dnfCount": 1,
+        "dnfRatePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$dnfCount",
+                    "$actualStarts"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "sortOrder": 1
+      }
+    }
+  ],
+  "result_count": 3,
+  "results": [
+    {
+      "totalEntries": 1341,
+      "actualStarts": 1333,
+      "validMoveCount": 1114,
+      "dnfCount": 174,
+      "sortOrder": 1,
+      "turnsBand": "Low (<= 14 turns)",
+      "racesCount": 66,
+      "avgPositionsGained": 0.954,
+      "avgFinishPos": 9.34,
+      "dnfRatePct": 13.05
+    },
+    {
+      "totalEntries": 2320,
+      "actualStarts": 2290,
+      "validMoveCount": 1937,
+      "dnfCount": 314,
+      "sortOrder": 2,
+      "turnsBand": "Medium (15 - 18 turns)",
+      "racesCount": 114,
+      "avgPositionsGained": 1.019,
+      "avgFinishPos": 9.24,
+      "dnfRatePct": 13.71
+    },
+    {
+      "totalEntries": 1546,
+      "actualStarts": 1539,
+      "validMoveCount": 1268,
+      "dnfCount": 226,
+      "sortOrder": 3,
+      "turnsBand": "High (>= 19 turns)",
+      "racesCount": 76,
+      "avgPositionsGained": 1.125,
+      "avgFinishPos": 9.2,
+      "dnfRatePct": 14.68
+    }
+  ]
+}

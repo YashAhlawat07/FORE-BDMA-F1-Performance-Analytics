@@ -431,7 +431,7 @@ Phase 4 execution was performed by the local read-only analysis script against `
 
 ## 5. Verified findings from the executed Phase 4 analyses
 
-The four analytical questions (five output groups, with BP5_Q4 split into Q4A and Q4B) were executed against the 2015–2026 dataset. Local result exports and audit reconciliations were generated under `project/documentation/phase-4/outputs/`. **Repository packaging gap:** those JSON exports, the Phase 4 execution script and the BP5 chart images are not currently present in this Git branch, so a reviewer cannot reproduce every reported value from the repository alone. They must be added before the pull request is considered submission-ready.
+The four analytical questions (five output groups, with BP5_Q4 split into Q4A and Q4B) were executed against the 2015–2026 dataset. Verified JSON exports and audit reconciliations are committed under [`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/), the execution and chart scripts under [`scripts/phase4/`](../../scripts/phase4/), and the six chart images under [`visualisations/charts/`](../../visualisations/charts/).
 
 ### A. Calendar profile by circuit type (BP5_Q1)
 
@@ -464,7 +464,7 @@ Valid classified starts with numeric grid and finish positions: **4,319** (RACE 
 |---|---:|---:|---:|---:|---:|
 | RACE | 3,121 | 1,669 (53.5%) | 922 (29.5%) | 530 (17.0%) | +0.985 |
 | STREET | 1,080 | 593 (54.9%) | 295 (27.3%) | 192 (17.8%) | +1.158 |
-| ROAD | 118 | 57 (48.3%) | 44 (37.3%) | 17 (14.4%) | +0.483 |
+| ROAD | 118 | 57 (48.3%) | 44 (37.3%) | 17 (14.4%) | +1.169 |
 
 Positive values indicate finishing ahead of the actual starting grid position. This is net movement among classified finishers, not a count of overtakes; retirements and other race events can affect the sample.
 
@@ -494,7 +494,7 @@ Differences in average positions gained across these bands are small. The slight
 - BP5_Q2 actual starts reconcile to **5,162** (5,207 entries less 43 DNS and 2 DNP).
 - BP5_Q3 movement categories reconcile to all **4,319** eligible classified starts.
 - The initial BP5_Q4 DNF denominator mismatch was corrected: all DNF rates now use actual starts, not total entries.
-- The Phase 4 audit recorded six charts generated from JSON query outputs; however, those BP5 chart files and JSON source exports have not yet been committed to this repository branch. The local audit claim is therefore not independently reproducible from GitHub at present.
+- Six charts generated from the committed JSON query outputs are stored in [`visualisations/charts/`](../../visualisations/charts/) and reproducible via [`scripts/phase4/phase4_bp5_charts.py`](../../scripts/phase4/phase4_bp5_charts.py) from [`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/).
 
 ## 6. Validation audit and remaining checks
 
@@ -509,24 +509,21 @@ Differences in average positions gained across these bands are small. The slight
 - BP5_Q4A and Q4B bins are mutually exclusive and exhaustive; DNF rates use actual starts.
 - Six locally generated charts were checked against the Phase 4 JSON source outputs.
 
-**Not part of the completed analysis / remaining packaging:**
+**Not part of the completed analysis:**
 
 - A 2015–2021 versus 2022–2026 sensitivity split was considered but is not claimed as completed.
-- The local Phase 4 script, five JSON output groups, audit summary and six BP5 chart files still need to be committed to this Git branch. Until then, the local analysis is documented but not fully reproducible from GitHub.
-- Do not create charts from hand-entered illustrative values; use the original query exports.
+- All Phase 4 scripts ([`phase4_bp5_run.py`](../../scripts/phase4/phase4_bp5_run.py), [`phase4_bp5_charts.py`](../../scripts/phase4/phase4_bp5_charts.py)), JSON exports ([`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/)), and six BP5 chart PNGs ([`visualisations/charts/`](../../visualisations/charts/)) are committed in this branch.
 
 
-## 7. Visualisations generated (local; repository files pending)
+## 7. Visualisations generated
 
-The Phase 4 work generated six charts from the executed JSON outputs and checked the chart values against their source results:
+The Phase 4 work generated six charts from the executed JSON outputs and verified the chart values against their source results:
 
-- BP5_Q1: Grand Prix count and circuit profile by circuit type.
-- BP5_Q2: Outcomes and reliability rates by circuit type, with denominators and sample sizes.
-- BP5_Q3: Net grid-to-finish movement by circuit type.
-- BP5_Q4A: DNF rate and average net movement by lap-length band.
-- BP5_Q4B: DNF rate and average net movement by turn-count band.
-
-**Packaging note:** The six PNG files and five JSON source exports have not yet been committed to this repository branch. Add the original files from the local Phase 4 output/chart folders; do not recreate them from manually entered values.
+- BP5_Q1: [Races by Circuit Type](../../visualisations/charts/bp5_1_races_by_circuit_type.png)
+- BP5_Q2: [Average Finish by Circuit Type](../../visualisations/charts/bp5_2_avg_finish_by_circuit_type.png) & [Podium and Non-Classified Rate by Circuit Type](../../visualisations/charts/bp5_3_podium_and_nc_rate_by_circuit_type.png)
+- BP5_Q3: [Positions Gained by Circuit Type](../../visualisations/charts/bp5_4_positions_gained_by_circuit_type.png)
+- BP5_Q4A: [Track Length vs. Positions Gained](../../visualisations/charts/bp5_5_track_length_vs_positions_gained.png)
+- BP5_Q4B: [Turns vs. Positions Gained](../../visualisations/charts/bp5_6_turns_vs_positions_gained.png)
 
 ## 8. Managerial interpretation and recommendations
 
@@ -545,6 +542,6 @@ The pooled results show very similar podium and points-scoring rates across the 
 
 **Analytical execution:** Complete. Four read-only analytical questions were executed; BP5_Q4 was split into Q4A (lap-length bands) and Q4B (turn-count bands). Counts, joins, denominators, status categories, bands and chart source data were reconciled. DNF rates use actual starts (entries less DNS and DNP). No database collections or indexes were modified.
 
-**Repository evidence packaging:** Incomplete. The Phase 4 execution script, five JSON output exports (Q1, Q2, Q3, Q4A, Q4B), audit summary and six BP5 chart files are not yet committed in this branch. Do not treat this branch/PR as fully reproducible or submission-ready until those exact local artifacts are added and reviewed.
+**Repository evidence packaging:** Complete. The Phase 4 execution script ([`phase4_bp5_run.py`](../../scripts/phase4/phase4_bp5_run.py)), chart script ([`phase4_bp5_charts.py`](../../scripts/phase4/phase4_bp5_charts.py)), JSON exports ([`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/)), audit reports ([`bp5_execution_report.md`](./bp5_execution_report.md), [`bp5_completion_report.md`](./bp5_completion_report.md)), and six BP5 chart PNGs ([`visualisations/charts/`](../../visualisations/charts/)) are committed in this branch.
 
-**Next review:** Add the missing evidence artefacts, then review the findings and build the Atlas Charts dashboard. The BP3 +19 recovery claim has been checked against the committed BP3_Q4 JSON export.
+**Next review:** Group review of PR #1 and Atlas Charts dashboard integration. The BP3 +19 recovery claim has been checked against the committed BP3_Q4 JSON export.

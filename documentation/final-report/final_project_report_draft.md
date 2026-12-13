@@ -1,6 +1,6 @@
 # Final Project Report (Draft for Group Review)
 
-> **Status:** Draft for group review. BP1–BP5 analyses have been executed locally. BP5 repository evidence packaging (execution script, JSON exports and chart files) is still incomplete in the current Git branch. Do not treat as final or submitted.
+> **Status:** Draft for group review. BP1–BP5 analyses and repository evidence packaging (execution scripts, JSON exports and chart files) are complete in the current Git branch. Do not treat as final or submitted until group review is finished.
 
 ---
 
@@ -50,10 +50,10 @@ Formula 1 teams generate structured race, qualifying, pit-stop, and championship
 - **BP2:** `documentation/phase-3/business_problem_2_constructor_analysis.md`
 - **BP3:** `documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
 - **BP4:** `documentation/phase-3/business_problem_4_pit_stop_analysis.md`
-- **BP5:** `documentation/phase-4/business_problem_5_circuit_analysis.md` (four analyses executed; BP5_Q4 split into Q4A/Q4B; results and denominator audit documented. Source script, JSON exports and six BP5 charts still need committing to Git).
+- **BP5:** [`documentation/phase-4/business_problem_5_circuit_analysis.md`](../phase-4/business_problem_5_circuit_analysis.md) (four analyses executed; BP5_Q4 split into Q4A/Q4B; script, JSON exports and six BP5 charts committed in [`scripts/phase4/`](../../scripts/phase4/), [`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/) and [`visualisations/charts/`](../../visualisations/charts/)).
 
 ## 18. Visualisations
-- Six charts for BP1–BP4 are committed in `visualisations/charts/`. Six BP5 charts were generated and checked locally, but are not yet committed with their JSON source outputs; this is an outstanding repository evidence-packaging task.
+- Six charts for BP1–BP4 and six charts for BP5 (`bp5_1` through `bp5_6`) are committed in [`visualisations/charts/`](../../visualisations/charts/) alongside their JSON source outputs in [`outputs/circuit_characteristics/`](../../outputs/circuit_characteristics/).
 
 ## 19. Business Insights & 20. Recommendations
 - Consolidated in `documentation/phase-3/business_insights_and_recommendations.md`.

@@ -1,0 +1,70 @@
+{
+  "collection_counts": {
+    "circuits": 33,
+    "constructor_standings": 2599,
+    "constructors": 23,
+    "driver_standings": 5364,
+    "drivers": 59,
+    "pit_stops": 9117,
+    "qualifying_results": 5190,
+    "race_results": 5207,
+    "races": 256
+  },
+  "total_documents": 27848,
+  "user_indexes_count": 17,
+  "race_results_to_races_orphans": 0,
+  "races_nulls": {
+    "id": 0,
+    "circuitId": 0,
+    "circuitType": 0,
+    "courseLength": 0,
+    "turns": 0
+  },
+  "race_results_nulls": {
+    "raceId": 0,
+    "driverId": 0,
+    "positionNumber": 778,
+    "positionText": 0,
+    "gridPositionNumber": 147,
+    "points": 2647,
+    "positionsGained": 778
+  },
+  "non_classified_status_breakdown": [
+    {
+      "_id": "DNF",
+      "count": 714
+    },
+    {
+      "_id": "DNS",
+      "count": 43
+    },
+    {
+      "_id": "DSQ",
+      "count": 17
+    },
+    {
+      "_id": "NC",
+      "count": 2
+    },
+    {
+      "_id": "DNP",
+      "count": 2
+    }
+  ],
+  "distributions": {
+    "courseLength": {
+      "min": 3.337,
+      "max": 7.004,
+      "lt_4_5km": 76,
+      "4_5_to_5_5km": 82,
+      "gt_5_5km": 98
+    },
+    "turns": {
+      "min": 10,
+      "max": 27,
+      "le_14": 66,
+      "15_to_18": 114,
+      "ge_19": 76
+    }
+  }
+}

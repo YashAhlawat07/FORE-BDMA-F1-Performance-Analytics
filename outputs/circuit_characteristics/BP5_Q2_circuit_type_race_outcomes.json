@@ -1,0 +1,338 @@
+{
+  "query_id": "BP5_Q2_circuit_type_race_outcomes",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$lookup": {
+        "from": "races",
+        "localField": "raceId",
+        "foreignField": "id",
+        "as": "race"
+      }
+    },
+    {
+      "$unwind": "$race"
+    },
+    {
+      "$group": {
+        "_id": "$race.circuitType",
+        "totalEntries": {
+          "$sum": 1
+        },
+        "starts": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  "$positionText",
+                  [
+                    "DNS",
+                    "DNP"
+                  ]
+                ]
+              },
+              0,
+              1
+            ]
+          }
+        },
+        "classifiedFinishes": {
+          "$sum": {
+            "$cond": [
+              {
+                "$ne": [
+                  "$positionNumber",
+                  null
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "nonClassifiedTotal": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionNumber",
+                  null
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnfCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNF"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnsCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNS"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dsqCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DSQ"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "dnpCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "DNP"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "ncCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$positionText",
+                  "NC"
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "podiums": {
+          "$sum": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$positionNumber",
+                      null
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$positionNumber",
+                      3
+                    ]
+                  }
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "pointsScoringEntries": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  {
+                    "$ifNull": [
+                      "$points",
+                      0
+                    ]
+                  },
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "avgFinishPos": {
+          "$avg": "$positionNumber"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "circuitType": "$_id",
+        "totalEntries": 1,
+        "starts": 1,
+        "classifiedFinishes": 1,
+        "nonClassifiedTotal": 1,
+        "dnfCount": 1,
+        "dnsCount": 1,
+        "dsqCount": 1,
+        "dnpCount": 1,
+        "ncCount": 1,
+        "podiums": 1,
+        "pointsScoringEntries": 1,
+        "avgFinishPos": {
+          "$round": [
+            "$avgFinishPos",
+            2
+          ]
+        },
+        "podiumRateOfStartsPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$podiums",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        },
+        "pointsScoringRateOfStartsPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$pointsScoringEntries",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        },
+        "nonClassifiedRateOfEntriesPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$nonClassifiedTotal",
+                    "$totalEntries"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        },
+        "dnfRateOfStartsPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$dnfCount",
+                    "$starts"
+                  ]
+                },
+                100
+              ]
+            },
+            2
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "totalEntries": -1
+      }
+    }
+  ],
+  "result_count": 3,
+  "results": [
+    {
+      "totalEntries": 3720,
+      "starts": 3691,
+      "classifiedFinishes": 3198,
+      "nonClassifiedTotal": 522,
+      "dnfCount": 477,
+      "dnsCount": 29,
+      "dsqCount": 15,
+      "dnpCount": 0,
+      "ncCount": 1,
+      "podiums": 549,
+      "pointsScoringEntries": 1830,
+      "circuitType": "RACE",
+      "avgFinishPos": 9.34,
+      "podiumRateOfStartsPct": 14.87,
+      "pointsScoringRateOfStartsPct": 49.58,
+      "nonClassifiedRateOfEntriesPct": 14.03,
+      "dnfRateOfStartsPct": 12.92
+    },
+    {
+      "totalEntries": 1345,
+      "starts": 1330,
+      "classifiedFinishes": 1112,
+      "nonClassifiedTotal": 233,
+      "dnfCount": 215,
+      "dnsCount": 13,
+      "dsqCount": 2,
+      "dnpCount": 2,
+      "ncCount": 1,
+      "podiums": 198,
+      "pointsScoringEntries": 660,
+      "circuitType": "STREET",
+      "avgFinishPos": 9.03,
+      "podiumRateOfStartsPct": 14.89,
+      "pointsScoringRateOfStartsPct": 49.62,
+      "nonClassifiedRateOfEntriesPct": 17.32,
+      "dnfRateOfStartsPct": 16.17
+    },
+    {
+      "totalEntries": 142,
+      "starts": 141,
+      "classifiedFinishes": 119,
+      "nonClassifiedTotal": 23,
+      "dnfCount": 22,
+      "dnsCount": 1,
+      "dsqCount": 0,
+      "dnpCount": 0,
+      "ncCount": 0,
+      "podiums": 21,
+      "pointsScoringEntries": 70,
+      "circuitType": "ROAD",
+      "avgFinishPos": 9.07,
+      "podiumRateOfStartsPct": 14.89,
+      "pointsScoringRateOfStartsPct": 49.65,
+      "nonClassifiedRateOfEntriesPct": 16.2,
+      "dnfRateOfStartsPct": 15.6
+    }
+  ]
+}

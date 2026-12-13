@@ -1,0 +1,210 @@
+{
+  "query_id": "BP5_Q3_circuit_type_position_changes",
+  "collection": "race_results",
+  "pipeline": [
+    {
+      "$match": {
+        "positionNumber": {
+          "$ne": null
+        },
+        "gridPositionNumber": {
+          "$ne": null
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "races",
+        "localField": "raceId",
+        "foreignField": "id",
+        "as": "race"
+      }
+    },
+    {
+      "$unwind": "$race"
+    },
+    {
+      "$addFields": {
+        "calcGained": {
+          "$subtract": [
+            "$gridPositionNumber",
+            "$positionNumber"
+          ]
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": "$race.circuitType",
+        "sampleSize": {
+          "$sum": 1
+        },
+        "avgPositionsGained": {
+          "$avg": "$calcGained"
+        },
+        "medianPositionsGained": {
+          "$median": {
+            "input": "$calcGained",
+            "method": "approximate"
+          }
+        },
+        "gainedCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$gt": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "lostCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$lt": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        },
+        "sameCount": {
+          "$sum": {
+            "$cond": [
+              {
+                "$eq": [
+                  "$calcGained",
+                  0
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "circuitType": "$_id",
+        "sampleSize": 1,
+        "avgPositionsGained": {
+          "$round": [
+            "$avgPositionsGained",
+            3
+          ]
+        },
+        "medianPositionsGained": {
+          "$round": [
+            "$medianPositionsGained",
+            2
+          ]
+        },
+        "gainedCount": 1,
+        "lostCount": 1,
+        "sameCount": 1,
+        "gainedPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$gainedCount",
+                    "$sampleSize"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "lostPct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$lostCount",
+                    "$sampleSize"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        },
+        "samePct": {
+          "$round": [
+            {
+              "$multiply": [
+                {
+                  "$divide": [
+                    "$sameCount",
+                    "$sampleSize"
+                  ]
+                },
+                100
+              ]
+            },
+            1
+          ]
+        }
+      }
+    },
+    {
+      "$sort": {
+        "sampleSize": -1
+      }
+    }
+  ],
+  "result_count": 3,
+  "results": [
+    {
+      "sampleSize": 3121,
+      "gainedCount": 1669,
+      "lostCount": 922,
+      "sameCount": 530,
+      "circuitType": "RACE",
+      "avgPositionsGained": 0.985,
+      "medianPositionsGained": 1.0,
+      "gainedPct": 53.5,
+      "lostPct": 29.5,
+      "samePct": 17.0
+    },
+    {
+      "sampleSize": 1080,
+      "gainedCount": 593,
+      "lostCount": 295,
+      "sameCount": 192,
+      "circuitType": "STREET",
+      "avgPositionsGained": 1.158,
+      "medianPositionsGained": 1.0,
+      "gainedPct": 54.9,
+      "lostPct": 27.3,
+      "samePct": 17.8
+    },
+    {
+      "sampleSize": 118,
+      "gainedCount": 57,
+      "lostCount": 44,
+      "sameCount": 17,
+      "circuitType": "ROAD",
+      "avgPositionsGained": 1.169,
+      "medianPositionsGained": 0.0,
+      "gainedPct": 48.3,
+      "lostPct": 37.3,
+      "samePct": 14.4
+    }
+  ]
+}

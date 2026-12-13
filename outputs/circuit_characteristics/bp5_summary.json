@@ -1,0 +1,210 @@
+{
+  "BP5_Q1_circuit_characteristics": [
+    {
+      "racesCount": 183,
+      "minTurns": 10,
+      "maxTurns": 21,
+      "circuitType": "RACE",
+      "uniqueCircuits": 23,
+      "avgCourseLengthKm": 5.197,
+      "minCourseLengthKm": 3.543,
+      "maxCourseLengthKm": 7.004,
+      "avgTurns": 15.75
+    },
+    {
+      "racesCount": 66,
+      "minTurns": 14,
+      "maxTurns": 27,
+      "circuitType": "STREET",
+      "uniqueCircuits": 9,
+      "avgCourseLengthKm": 5.023,
+      "minCourseLengthKm": 3.337,
+      "maxCourseLengthKm": 6.201,
+      "avgTurns": 18.68
+    },
+    {
+      "racesCount": 7,
+      "minTurns": 18,
+      "maxTurns": 18,
+      "circuitType": "ROAD",
+      "uniqueCircuits": 1,
+      "avgCourseLengthKm": 5.848,
+      "minCourseLengthKm": 5.848,
+      "maxCourseLengthKm": 5.848,
+      "avgTurns": 18.0
+    }
+  ],
+  "BP5_Q2_circuit_type_race_outcomes": [
+    {
+      "totalEntries": 3720,
+      "starts": 3691,
+      "classifiedFinishes": 3198,
+      "nonClassifiedTotal": 522,
+      "dnfCount": 477,
+      "dnsCount": 29,
+      "dsqCount": 15,
+      "dnpCount": 0,
+      "ncCount": 1,
+      "podiums": 549,
+      "pointsScoringEntries": 1830,
+      "circuitType": "RACE",
+      "avgFinishPos": 9.34,
+      "podiumRateOfStartsPct": 14.87,
+      "pointsScoringRateOfStartsPct": 49.58,
+      "nonClassifiedRateOfEntriesPct": 14.03,
+      "dnfRateOfStartsPct": 12.92
+    },
+    {
+      "totalEntries": 1345,
+      "starts": 1330,
+      "classifiedFinishes": 1112,
+      "nonClassifiedTotal": 233,
+      "dnfCount": 215,
+      "dnsCount": 13,
+      "dsqCount": 2,
+      "dnpCount": 2,
+      "ncCount": 1,
+      "podiums": 198,
+      "pointsScoringEntries": 660,
+      "circuitType": "STREET",
+      "avgFinishPos": 9.03,
+      "podiumRateOfStartsPct": 14.89,
+      "pointsScoringRateOfStartsPct": 49.62,
+      "nonClassifiedRateOfEntriesPct": 17.32,
+      "dnfRateOfStartsPct": 16.17
+    },
+    {
+      "totalEntries": 142,
+      "starts": 141,
+      "classifiedFinishes": 119,
+      "nonClassifiedTotal": 23,
+      "dnfCount": 22,
+      "dnsCount": 1,
+      "dsqCount": 0,
+      "dnpCount": 0,
+      "ncCount": 0,
+      "podiums": 21,
+      "pointsScoringEntries": 70,
+      "circuitType": "ROAD",
+      "avgFinishPos": 9.07,
+      "podiumRateOfStartsPct": 14.89,
+      "pointsScoringRateOfStartsPct": 49.65,
+      "nonClassifiedRateOfEntriesPct": 16.2,
+      "dnfRateOfStartsPct": 15.6
+    }
+  ],
+  "BP5_Q3_circuit_type_position_changes": [
+    {
+      "sampleSize": 3121,
+      "gainedCount": 1669,
+      "lostCount": 922,
+      "sameCount": 530,
+      "circuitType": "RACE",
+      "avgPositionsGained": 0.985,
+      "medianPositionsGained": 1.0,
+      "gainedPct": 53.5,
+      "lostPct": 29.5,
+      "samePct": 17.0
+    },
+    {
+      "sampleSize": 1080,
+      "gainedCount": 593,
+      "lostCount": 295,
+      "sameCount": 192,
+      "circuitType": "STREET",
+      "avgPositionsGained": 1.158,
+      "medianPositionsGained": 1.0,
+      "gainedPct": 54.9,
+      "lostPct": 27.3,
+      "samePct": 17.8
+    },
+    {
+      "sampleSize": 118,
+      "gainedCount": 57,
+      "lostCount": 44,
+      "sameCount": 17,
+      "circuitType": "ROAD",
+      "avgPositionsGained": 1.169,
+      "medianPositionsGained": 0.0,
+      "gainedPct": 48.3,
+      "lostPct": 37.3,
+      "samePct": 14.4
+    }
+  ],
+  "BP5_Q4A_track_length_bands": [
+    {
+      "totalEntries": 1546,
+      "actualStarts": 1538,
+      "validMoveCount": 1284,
+      "dnfCount": 212,
+      "sortOrder": 1,
+      "lengthBand": "Short (< 4.5 km)",
+      "racesCount": 76,
+      "avgPositionsGained": 0.988,
+      "avgFinishPos": 9.29,
+      "dnfRatePct": 13.78
+    },
+    {
+      "totalEntries": 1667,
+      "actualStarts": 1646,
+      "validMoveCount": 1383,
+      "dnfCount": 227,
+      "sortOrder": 2,
+      "lengthBand": "Medium (4.5 - 5.5 km)",
+      "racesCount": 82,
+      "avgPositionsGained": 1.021,
+      "avgFinishPos": 9.25,
+      "dnfRatePct": 13.79
+    },
+    {
+      "totalEntries": 1994,
+      "actualStarts": 1978,
+      "validMoveCount": 1652,
+      "dnfCount": 275,
+      "sortOrder": 3,
+      "lengthBand": "Long (> 5.5 km)",
+      "racesCount": 98,
+      "avgPositionsGained": 1.079,
+      "avgFinishPos": 9.24,
+      "dnfRatePct": 13.9
+    }
+  ],
+  "BP5_Q4B_turn_count_bands": [
+    {
+      "totalEntries": 1341,
+      "actualStarts": 1333,
+      "validMoveCount": 1114,
+      "dnfCount": 174,
+      "sortOrder": 1,
+      "turnsBand": "Low (<= 14 turns)",
+      "racesCount": 66,
+      "avgPositionsGained": 0.954,
+      "avgFinishPos": 9.34,
+      "dnfRatePct": 13.05
+    },
+    {
+      "totalEntries": 2320,
+      "actualStarts": 2290,
+      "validMoveCount": 1937,
+      "dnfCount": 314,
+      "sortOrder": 2,
+      "turnsBand": "Medium (15 - 18 turns)",
+      "racesCount": 114,
+      "avgPositionsGained": 1.019,
+      "avgFinishPos": 9.24,
+      "dnfRatePct": 13.71
+    },
+    {
+      "totalEntries": 1546,
+      "actualStarts": 1539,
+      "validMoveCount": 1268,
+      "dnfCount": 226,
+      "sortOrder": 3,
+      "turnsBand": "High (>= 19 turns)",
+      "racesCount": 76,
+      "avgPositionsGained": 1.125,
+      "avgFinishPos": 9.2,
+      "dnfRatePct": 14.68
+    }
+  ]
+}

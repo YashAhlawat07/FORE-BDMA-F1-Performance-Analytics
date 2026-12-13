@@ -1,0 +1,112 @@
+{
+  "query_id": "BP5_Q1_circuit_characteristics",
+  "collection": "races",
+  "pipeline": [
+    {
+      "$group": {
+        "_id": "$circuitType",
+        "racesCount": {
+          "$sum": 1
+        },
+        "circuitsSet": {
+          "$addToSet": "$circuitId"
+        },
+        "avgCourseLengthKm": {
+          "$avg": "$courseLength"
+        },
+        "minCourseLengthKm": {
+          "$min": "$courseLength"
+        },
+        "maxCourseLengthKm": {
+          "$max": "$courseLength"
+        },
+        "avgTurns": {
+          "$avg": "$turns"
+        },
+        "minTurns": {
+          "$min": "$turns"
+        },
+        "maxTurns": {
+          "$max": "$turns"
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "circuitType": "$_id",
+        "racesCount": 1,
+        "uniqueCircuits": {
+          "$size": "$circuitsSet"
+        },
+        "avgCourseLengthKm": {
+          "$round": [
+            "$avgCourseLengthKm",
+            3
+          ]
+        },
+        "minCourseLengthKm": {
+          "$round": [
+            "$minCourseLengthKm",
+            3
+          ]
+        },
+        "maxCourseLengthKm": {
+          "$round": [
+            "$maxCourseLengthKm",
+            3
+          ]
+        },
+        "avgTurns": {
+          "$round": [
+            "$avgTurns",
+            2
+          ]
+        },
+        "minTurns": 1,
+        "maxTurns": 1
+      }
+    },
+    {
+      "$sort": {
+        "racesCount": -1
+      }
+    }
+  ],
+  "result_count": 3,
+  "results": [
+    {
+      "racesCount": 183,
+      "minTurns": 10,
+      "maxTurns": 21,
+      "circuitType": "RACE",
+      "uniqueCircuits": 23,
+      "avgCourseLengthKm": 5.197,
+      "minCourseLengthKm": 3.543,
+      "maxCourseLengthKm": 7.004,
+      "avgTurns": 15.75
+    },
+    {
+      "racesCount": 66,
+      "minTurns": 14,
+      "maxTurns": 27,
+      "circuitType": "STREET",
+      "uniqueCircuits": 9,
+      "avgCourseLengthKm": 5.023,
+      "minCourseLengthKm": 3.337,
+      "maxCourseLengthKm": 6.201,
+      "avgTurns": 18.68
+    },
+    {
+      "racesCount": 7,
+      "minTurns": 18,
+      "maxTurns": 18,
+      "circuitType": "ROAD",
+      "uniqueCircuits": 1,
+      "avgCourseLengthKm": 5.848,
+      "minCourseLengthKm": 5.848,
+      "maxCourseLengthKm": 5.848,
+      "avgTurns": 18.0
+    }
+  ]
+}
