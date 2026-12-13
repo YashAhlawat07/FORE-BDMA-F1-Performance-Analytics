@@ -9,7 +9,7 @@
 
 **Decision supported:** Compare race outcomes with actual starting-grid positions, assess win/podium conversion and net grid-to-finish movement, and identify patterns for further review. Net position movement is not a direct overtaking count and does not isolate the cause of a result.
 
-**MongoDB Queries:** `BP3_Q1`, `BP3_Q2`, `BP3_Q3`, `BP3_Q4`.
+**MongoDB Queries:** `BP3_Q1`–`BP3_Q4` (JSON exports: [`outputs/qualifying_race_conversion/`](../../outputs/qualifying_race_conversion/)).
 
 ---
 
