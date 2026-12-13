@@ -284,7 +284,7 @@ Phase 4 execution was performed by the local read-only analysis script against `
       },
       positionsGained: {
         $cond: [
-          { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+          { $and: [{ $gt: ["$gridPositionNumber", 0] }, { $gt: ["$positionNumber", 0] }] },
           { $subtract: ["$gridPositionNumber", "$positionNumber"] },
           null
         ]
@@ -304,7 +304,7 @@ Phase 4 execution was performed by the local read-only analysis script against `
       classifiedStarts: {
         $sum: {
           $cond: [
-            { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+            { $and: [{ $gt: ["$gridPositionNumber", 0] }, { $gt: ["$positionNumber", 0] }] },
             1, 0
           ]
         }
@@ -496,16 +496,25 @@ Differences in average positions gained across these bands are small. The slight
 - The initial BP5_Q4 DNF denominator mismatch was corrected: all DNF rates now use actual starts, not total entries.
 - The Phase 4 audit recorded six charts generated from JSON query outputs; however, those BP5 chart files and JSON source exports have not yet been committed to this repository branch. The local audit claim is therefore not independently reproducible from GitHub at present.
 
-## 6. Required validation and audit results
+## 6. Validation audit and remaining checks
 
-1. Confirm all nine collection counts still match the Phase 2 baseline; BP5 itself should not modify any collection.
-2. Inspect actual distinct `races.circuitType` values and count null/missing values. Confirm all 256 race records have usable `courseLength` and `turns` or report exceptions.
-3. Verify join completeness from `race_results.raceId` to `races.id`; ensure the joined result count equals the number of eligible race-result entries.
-4. Reconcile the number of distinct race IDs in joined data with the race calendar. Avoid interpreting driver-entry counts as Grand Prix counts.
-5. Review the distribution and sample sizes for course length and turns before interpreting BP5_Q4 bands.
-6. Check the mix of seasons and circuits in each group. Repeated venues across years and changes in regulations/cars mean pooled comparisons may conceal era effects.
-7. Consider a sensitivity split of 2015–2021 versus 2022–2026 if sample sizes allow. The 2026 season and regulation context should be explicitly acknowledged.
-8. Save the exact Compass pipelines, result exports, execution date, counts, and chart source data. Never type illustrative values into charts as if they were query outputs.
+**Completed and reconciled:**
+
+- All nine collection counts match the Phase 2 baseline: 27,848 documents.
+- All 256 race records have usable circuit type, course length and turn count.
+- The `race_results.raceId` → `races.id` join has zero orphans.
+- Driver-entry counts and distinct Grand Prix counts were kept separate.
+- The BP5_Q2 actual-start denominator reconciles to 5,162 (5,207 entries less 43 DNS and 2 DNP).
+- BP5_Q3 movement categories reconcile to 4,319 eligible classified starts.
+- BP5_Q4A and Q4B bins are mutually exclusive and exhaustive; DNF rates use actual starts.
+- Six locally generated charts were checked against the Phase 4 JSON source outputs.
+
+**Not part of the completed analysis / remaining packaging:**
+
+- A 2015–2021 versus 2022–2026 sensitivity split was considered but is not claimed as completed.
+- The local Phase 4 script, five JSON output groups, audit summary and six BP5 chart files still need to be committed to this Git branch. Until then, the local analysis is documented but not fully reproducible from GitHub.
+- Do not create charts from hand-entered illustrative values; use the original query exports.
+
 
 ## 7. Suggested visualisations
 
