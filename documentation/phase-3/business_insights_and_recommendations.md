@@ -1,6 +1,6 @@
 # Consolidated Business Insights and Recommendations (2015–2026)
 
-**Central Business Problem:** How can Formula 1 teams use historical race, driver, constructor, qualifying, and pit-stop data (`2015–2026`) to evaluate performance, identify operational weaknesses, and improve future race preparation?
+**Central Business Problem:** How can Formula 1 teams use historical race, driver, constructor, qualifying, pit-stop and circuit-profile data (`2015–2026`) to evaluate performance, identify operational weaknesses, and improve future race preparation?
 
 ---
 
@@ -29,3 +29,10 @@
 - **Interpretation:** Unfiltered mean pit-lane times can mislead direct operational comparisons because exceptional long-duration events strongly distort the average.
 - **Recommendation:** Use **median** and **standard deviation** on `timeMillis <= 60000` for operational benchmarking, and audit `> 60s` stops in a separate exception log.
 - **Limitation:** `timeMillis` captures total pit-lane transit time (not stationary tyre-change time) and omits tyre compound/strategy context.
+
+
+### Insight 5: Circuit Profiles Provide Context, Not a Standalone Performance Explanation (BP5)
+- **Finding:** Podium rates were approximately 14.9% and points-scoring rates approximately 49.6% across RACE, STREET and ROAD categories. DNF rates of actual starts were 12.92% (RACE), 16.17% (STREET) and 15.60% (ROAD). The ROAD group contains only seven races at one circuit. By lap-length band, DNF rates were tightly grouped (13.78%–13.90%); by turn-count band they ranged from 13.05% to 14.68%.
+- **Interpretation:** In this pooled dataset, circuit type does not strongly distinguish podium or points-scoring rates. The observed reliability and net-position differences are descriptive and may reflect venue, season, regulation, car and race-event mix.
+- **Recommendation:** Use circuit profile as context for venue-specific historical review, not as a standalone predictor of reliability, overtaking or setup requirements. Compare similar seasons and venues before changing preparation priorities.
+- **Limitation:** Net grid-to-finish movement is not an overtaking count; the ROAD sample is small and the data lacks tyre, weather, setup, telemetry and direct incident measures.
