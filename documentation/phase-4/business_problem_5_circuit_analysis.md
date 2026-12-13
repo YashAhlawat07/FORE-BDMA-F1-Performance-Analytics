@@ -379,7 +379,7 @@ Phase 4 execution was performed by the local read-only analysis script against `
       },
       positionsGained: {
         $cond: [
-          { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+          { $and: [{ $gt: ["$gridPositionNumber", 0] }, { $gt: ["$positionNumber", 0] }] },
           { $subtract: ["$gridPositionNumber", "$positionNumber"] },
           null
         ]
@@ -399,7 +399,7 @@ Phase 4 execution was performed by the local read-only analysis script against `
       classifiedStarts: {
         $sum: {
           $cond: [
-            { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+            { $and: [{ $gt: ["$gridPositionNumber", 0] }, { $gt: ["$positionNumber", 0] }] },
             1, 0
           ]
         }
