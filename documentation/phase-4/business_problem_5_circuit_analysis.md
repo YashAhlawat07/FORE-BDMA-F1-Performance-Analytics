@@ -32,9 +32,9 @@ This dataset does **not** directly record overtaking attempts, aerodynamic diffi
 
 **Important:** A race-level attribute repeats once per driver when joined to `race_results`. For calendar profile counts, aggregate from `races` alone or deduplicate by race ID. Do not treat each joined driver row as a separate circuit or Grand Prix.
 
-## 4. Four MongoDB aggregation analyses
+## 4. Four analytical questions and five query outputs
 
-Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → Aggregations. These pipelines are intentionally read-only.
+Phase 4 execution was performed by the local read-only analysis script against `f1_analytics_2015_2026`. The pipelines below document the logic for review and manual reproduction in MongoDB Compass; they do not alter collections.
 
 ### BP5_Q1 — Circuit profile and calendar distribution
 
@@ -85,11 +85,13 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
 
 **Interpretation:** Describes calendar composition, not driver performance. Report actual distinct values and counts; do not assume there are only two circuit types.
 
-### BP5_Q2 — Driver race outcomes by circuit type
+### BP5_Q2 — Driver race outcomes and reliability by circuit type
 
-**Question:** How do finishing, podium, points-scoring and non-classified rates vary across circuit types?
+**Question:** How do podium, points-scoring, DNF and non-classified rates vary across circuit types?
 
 **Collection:** `race_results`, joined to `races`.
+
+**Denominator rules:** `actualStarts = driverEntries - dnsCount - dnpCount`. Podium, points-scoring and DNF rates use actual starts. Non-classified rate uses all driver entries. DNF is identified by `positionText: "DNF"`; DNS and DNP are excluded from actual starts, while DSQ and NC remain in the starts denominator, matching the executed analysis.
 
 ```javascript
 [
@@ -112,6 +114,9 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
     $group: {
       _id: "$race.circuitType",
       driverEntries: { $sum: 1 },
+      dnsCount: { $sum: { $cond: [{ $eq: ["$positionText", "DNS"] }, 1, 0] } },
+      dnpCount: { $sum: { $cond: [{ $eq: ["$positionText", "DNP"] }, 1, 0] } },
+      dnfCount: { $sum: { $cond: [{ $eq: ["$positionText", "DNF"] }, 1, 0] } },
       classifiedFinishes: {
         $sum: { $cond: [{ $isNumber: "$positionNumber" }, 1, 0] }
       },
@@ -124,14 +129,16 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
         }
       },
       pointsScoringEntries: {
-        $sum: {
-          $cond: [{ $gt: [{ $ifNull: ["$points", 0] }, 0] }, 1, 0]
-        }
+        $sum: { $cond: [{ $gt: [{ $ifNull: ["$points", 0] }, 0] }, 1, 0] }
       },
       nonClassifiedEntries: {
         $sum: { $cond: [{ $eq: [{ $type: "$positionNumber" }, "null"] }, 1, 0] }
-      },
-      totalPoints: { $sum: { $ifNull: ["$points", 0] } }
+      }
+    }
+  },
+  {
+    $addFields: {
+      actualStarts: { $subtract: ["$driverEntries", { $add: ["$dnsCount", "$dnpCount"] }] }
     }
   },
   {
@@ -139,27 +146,33 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
       _id: 0,
       circuitType: "$_id",
       driverEntries: 1,
-      classifiedFinishes: 1,
-      classifiedFinishRatePct: {
-        $round: [{ $multiply: [{ $divide: ["$classifiedFinishes", "$driverEntries"] }, 100] }, 2]
+      actualStarts: 1,
+      dnsCount: 1,
+      dnpCount: 1,
+      dnfCount: 1,
+      dnfRatePct: {
+        $round: [{ $multiply: [{ $divide: ["$dnfCount", "$actualStarts"] }, 100] }, 2]
       },
+      classifiedFinishes: 1,
       podiumFinishes: 1,
       podiumRatePct: {
-        $round: [{ $multiply: [{ $divide: ["$podiumFinishes", "$driverEntries"] }, 100] }, 2]
+        $round: [{ $multiply: [{ $divide: ["$podiumFinishes", "$actualStarts"] }, 100] }, 2]
       },
       pointsScoringEntries: 1,
       pointsScoringRatePct: {
-        $round: [{ $multiply: [{ $divide: ["$pointsScoringEntries", "$driverEntries"] }, 100] }, 2]
+        $round: [{ $multiply: [{ $divide: ["$pointsScoringEntries", "$actualStarts"] }, 100] }, 2]
       },
       nonClassifiedEntries: 1,
-      totalPoints: 1
+      nonClassifiedRatePct: {
+        $round: [{ $multiply: [{ $divide: ["$nonClassifiedEntries", "$driverEntries"] }, 100] }, 2]
+      }
     }
   },
   { $sort: { driverEntries: -1 } }
 ]
 ```
 
-**Denominator:** All driver result entries joined to races with a non-null string `circuitType`. A null numeric finish is treated as non-classified for this broad measure; inspect `positionText` separately if distinguishing DNF, DNS, DSQ and NC is important. Points are influenced by historical scoring-system changes and are not directly comparable without qualification.
+**Interpretation:** Circuit-type comparisons are descriptive. A null numeric finish is treated as non-classified for the entry-based non-classified rate; the explicit DNF rate counts only `positionText: "DNF"`. Do not treat the two measures as interchangeable.
 
 ### BP5_Q3 — Net grid-to-finish position movement by circuit type
 
@@ -224,11 +237,13 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
 
 **Definition:** `positionsGained = gridPositionNumber - positionNumber`; positive means the driver finished ahead of their starting grid slot. This is net position change, not overtaking count. It is affected by retirements, penalties, pit strategy, safety cars and the starting position distribution. Only entries with numeric grid and classified finish are included.
 
-### BP5_Q4 — Circuit physical profile versus position movement
+### BP5_Q4A — Lap-length bands versus DNF rate and net position movement
 
-**Question:** Across individual circuit-race observations, how do lap length and turn count relate descriptively to net grid-to-finish position movement?
+**Question:** How do actual-start DNF rates and classified grid-to-finish movement vary across short, medium and long lap-length bands?
 
-**Collection:** `race_results`, joined to `races`. This first version uses transparent broad ranges for track length and turn count; inspect the actual distributions before deciding whether the ranges provide balanced sample sizes.
+**Band definitions used in the executed analysis:** Short: `courseLength < 4.5 km`; Medium: `4.5 km <= courseLength <= 5.5 km`; Long: `courseLength > 5.5 km`.
+
+**Collection:** `race_results`, joined to `races`.
 
 ```javascript
 [
@@ -244,67 +259,179 @@ Run each pipeline in MongoDB Compass → database `f1_analytics_2015_2026` → A
   {
     $match: {
       "race.year": { $gte: 2015, $lte: 2026 },
-      gridPositionNumber: { $gt: 0 },
-      positionNumber: { $gt: 0 },
-      "race.courseLength": { $type: "number" },
-      "race.turns": { $type: "number" }
+      "race.courseLength": { $type: "number" }
     }
   },
   {
     $addFields: {
-      positionsGained: { $subtract: ["$gridPositionNumber", "$positionNumber"] },
       lapLengthBand: {
         $switch: {
           branches: [
-            { case: { $lt: ["$race.courseLength", 4.5] }, then: "Under 4.5 km" },
-            { case: { $lt: ["$race.courseLength", 5.5] }, then: "4.5–5.49 km" },
-            { case: { $lt: ["$race.courseLength", 6.5] }, then: "5.5–6.49 km" }
+            { case: { $lt: ["$race.courseLength", 4.5] }, then: "Short: under 4.5 km" },
+            { case: { $lte: ["$race.courseLength", 5.5] }, then: "Medium: 4.5–5.5 km" }
           ],
-          default: "6.5 km or longer"
+          default: "Long: over 5.5 km"
         }
       },
-      turnBand: {
+      bandOrder: {
         $switch: {
           branches: [
-            { case: { $lte: ["$race.turns", 12] }, then: "12 or fewer" },
-            { case: { $lte: ["$race.turns", 18] }, then: "13–18" }
+            { case: { $lt: ["$race.courseLength", 4.5] }, then: 1 },
+            { case: { $lte: ["$race.courseLength", 5.5] }, then: 2 }
           ],
-          default: "19 or more"
+          default: 3
         }
+      },
+      positionsGained: {
+        $cond: [
+          { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+          { $subtract: ["$gridPositionNumber", "$positionNumber"] },
+          null
+        ]
       }
     }
   },
   {
     $group: {
-      _id: { lapLengthBand: "$lapLengthBand", turnBand: "$turnBand" },
-      classifiedStarts: { $sum: 1 },
+      _id: "$lapLengthBand",
+      bandOrder: { $first: "$bandOrder" },
       raceIds: { $addToSet: "$raceId" },
-      averagePositionsGained: { $avg: "$positionsGained" },
-      medianPositionsGained: { $median: { input: "$positionsGained" } },
-      averageGridPosition: { $avg: "$gridPositionNumber" }
+      driverEntries: { $sum: 1 },
+      actualStarts: {
+        $sum: { $cond: [{ $in: ["$positionText", ["DNS", "DNP"]] }, 0, 1] }
+      },
+      dnfCount: { $sum: { $cond: [{ $eq: ["$positionText", "DNF"] }, 1, 0] } },
+      classifiedStarts: {
+        $sum: {
+          $cond: [
+            { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+            1, 0
+          ]
+        }
+      },
+      averagePositionsGained: { $avg: "$positionsGained" }
     }
   },
   {
     $project: {
       _id: 0,
-      lapLengthBand: "$_id.lapLengthBand",
-      turnBand: "$_id.turnBand",
-      classifiedStarts: 1,
+      lapLengthBand: "$_id",
+      bandOrder: 1,
       grandPrixCount: { $size: "$raceIds" },
-      averagePositionsGained: { $round: ["$averagePositionsGained", 2] },
-      medianPositionsGained: 1,
-      averageGridPosition: { $round: ["$averageGridPosition", 2] }
+      driverEntries: 1,
+      actualStarts: 1,
+      dnfCount: 1,
+      dnfRatePct: {
+        $round: [{ $multiply: [{ $divide: ["$dnfCount", "$actualStarts"] }, 100] }, 2]
+      },
+      classifiedStarts: 1,
+      averagePositionsGained: { $round: ["$averagePositionsGained", 3] }
     }
   },
-  { $sort: { lapLengthBand: 1, turnBand: 1 } }
+  { $sort: { bandOrder: 1 } }
 ]
 ```
 
-**Caution:** The bands are provisional descriptive groupings, not official F1 classifications. Review sample sizes and the underlying unique circuit counts. If some groups are sparse, revise the bands based on the observed distribution and document the decision. The result is observational and should not be presented as causal evidence.
+### BP5_Q4B — Turn-count bands versus DNF rate and net position movement
+
+**Question:** How do actual-start DNF rates and classified grid-to-finish movement vary across low-, medium- and high-turn circuits?
+
+**Band definitions used in the executed analysis:** Low: `turns <= 14`; Medium: `15 <= turns <= 18`; High: `turns >= 19`.
+
+**Collection:** `race_results`, joined to `races`.
+
+```javascript
+[
+  {
+    $lookup: {
+      from: "races",
+      localField: "raceId",
+      foreignField: "id",
+      as: "race"
+    }
+  },
+  { $unwind: "$race" },
+  {
+    $match: {
+      "race.year": { $gte: 2015, $lte: 2026 },
+      "race.turns": { $type: "number" }
+    }
+  },
+  {
+    $addFields: {
+      turnBand: {
+        $switch: {
+          branches: [
+            { case: { $lte: ["$race.turns", 14] }, then: "Low: 14 or fewer" },
+            { case: { $lte: ["$race.turns", 18] }, then: "Medium: 15–18" }
+          ],
+          default: "High: 19 or more"
+        }
+      },
+      bandOrder: {
+        $switch: {
+          branches: [
+            { case: { $lte: ["$race.turns", 14] }, then: 1 },
+            { case: { $lte: ["$race.turns", 18] }, then: 2 }
+          ],
+          default: 3
+        }
+      },
+      positionsGained: {
+        $cond: [
+          { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+          { $subtract: ["$gridPositionNumber", "$positionNumber"] },
+          null
+        ]
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$turnBand",
+      bandOrder: { $first: "$bandOrder" },
+      raceIds: { $addToSet: "$raceId" },
+      driverEntries: { $sum: 1 },
+      actualStarts: {
+        $sum: { $cond: [{ $in: ["$positionText", ["DNS", "DNP"]] }, 0, 1] }
+      },
+      dnfCount: { $sum: { $cond: [{ $eq: ["$positionText", "DNF"] }, 1, 0] } },
+      classifiedStarts: {
+        $sum: {
+          $cond: [
+            { $and: [{ $isNumber: "$gridPositionNumber" }, { $isNumber: "$positionNumber" }] },
+            1, 0
+          ]
+        }
+      },
+      averagePositionsGained: { $avg: "$positionsGained" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      turnBand: "$_id",
+      bandOrder: 1,
+      grandPrixCount: { $size: "$raceIds" },
+      driverEntries: 1,
+      actualStarts: 1,
+      dnfCount: 1,
+      dnfRatePct: {
+        $round: [{ $multiply: [{ $divide: ["$dnfCount", "$actualStarts"] }, 100] }, 2]
+      },
+      classifiedStarts: 1,
+      averagePositionsGained: { $round: ["$averagePositionsGained", 3] }
+    }
+  },
+  { $sort: { bandOrder: 1 } }
+]
+```
+
+**Interpretation:** These are two separate one-dimensional comparisons, matching the executed BP5_Q4A and BP5_Q4B result tables. They replace the earlier cross-tabulation using provisional bands. Position movement averages include only entries with numeric grid and classified finish; DNF rates use actual starts. These are observational comparisons, not causal effects.
 
 ## 5. Verified findings from the executed Phase 4 analyses
 
-The four read-only aggregations were executed against the 2015–2026 dataset. The result exports and audit reconciliations are stored under `documentation/phase-4/outputs/`.
+The four analytical questions (five output groups, with BP5_Q4 split into Q4A and Q4B) were executed against the 2015–2026 dataset. Local result exports and audit reconciliations were generated under `project/documentation/phase-4/outputs/`. **Repository packaging gap:** those JSON exports, the Phase 4 execution script and the BP5 chart images are not currently present in this Git branch, so a reviewer cannot reproduce every reported value from the repository alone. They must be added before the pull request is considered submission-ready.
 
 ### A. Calendar profile by circuit type (BP5_Q1)
 
@@ -367,7 +494,7 @@ Differences in average positions gained across these bands are small. The slight
 - BP5_Q2 actual starts reconcile to **5,162** (5,207 entries less 43 DNS and 2 DNP).
 - BP5_Q3 movement categories reconcile to all **4,319** eligible classified starts.
 - The initial BP5_Q4 DNF denominator mismatch was corrected: all DNF rates now use actual starts, not total entries.
-- The six generated charts were checked against their JSON source outputs; no manually typed chart values were used.
+- The Phase 4 audit recorded six charts generated from JSON query outputs; however, those BP5 chart files and JSON source exports have not yet been committed to this repository branch. The local audit claim is therefore not independently reproducible from GitHub at present.
 
 ## 6. Required validation and audit results
 
@@ -404,6 +531,8 @@ If some circuit profiles consistently show lower classified-finish rates after a
 
 ## 10. Completion status
 
-**Completed:** Four read-only aggregation analyses executed and exported; counts, joins, denominators, status categories, bands and chart source data reconciled. The corrected DNF denominator is actual starts (entries less DNS and DNP). BP5 is analytically validated and ready for group review.
+**Analytical execution:** Complete. Four read-only analytical questions were executed; BP5_Q4 was split into Q4A (lap-length bands) and Q4B (turn-count bands). Counts, joins, denominators, status categories, bands and chart source data were reconciled. DNF rates use actual starts (entries less DNS and DNP). No database collections or indexes were modified.
 
-**Remaining presentation work:** Review the charts and findings with the group, then incorporate the approved interpretation into the final report and Atlas Charts dashboard. The database was not modified by the BP5 analysis.
+**Repository evidence packaging:** Incomplete. The Phase 4 execution script, five JSON output exports (Q1, Q2, Q3, Q4A, Q4B), audit summary and six BP5 chart files are not yet committed in this branch. Do not treat this branch/PR as fully reproducible or submission-ready until those exact local artifacts are added and reviewed.
+
+**Next review:** Add the missing evidence artefacts, then review the findings and build the Atlas Charts dashboard. The BP3 +19 recovery claim has been checked against the committed BP3_Q4 JSON export.
