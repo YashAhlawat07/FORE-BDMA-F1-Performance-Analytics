@@ -68,7 +68,7 @@ The following are selected results from the executed analyses. Rates and metrics
 
 - **Driver performance:** Lewis Hamilton recorded the highest cumulative Grand Prix points total in the period (**3,725.5**); Max Verstappen recorded the most wins (**76**) and podiums (**141**).
 - **Constructor performance:** Mercedes led the period in Grand Prix points (**7,104.5**) and wins (**115**).
-- **Qualifying conversion:** A pole-position start converted to a win in **55.3%** of the observed cases; starting from P1 or P2 accounted for **78.7%** of wins.
+- **Qualifying conversion:** A pole-position start converted to a win in **55.3%** of the observed cases; starting from P1 or P2 accounted for **78.5%** of all wins (201 of 256 races).
 - **Pit-stop operations:** Among the large-sample constructor comparisons using stops of `timeMillis <= 60000`, Mercedes had a median pit-lane elapsed time of **23.180 seconds**.
 - **Circuit characteristics:** Street-circuit entries had a higher non-classified rate (**17.32%**) than RACE-circuit entries (**14.03%**). Across turn-count bands, the DNF rate (DNFs divided by actual starts) ranged from **13.05%** on low-turn circuits to **14.68%** on high-turn circuits.
 
