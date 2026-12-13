@@ -2,8 +2,8 @@
 
 **Database:** `f1_analytics_2015_2026`  
 **Total Executed Pipelines:** **16** (4 per business problem)  
-**Full JSON Exports:** `project/documentation/phase-3/outputs/<Query_ID>.json`  
-**Execution Script:** [phase3_run_aggregations.py](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/scripts/phase3_run_aggregations.py)
+**Full JSON Exports:** [`outputs/driver_performance/`](../../outputs/driver_performance/), [`outputs/constructor_performance/`](../../outputs/constructor_performance/), [`outputs/qualifying_race_conversion/`](../../outputs/qualifying_race_conversion/), [`outputs/pit_stop_efficiency/`](../../outputs/pit_stop_efficiency/)  
+**Execution Script:** [phase3_run_aggregations.py](../../scripts/phase3/phase3_run_aggregations.py)
 
 ---
 
