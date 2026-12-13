@@ -1,6 +1,6 @@
 # Final Project Report (Draft for Group Review)
 
-> **Status:** Draft for group review. BP5 query specification is prepared, but its local execution, outputs and charts are pending. Do not treat as final or submitted. All metrics are sourced from executed MongoDB queries on `f1_analytics_2015_2026`.
+> **Status:** Draft for group review. BP1–BP5 analyses have been executed locally. BP5 repository evidence packaging (execution script, JSON exports and chart files) is still incomplete in the current Git branch. Do not treat as final or submitted.
 
 ---
 
@@ -50,10 +50,10 @@ Formula 1 teams generate structured race, qualifying, pit-stop, and championship
 - **BP2:** `documentation/phase-3/business_problem_2_constructor_analysis.md`
 - **BP3:** `documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
 - **BP4:** `documentation/phase-3/business_problem_4_pit_stop_analysis.md`
-- **BP5:** `documentation/phase-4/business_problem_5_circuit_analysis.md` (analysis specification and Compass pipelines prepared; local execution and evidence pending).
+- **BP5:** `documentation/phase-4/business_problem_5_circuit_analysis.md` (four analyses executed; BP5_Q4 split into Q4A/Q4B; results and denominator audit documented. Source script, JSON exports and six BP5 charts still need committing to Git).
 
 ## 18. Visualisations
-- Six existing charts in `visualisations/charts/` linked directly to `outputs/*/*.json` for BP1–BP4. BP5 charts are pending local query execution and validation.
+- Six charts for BP1–BP4 are committed in `visualisations/charts/`. Six BP5 charts were generated and checked locally, but are not yet committed with their JSON source outputs; this is an outstanding repository evidence-packaging task.
 
 ## 19. Business Insights & 20. Recommendations
 - Consolidated in `documentation/phase-3/business_insights_and_recommendations.md`.
