@@ -47,5 +47,5 @@
 
 ## 3. Interpretation, Recommendation & Limitations
 - **Finding → Interpretation:** Starting **P1** yields a **55.3%** win rate and **82.0%** podium rate, whereas P4 drops to **3.9%** win rate. Meanwhile, midfield/back-of-grid drivers show higher `avgPositionsGained` largely because attrition ahead creates natural upward movement (ceiling/floor effect), not necessarily superior racecraft.
-- **Recommendation:** Evaluate drivers against **expected finish for their grid slot** (`BP3_Q3`) rather than raw `positionsGained` alone, and prioritise Saturday qualifying performance since P1–P2 capture **78.7%** of all Grand Prix wins (`55.3% + 23.4%`).
+- **Recommendation:** Evaluate drivers against **expected finish for their grid slot** (`BP3_Q3`) rather than raw `positionsGained` alone, and prioritise Saturday qualifying performance since P1 and P2 starters won **201 of 256 races (78.5%)**. This share is calculated from the implied win counts (141 from P1 and 60 from P2), not by adding the two slot-specific win rates.
 - **Limitations:** Non-finishers (`DNF`: 714, `DNS`: 43, `DSQ`: 17, `NC`: 2) are excluded from `positionsGained`; qualifying position does not *cause* race outcome independently of strategy, weather, and reliability.
