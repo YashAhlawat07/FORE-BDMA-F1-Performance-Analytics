@@ -11,7 +11,7 @@
 - [x] **Step 1 — Pre-analysis verification:** Verified `f1_analytics_2015_2026` (`27,848` docs across 9 collections, all 17 user indexes intact).
 - [x] **Step 2 — Analytical design:** Defined metrics, null/status rules, and historical caveats for all 4 business problems.
 - [x] **Steps 3–6 — Execute BP1–BP4:** Executed **16** MongoDB aggregation pipelines directly on `f1_analytics_2015_2026` and exported verified JSON outputs.
-- [x] **Visualisations:** Generated **6** charts in `project/documentation/phase-3/charts/` linked to documented query IDs.
+- [x] **Visualisations:** Generated **6** charts in `visualisations/charts/` linked to documented query IDs.
 - [x] **Step 7 — Consolidation:** Documented cross-problem insights, recommendations, and limitations.
 - [x] **Step 8 — Viva preparation:** Prepared beginner-friendly explanations and Viva Q&A below.
 - [x] **Step 9 — Safeguards:** Zero raw/processed file modifications, zero database/index alterations, zero Git operations.
@@ -22,17 +22,17 @@
 
 ## 2. Deliverable Locations
 
-- `project/documentation/phase-3/phase3_execution_report.md`
-- `project/documentation/phase-3/business_problem_1_driver_analysis.md`
-- `project/documentation/phase-3/business_problem_2_constructor_analysis.md`
-- `project/documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
-- `project/documentation/phase-3/business_problem_4_pit_stop_analysis.md`
-- `project/documentation/phase-3/mongodb_aggregation_query_library.md`
-- `project/documentation/phase-3/business_insights_and_recommendations.md`
-- `project/documentation/phase-3/data_limitations_and_analytical_caveats.md`
-- `project/documentation/phase-3/phase3_completion_report.md`
-- `project/documentation/phase-3/outputs/*.json` (16 query exports + summary)
-- `project/documentation/phase-3/charts/*.png` (6 charts)
+- `documentation/phase-3/phase3_execution_report.md`
+- `documentation/phase-3/business_problem_1_driver_analysis.md`
+- `documentation/phase-3/business_problem_2_constructor_analysis.md`
+- `documentation/phase-3/business_problem_3_qualifying_race_analysis.md`
+- `documentation/phase-3/business_problem_4_pit_stop_analysis.md`
+- `documentation/phase-3/mongodb_aggregation_query_library.md`
+- `documentation/phase-3/business_insights_and_recommendations.md`
+- `documentation/phase-3/data_limitations_and_analytical_caveats.md`
+- `documentation/phase-3/phase3_completion_report.md`
+- `outputs/driver_performance/`, `outputs/constructor_performance/`, `outputs/qualifying_race_conversion/`, and `outputs/pit_stop_efficiency/` (16 query exports)
+- `visualisations/charts/` (6 charts)
 
 ---
 
