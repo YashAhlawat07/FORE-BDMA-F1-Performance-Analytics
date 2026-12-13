@@ -7,7 +7,7 @@
 5. **Slide 5 — BP1 (Driver Performance):** Chart `bp1_driver_points_and_efficiency.png` — Hamilton (`3,725.5` pts, `92.2%` top-10, `4.7%` DNF) vs. Verstappen (`76` wins, `141` podiums, `3.62` avg finish).
 6. **Slide 6 — BP2 (Constructor Competitiveness):** Chart `bp2_constructor_points_and_trends.png` — Mercedes (`7,104.5` pts, `88.5%` scoring entries), Red Bull (`5,682.5` pts), Ferrari (`5,197.5` pts, `81.4%` scoring entries).
 7. **Slide 7 — BP3 (Qualifying-to-Race Conversion):** Chart `bp3_grid_vs_finish_and_conversion.png` — P1 `55.3%` win / `82.0%` podium rate; grid ceiling/floor effects in `positionsGained`.
-8. **Slide 8 — BP4 (Pit-Stop Efficiency):** Charts `bp4_constructor_pit_median_vs_mean.png` & `bp4_pit_season_trends.png` — `<= 60s` medians (`23.18s–23.58s`) vs. 4x–6x red-flag mean distortion.
+8. **Slide 8 — BP4 (Pit-Stop Efficiency):** Charts `bp4_constructor_pit_median_vs_mean.png` & `bp4_pit_season_trends.png` — `<= 60s` medians (`23.18s–23.58s`) vs. roughly 4.1x–4.5x mean inflation for high-volume teams.
 9. **Slide 9 — BP5 (Circuit Characteristics):** Circuit-type and track-profile comparisons — podium/points-scoring rates are similar across circuit types, while observed DNF rates vary; emphasise small ROAD sample and non-causal interpretation. Use BP5 charts only after their source JSON and chart files are added to the repository.
 10. **Slide 10 — Recommendations & Limitations:** Actionable team KPIs (DNF rate, dual-car scoring %, grid-adjusted conversion, median pit-lane time, circuit-profile review) + caveats (no financial/causal claims).
 11. **Slide 11 — Conclusion & Q&A:** Reproducible MongoDB analytics workflow and dashboard walkthrough.
