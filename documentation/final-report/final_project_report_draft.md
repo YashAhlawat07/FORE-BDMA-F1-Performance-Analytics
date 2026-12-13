@@ -15,13 +15,13 @@
 - Yash Ahlawat (`075054`) · Bhanu Priya (`065019`) · Saahil Srivastava (`075038`) · Shreya Khandelwal (`075044`) · Arpit Ganotra (`075012`)
 
 ## 3. Executive Summary
-Using 256 Formula 1 Grands Prix (`2015–2026`, `27,848` MongoDB documents across 9 collections), this project evaluates driver consistency, constructor competitiveness, qualifying-to-race conversion, pit-stop operational efficiency, and circuit characteristics. Key findings show reliability and top-10 consistency drive cumulative driver points (Hamilton `3,725.5` pts vs. Verstappen `76` wins), dual-car scoring frequency stabilises constructor standings (Mercedes `88.5%`, Ferrari `81.4%`), P1–P2 grid slots capture `78.7%` of all wins, and median pit-lane time (`<= 60s`) is essential to avoid 4x–6x red-flag mean distortion.
+Using 256 Formula 1 Grands Prix (`2015–2026`, `27,848` MongoDB documents across 9 collections), this project evaluates driver consistency, constructor competitiveness, qualifying-to-race conversion, pit-stop operational efficiency, and circuit characteristics. Key findings show reliability and top-10 consistency drive cumulative driver points (Hamilton `3,725.5` pts vs. Verstappen `76` wins), dual-car scoring frequency stabilises constructor standings (Mercedes `88.5%`, Ferrari `81.4%`), P1–P2 grid slots account for `78.5%` of wins (201 of 256), and median pit-lane time (`<= 60s`) is essential to avoid 4x–6x red-flag mean distortion.
 
 ## 4. Introduction & 5. Business Context
 Formula 1 teams generate structured race, qualifying, pit-stop, and championship data across every Grand Prix weekend. Translating these multi-table records into actionable team-management insights requires a clean relational-to-document model in MongoDB.
 
 ## 6. Problem Statement & 7. Project Objectives
-**Central Problem:** How can F1 teams use historical race, driver, constructor, qualifying, and pit-stop data (`2015–2026`) to evaluate performance, identify operational weaknesses, and improve future race preparation?  
+**Central Problem:** How can F1 teams use historical race, driver, constructor, qualifying, pit-stop and circuit-profile data (`2015–2026`) to evaluate performance, identify operational weaknesses and improve future race preparation?  
 **Objectives:** (1) Audit & filter F1DB `2015–2026`; (2) Build & index `f1_analytics_2015_2026` in MongoDB; (3) Execute aggregation pipelines & visualisations for BP1–BP5.
 
 ## 8. Dataset Source & Description & 9. Analytical Scope
