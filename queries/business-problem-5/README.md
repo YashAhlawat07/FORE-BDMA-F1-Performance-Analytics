@@ -19,4 +19,22 @@ The full business question, field definitions, corrected denominators, five outp
 
 **Analytical execution:** Completed locally using the Phase 4 read-only script. The BP5_Q2 and BP5_Q4 rates were reconciled to use actual starts (entries less DNS and DNP) as their DNF/podium/points denominator. Non-classified rate remains entry-based. BP5_Q4 uses the final bands: lap length under 4.5 km, 4.5–5.5 km, over 5.5 km; turns 14 or fewer, 15–18, 19 or more.
 
-**Git repository evidence:** The execution script, five JSON exports and six BP5 charts are not yet committed in this branch. The written findings reflect the completed local audit, but the repository is not yet independently reproducible for BP5. Add those original artifacts before treating the PR as complete.
+**Git repository evidence:** Complete. All Phase 4 artifacts are committed in this branch:
+
+- **Execution script:** [`phase4_bp5_run.py`](../../scripts/phase4/phase4_bp5_run.py)
+- **Chart generation script:** [`phase4_bp5_charts.py`](../../scripts/phase4/phase4_bp5_charts.py)
+- **JSON outputs:**
+  - [`BP5_Q1_circuit_characteristics.json`](../../outputs/circuit_characteristics/BP5_Q1_circuit_characteristics.json)
+  - [`BP5_Q2_circuit_type_race_outcomes.json`](../../outputs/circuit_characteristics/BP5_Q2_circuit_type_race_outcomes.json)
+  - [`BP5_Q3_circuit_type_position_changes.json`](../../outputs/circuit_characteristics/BP5_Q3_circuit_type_position_changes.json)
+  - [`BP5_Q4A_track_length_bands.json`](../../outputs/circuit_characteristics/BP5_Q4A_track_length_bands.json)
+  - [`BP5_Q4B_turn_count_bands.json`](../../outputs/circuit_characteristics/BP5_Q4B_turn_count_bands.json)
+  - [`bp5_summary.json`](../../outputs/circuit_characteristics/bp5_summary.json)
+  - [`bp5_pre_analysis_verification.json`](../../outputs/circuit_characteristics/bp5_pre_analysis_verification.json)
+- **Charts:**
+  - [`bp5_1_races_by_circuit_type.png`](../../visualisations/charts/bp5_1_races_by_circuit_type.png)
+  - [`bp5_2_avg_finish_by_circuit_type.png`](../../visualisations/charts/bp5_2_avg_finish_by_circuit_type.png)
+  - [`bp5_3_podium_and_nc_rate_by_circuit_type.png`](../../visualisations/charts/bp5_3_podium_and_nc_rate_by_circuit_type.png)
+  - [`bp5_4_positions_gained_by_circuit_type.png`](../../visualisations/charts/bp5_4_positions_gained_by_circuit_type.png)
+  - [`bp5_5_track_length_vs_positions_gained.png`](../../visualisations/charts/bp5_5_track_length_vs_positions_gained.png)
+  - [`bp5_6_turns_vs_positions_gained.png`](../../visualisations/charts/bp5_6_turns_vs_positions_gained.png)
