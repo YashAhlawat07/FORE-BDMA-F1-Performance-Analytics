@@ -18,7 +18,7 @@ Before executing any queries, MongoDB was verified via `mongosh`:
 
 ## 2. Analytical Execution Summary
 - **Business Problems Answered:** All **4** approved business problems (24 sub-questions total).
-- **MongoDB Aggregation Pipelines Executed:** **16** read-only pipelines (4 per business problem) executed via [phase3_run_aggregations.py](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/scripts/phase3_run_aggregations.py).
-- **Outputs Exported:** 16 individual JSON result files + `all_queries_summary.json` in `project/documentation/phase-3/outputs/`.
-- **Visualisations Generated:** **6** charts in `project/documentation/phase-3/charts/` via [phase3_generate_charts.py](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/scripts/phase3_generate_charts.py), each directly linked to a documented MongoDB query.
+- **MongoDB Aggregation Pipelines Executed:** **16** read-only pipelines (4 per business problem) executed via [phase3_run_aggregations.py](../../scripts/phase3/phase3_run_aggregations.py).
+- **Outputs Exported:** 16 individual JSON result files in the repository's [`outputs/`](../../outputs/) subfolders, grouped by business problem.
+- **Visualisations Generated:** **6** charts in [`visualisations/charts/`](../../visualisations/charts/) via [phase3_generate_charts.py](../../scripts/phase3/phase3_generate_charts.py), each directly linked to a documented MongoDB query.
 - **Safeguards Verified:** Original raw CSVs untouched, processed CSVs untouched, MongoDB documents/indexes unmodified, and **0** Git operations performed.
