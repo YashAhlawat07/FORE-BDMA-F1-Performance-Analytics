@@ -36,7 +36,7 @@
 - **Highest Avg Positions Gained (Drivers):** **Marcus Ericsson** (`+2.97`, avg grid `16.21` → avg finish `13.24`), **Lance Stroll** (`+2.33`, `14.05` → `11.72`), **Daniil Kvyat** (`+1.84`), **Nicholas Latifi** (`+1.82`), **Esteban Ocon** (`+1.78`).
 - **Lowest / Negative Avg Positions Gained:** Front-running qualifiers such as **Valtteri Bottas** (`-0.03`, avg grid `8.03` → finish `8.06`), **Lando Norris** (`+0.02`, `6.24` → `6.21`), and **Oscar Piastri** (`+0.16`, `5.92` → `5.75`)—reflecting a **ceiling effect** when starting near the front.
 - **Largest Recorded Net Position Gains (`BP3_Q4`):**
-  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP) — retain only after checking the underlying race-result row and race identity against the exported BP3_Q4 output.
+  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP) — confirmed in the committed BP3_Q4 export.
   2. **Sebastian Vettel** (`+18`, P20 → P2, 2019 German GP)
   3. **Kimi Antonelli** (`+18`, P19 → P1, 2026 Italian GP)
   4. **Max Verstappen** (`+18`, P20 → P2, 2021 Russian GP)
