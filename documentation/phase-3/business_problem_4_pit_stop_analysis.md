@@ -34,7 +34,9 @@
 | **McLaren** | 841 | 23.567s | 24.590s | 5.000s | 897 | 56 (6.24%) | 23.810s | 110.559s |
 | **Racing Bulls** | 132 | 23.580s | **23.848s** | **3.847s** | 134 | 2 (1.49%) | 23.662s | 50.975s |
 
-- **Why Median Matters:** Including the 514 stops `> 60s` (primarily red-flag wait times, up to `3,069.017s` at the 2022 British GP Lap 1 red flag) inflates team means by **4x–6x** (e.g., Mercedes `24.032s` → `104.808s`), whereas the **median** shifts by less than `0.3s` (`23.180s` → `23.415s`).
+- **Why Median Matters:** Including the 514 stops `> 60s` (primarily red-flag wait times, up to `3,069.017s` at the 2022 British GP Lap 1 red flag) inflates means substantially (e.g., Mercedes `24.032s` → `104.808s`). For the high-volume comparisons Mercedes, Red Bull, Ferrari and McLaren, medians shift by less than `0.3s` (Mercedes `23.180s` → `23.415s`). The `RB` row is an exception: its median shifts by `0.678s`, and it has only 72 primary stops.
+
+**Constructor-ID note:** `RB` (`constructorId: rb`) is a separate F1DB constructor record from **Red Bull** (`constructorId: red-bull`) and **Racing Bulls** (`constructorId: racing-bulls`). Do not combine these rows without an explicitly defined historical team-mapping method. The `RB` row's 72 primary stops are also a much smaller sample than the three leading high-volume teams.
 
 ### B. Season-Wise Trends (`BP4_Q3`)
 - Primary `<= 60s` median pit-lane time remained remarkably stable between **23.3s and 24.2s** across 2015–2026 (`24.244s` in 2015 → `23.520s` in 2019 → `23.688s` in 2022).
