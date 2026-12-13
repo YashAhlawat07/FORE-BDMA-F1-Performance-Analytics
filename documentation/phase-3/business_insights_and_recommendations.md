@@ -25,7 +25,7 @@
 - **Limitation:** Correlation does not prove causation; Safety Cars, weather, and tyre strategy also shape race outcomes.
 
 ### Insight 4: Median Pit-Lane Time & Outlier Separation Are Essential for Pit Operations (BP4)
-- **Finding:** Across `9,117` stops, `514` stops (`5.64%`) exceeded `60s` (up to `3,069.017s` during the 2022 British GP red flag), inflating means by roughly **4x–6x** for several high-volume teams. For Mercedes, Red Bull, Ferrari and McLaren, medians shifted by less than `0.3s`; the separate `RB` constructor record (72 primary stops) is an exception, shifting by `0.678s`.
+- **Finding:** Across `9,117` stops, `514` stops (`5.64%`) exceeded `60s` (up to `3,069.017s` during the 2022 British GP red flag), raising means by about **4.1x–4.5x** for the high-volume Mercedes, Red Bull, Ferrari and McLaren comparisons; some smaller-sample constructor IDs show even greater inflation. Their medians shifted by less than `0.3s`; the separate `RB` constructor record (72 primary stops) is an exception, shifting by `0.678s`.
 - **Interpretation:** Unfiltered mean pit-lane times can mislead direct operational comparisons because exceptional long-duration events strongly distort the average.
 - **Recommendation:** Use **median** and **standard deviation** on `timeMillis <= 60000` for operational benchmarking, and audit `> 60s` stops in a separate exception log.
 - **Limitation:** `timeMillis` captures total pit-lane transit time (not stationary tyre-change time) and omits tyre compound/strategy context.
