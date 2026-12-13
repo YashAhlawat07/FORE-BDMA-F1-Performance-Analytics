@@ -2,6 +2,13 @@
 
 **Central Question:** How effectively do drivers and constructors convert starting-grid positions into final classified race finishes (`2015–2026`)?  
 **Collections Used:** `race_results`, `qualifying_results` (joined via two-field `$lookup` on `raceId` + `driverId`), `races`, `drivers`, `constructors`.  
+
+## Managerial problem and decision supported
+
+**Managerial challenge:** Strong qualifying positions do not automatically translate into expected race results. Teams need to understand how effectively starting positions are converted into finishes and where race execution appears to gain or lose ground.
+
+**Decision supported:** Compare race outcomes with actual starting-grid positions, assess win/podium conversion and net grid-to-finish movement, and identify patterns for further review. Net position movement is not a direct overtaking count and does not isolate the cause of a result.
+
 **MongoDB Queries:** `BP3_Q1`, `BP3_Q2`, `BP3_Q3`, `BP3_Q4`.
 
 ---
@@ -28,8 +35,8 @@
 ### B. Driver & Constructor Conversion (`BP3_Q1` & `BP3_Q2`, min 50 classified starts)
 - **Highest Avg Positions Gained (Drivers):** **Marcus Ericsson** (`+2.97`, avg grid `16.21` → avg finish `13.24`), **Lance Stroll** (`+2.33`, `14.05` → `11.72`), **Daniil Kvyat** (`+1.84`), **Nicholas Latifi** (`+1.82`), **Esteban Ocon** (`+1.78`).
 - **Lowest / Negative Avg Positions Gained:** Front-running qualifiers such as **Valtteri Bottas** (`-0.03`, avg grid `8.03` → finish `8.06`), **Lando Norris** (`+0.02`, `6.24` → `6.21`), and **Oscar Piastri** (`+0.16`, `5.92` → `5.75`)—reflecting a **ceiling effect** when starting near the front.
-- **Top Recovery Drives (`BP3_Q4`):**
-  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP)
+- **Largest Recorded Net Position Gains (`BP3_Q4`):**
+  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP) — retain only after checking the underlying race-result row and race identity against the exported BP3_Q4 output.
   2. **Sebastian Vettel** (`+18`, P20 → P2, 2019 German GP)
   3. **Kimi Antonelli** (`+18`, P19 → P1, 2026 Italian GP)
   4. **Max Verstappen** (`+18`, P20 → P2, 2021 Russian GP)
