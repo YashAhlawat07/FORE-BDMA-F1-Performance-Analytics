@@ -1,79 +1,149 @@
-# FORE-BDMA-F1-Performance-Analytics
+# Formula 1 Performance Analytics
+### FORE School of Management · PGDM – Big Data Analytics (BDMA)
 
-**Project Title:** Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis  
-**Programme:** PGDM – Big Data Analytics (BDMA), FORE School of Management, New Delhi  
-**Technology:** MongoDB Community Server 8.0.4 · MongoDB Compass · Python 3.12 (supporting scripts & charts)  
-**Dataset:** [F1DB — Formula 1 Database](https://github.com/f1db/f1db) (`v2026.23.0`, CC BY 4.0)  
-**Analytical Period:** **2015–2026 inclusive** (256 Grands Prix)
+A MongoDB-based analysis of Formula 1 driver, constructor, qualifying, pit-stop and circuit performance from **2015 to 2026**.
+
+[![Dataset: F1DB](https://img.shields.io/badge/Dataset-F1DB_v2026.23.0-blue)](https://github.com/f1db/f1db)
+[![Database: MongoDB](https://img.shields.io/badge/Database-MongoDB_8.0.4-green)](https://www.mongodb.com/)
+[![Period: 2015–2026](https://img.shields.io/badge/Period-2015%E2%80%932026-lightgrey)](#dataset-and-scope)
 
 ---
 
-## 1. Group Members & Proposed Responsibilities
+## Project at a glance
 
-| Name | Roll Number | Proposed Responsibility |
+| | |
+|---|---|
+| **Programme** | PGDM – Big Data Analytics, FORE School of Management, New Delhi |
+| **Project** | Formula 1 Performance Analytics: Driver, Constructor, Circuit and Race Strategy Analysis |
+| **Dataset** | [F1DB](https://github.com/f1db/f1db), release `v2026.23.0` |
+| **Licence** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| **Period analysed** | 2015–2026 inclusive |
+| **Database** | `f1_analytics_2015_2026` |
+| **Tools** | MongoDB Community Server 8.0.4, MongoDB Compass, Python supporting scripts |
+
+## Project objective
+
+**Central business question:** How can Formula 1 teams use historical race, driver, constructor, qualifying, pit-stop and circuit data to evaluate performance, identify operational weaknesses and improve future race preparation?
+
+The project uses MongoDB collections and aggregation pipelines to turn historical Formula 1 records into evidence-based performance comparisons and managerial recommendations.
+
+## Five business problems
+
+| # | Business problem | Main analytical focus |
 |---|---|---|
-| **Yash Ahlawat** | `075054` | Project coordination, database design, MongoDB integration and overall review |
-| **Bhanu Priya** | `065019` | Dataset source verification, data documentation and data dictionary |
-| **Saahil Srivastava** | `075038` | Data-quality assessment, cleaning methodology and validation |
-| **Shreya Khandelwal** | `075044` | MongoDB aggregation queries and analytical outputs |
-| **Arpit Ganotra** | `075012` | Business interpretation, recommendations and presentation |
+| **BP1** | Driver Performance and Consistency | Points, wins, podiums, top-10 rate, DNFs and points per start |
+| **BP2** | Constructor Competitiveness | Team points, wins, podiums, scoring-entry rate and driver contributions |
+| **BP3** | Qualifying-to-Race Conversion | Starting grid, qualifying performance, finishing position and net positions gained |
+| **BP4** | Pit-Stop Operational Efficiency | Pit-lane elapsed time, median performance, consistency and long-duration outliers |
+| **BP5** | Circuit Characteristics and Race Outcomes | Circuit type, track length, turn count, race outcomes, non-classification and net position movement |
+
+## Dataset and scope
+
+The project uses the F1DB CSV release `v2026.23.0`, licensed under CC BY 4.0. The source dataset covers Formula 1 history; this project filters the analytical data to **2015–2026 inclusive**, a period beginning with Max Verstappen's Formula 1 debut season.
+
+The project database contains **27,848 documents across nine collections**.
+
+| Collection | Documents | Purpose |
+|---|---:|---|
+| `drivers` | 59 | Driver reference data |
+| `constructors` | 23 | Constructor reference data |
+| `circuits` | 33 | Circuit reference data |
+| `races` | 256 | Grand Prix and circuit characteristics |
+| `race_results` | 5,207 | Race-entry results |
+| `qualifying_results` | 5,190 | Qualifying results |
+| `pit_stops` | 9,117 | Pit-stop records |
+| `driver_standings` | 5,364 | Driver championship snapshots |
+| `constructor_standings` | 2,599 | Constructor championship snapshots |
+| **Total** | **27,848** | **9 collections** |
+
+The database uses reference collections, event records and fact/snapshot collections connected through identifiers. Unique compound indexes protect the key race-entry and pit-stop combinations; supporting indexes assist common analytical filters and joins.
+
+## Selected findings
+
+The following are selected results from the executed analyses. Rates and metrics use the definitions documented in the corresponding business-problem reports.
+
+- **Driver performance:** Lewis Hamilton recorded the highest cumulative Grand Prix points total in the period (**3,725.5**); Max Verstappen recorded the most wins (**76**) and podiums (**141**).
+- **Constructor performance:** Mercedes led the period in Grand Prix points (**7,104.5**) and wins (**115**).
+- **Qualifying conversion:** A pole-position start converted to a win in **55.3%** of the observed cases; starting from P1 or P2 accounted for **78.7%** of wins.
+- **Pit-stop operations:** Among the large-sample constructor comparisons using stops of `timeMillis <= 60000`, Mercedes had a median pit-lane elapsed time of **23.180 seconds**.
+- **Circuit characteristics:** Street-circuit entries had a higher non-classified rate (**17.32%**) than RACE-circuit entries (**14.03%**). Across turn-count bands, the DNF rate (DNFs divided by actual starts) ranged from **13.05%** on low-turn circuits to **14.68%** on high-turn circuits.
+
+These are historical associations, not proof of causation. Net positions gained is a grid-to-finish movement measure, not a direct count of overtakes.
+
+## MongoDB architecture and methodology
+
+The analysis follows a consistent workflow:
+
+1. **Source and scope:** identify the F1DB release, licence, fields and 2015–2026 filter.
+2. **Data preparation:** inspect, filter, clean and validate source records while preserving the original raw files.
+3. **Database implementation:** load the nine collections, apply BSON types and create unique/supporting indexes.
+4. **Relationship validation:** check key uniqueness, references and joins, including compound joins where required.
+5. **Business analysis:** execute MongoDB aggregation pipelines, export results and reconcile reported metrics.
+6. **Interpretation:** create charts, explain findings, document limitations and derive conditional recommendations.
+
+**Important metric definitions**
+
+- `positionsGained = gridPositionNumber - positionNumber`; positive values indicate a better finishing position than the starting grid position.
+- DNF rate is calculated as `dnfCount / actualStarts * 100`, where actual starts exclude DNS and DNP.
+- `pit_stops.timeMillis` represents total pit-lane elapsed time in milliseconds; it is not only the stationary tyre-change duration.
+- Null or unavailable values are not automatically converted to zero.
+
+## Repository guide
+
+| Folder | Contents |
+|---|---|
+| `requirements/` | Assignment requirements, project scope, business problems and team roles |
+| `documentation/` | Data preparation, database implementation, analysis reports, limitations and viva material |
+| `database/` | MongoDB design, indexes, relationships and Compass guidance |
+| `queries/` | MongoDB aggregation pipelines |
+| `outputs/` | Exported query results in JSON |
+| `visualisations/charts/` | Charts generated from analytical outputs |
+| `scripts/` | Supporting data preparation, import, validation, analysis and chart scripts |
+| `presentation/` | Presentation outline and speaker notes |
+| `references/` | Dataset source and licence attribution |
+
+## Team
+
+| Member | Roll number | Proposed area of responsibility |
+|---|---:|---|
+| Yash Ahlawat | `075054` | Project coordination, database design and MongoDB integration |
+| Bhanu Priya | `065019` | Dataset source verification and data documentation |
+| Saahil Srivastava | `075038` | Data-quality assessment and validation |
+| Shreya Khandelwal | `075044` | MongoDB aggregation queries and analytical outputs |
+| Arpit Ganotra | `075012` | Business interpretation, recommendations and presentation |
+
+*Responsibilities are proposed and should be confirmed by the group.*
+
+## Reproducing the project
+
+To reproduce the workflow locally:
+
+1. Download the F1DB `v2026.23.0` CSV release from the [official F1DB releases page](https://github.com/f1db/f1db/releases).
+2. Place the source files in the documented raw-data directory. Keep the original files unchanged.
+3. Follow the Phase 1 filtering and data-quality instructions in `documentation/`.
+4. Start the local MongoDB server and follow the Phase 2 import and validation instructions.
+5. Connect to `f1_analytics_2015_2026` using MongoDB Compass.
+6. Run the documented aggregation pipelines and compare the results with the exported JSON outputs.
+7. Use the chart-generation scripts with the verified outputs.
+
+See the phase-specific reports and scripts for exact commands, prerequisites and file paths.
+
+## Limitations
+
+- The analysis period spans multiple technical and sporting regulation eras; historical comparisons need context.
+- Season lengths and race formats vary. Sprint points and Grand Prix race-result points are treated according to the documented scope.
+- Circuit-type samples are uneven; the ROAD category contains only seven races at one circuit and should not be generalised.
+- Grid-to-finish movement is not a direct measure of overtaking.
+- Pit-lane elapsed time is not equivalent to stationary tyre-change time.
+- The dataset does not provide the financial and cost information needed to estimate team profitability, budgets or monetary savings.
+- Observational relationships do not establish causation.
+
+## Collaboration and responsible use
+
+Keep `main` stable and use feature branches and pull requests for proposed changes. Do not commit raw dataset archives, local MongoDB data directories, credentials, environment files or generated caches.
+
+AI-assisted tools were used for parts of the data-auditing, pipeline-development, documentation and charting workflow. The group is responsible for checking the outputs and being able to explain the methodology, results and limitations.
 
 ---
 
-## 2. Central Business Problem & Approved Sub-Problems
-
-**Central Question:** *How can Formula 1 teams use historical race, driver, constructor, qualifying and pit-stop data (`2015–2026`) to evaluate performance, identify operational weaknesses and improve future race preparation?*
-
-1. **BP1 — Driver Performance & Consistency Management:** Points, wins, podiums, top-10 frequency, DNF rates, `pointsPerStart`, and season trends.
-2. **BP2 — Constructor Competitiveness & Team Performance:** Team points, wins, podiums, `pointsPerRace`, points-scoring entry %, era shifts, and driver contributions.
-3. **BP3 — Qualifying-to-Race Conversion & Race Execution:** Two-field `$lookup` (`raceId` + `driverId`) comparing qualifying, grid slot, and race finish (`positionsGained`).
-4. **BP4 — Pit-Stop Operational Efficiency & Consistency:** Primary comparison on `timeMillis <= 60000` using **median** pit-lane elapsed time + all-record sensitivity comparison (`9,117` stops retained).
-5. **BP5 — Circuit Characteristics & Race Outcomes:** Compare circuit type, course length and turn count with driver race outcomes, non-classified entries and grid-to-finish position changes (a proxy, not a direct overtaking count).
-
----
-
-## 3. MongoDB Database Architecture (`f1_analytics_2015_2026`)
-
-| Collection | Documents | Role | Primary / Unique Key |
-|---|---:|---|---|
-| `drivers` | 59 | Reference | `id` |
-| `constructors` | 23 | Reference | `id` |
-| `circuits` | 33 | Reference | `id` |
-| `races` | 256 | Event Master | `id` (and `year`, `round`) |
-| `race_results` | 5,207 | Fact | `(raceId, driverId)` |
-| `qualifying_results` | 5,190 | Fact | `(raceId, driverId)` |
-| `pit_stops` | 9,117 | Fact | `(raceId, driverId, stop)` |
-| `driver_standings` | 5,364 | Snapshot | `(raceId, driverId)` |
-| `constructor_standings` | 2,599 | Snapshot | `(raceId, constructorId)` |
-| **TOTAL** | **27,848** | **9 Collections** | **10 unique + 7 supporting indexes; 0 orphans** |
-
----
-
-## 4. Key Verified Findings (2015–2026)
-
-- **BP1:** Lewis Hamilton leads in cumulative GP points (**3,725.5** pts, **92.2%** top-10 rate, **4.7%** DNF rate); Max Verstappen leads in wins (**76**), podiums (**141**), and average classified finish (**3.62**, **3,622.5** pts).
-- **BP2:** Mercedes leads overall (**7,104.5** GP pts, **115** wins, **88.5%** scoring entries), ahead of Red Bull (**5,682.5** pts, **85** wins) and Ferrari (**5,197.5** pts, **81.4%** scoring entries).
-- **BP3:** Starting **P1** yields a **55.3%** win rate and **82.0%** podium rate (`P1 + P2` = **78.7%** of all wins).
-- **BP4:** Under `timeMillis <= 60000`, Mercedes (**23.180s**), Red Bull (**23.279s**), and Ferrari (**23.342s**) lead large-sample median pit-lane times; including `> 60s` stops (`514` rows, max `3,069.017s`) inflates means **4x–6x** while medians shift `< 0.3s`.
-
----
-
-**BP5 implementation status:** The fifth business problem has been added to the project scope. Four Compass-ready, read-only aggregation pipelines and validation guidance are documented in `documentation/phase-4/business_problem_5_circuit_analysis.md`. BP5 has **not yet been executed** against the local MongoDB instance; no BP5 findings, JSON exports or charts are claimed as complete.\n\n## 5. Repository Structure & Reproducibility
-
-- `requirements/` — Course requirements, scope, business problems, checklist, team roles.
-- `documentation/` — Complete Phase 1, Phase 2, Phase 3 reports, draft final report, and Viva guide.
-- `database/` — Schema design, indexes, `$lookup` validation, and MongoDB Compass instructions.
-- `queries/` & `outputs/` — 16 executed MongoDB aggregation pipelines and verified JSON outputs for BP1–BP4; BP5 Compass query specifications are documented separately pending local execution.
-- `visualisations/charts/` — 6 analytical charts generated from MongoDB outputs.
-- `scripts/` — Reproducible filtering, import/indexing, aggregation, and chart scripts.
-- `presentation/` — Slide deck outline and speaker notes for final submission.
-- `references/` — F1DB `v2026.23.0` source & CC BY 4.0 attribution.
-
-**Reproducing Locally:** Download F1DB `v2026.23.0` CSVs from [f1db/f1db releases](https://github.com/f1db/f1db/releases), run `scripts/phase1_filter_and_audit.py`, start local `mongod`, run `scripts/phase2_import_and_validate.py`, then inspect in MongoDB Compass or run `scripts/phase3/phase3_run_aggregations.py`.
-
----
-
-## 6. Collaboration Guidelines & AI-Use Disclosure
-
-- **Branching:** Keep `main` stable; create feature branches (`feature/<name>-<topic>`) and use Pull Requests for changes. Never force-push or commit `.env`, `.mongo-data/`, or raw F1DB archives.
-- **AI-Use Disclosure:** AI assistance (Antigravity / Gemini) was used for data auditing scripts, MongoDB pipeline structuring, documentation drafting, and chart generation. All reported numbers come from executed MongoDB queries, and all five group members are responsible for understanding and defending the work.
+**Dataset attribution:** F1DB, Formula 1 Database, release `v2026.23.0`, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
