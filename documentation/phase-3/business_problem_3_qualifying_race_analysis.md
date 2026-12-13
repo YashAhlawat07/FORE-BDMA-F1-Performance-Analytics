@@ -36,7 +36,7 @@
 - **Highest Avg Positions Gained (Drivers):** **Marcus Ericsson** (`+2.97`, avg grid `16.21` → avg finish `13.24`), **Lance Stroll** (`+2.33`, `14.05` → `11.72`), **Daniil Kvyat** (`+1.84`), **Nicholas Latifi** (`+1.82`), **Esteban Ocon** (`+1.78`).
 - **Lowest / Negative Avg Positions Gained:** Front-running qualifiers such as **Valtteri Bottas** (`-0.03`, avg grid `8.03` → finish `8.06`), **Lando Norris** (`+0.02`, `6.24` → `6.21`), and **Oscar Piastri** (`+0.16`, `5.92` → `5.75`)—reflecting a **ceiling effect** when starting near the front.
 - **Largest Recorded Net Position Gains (`BP3_Q4`):**
-  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP). The starting and finishing positions are corroborated by the [official Formula 1 race result](https://www.formula1.com/en/results/2026/races/1299/brazil/race-result) and [FIA race report](https://www.fia.com/news/f1-norris-triumphs-sao-paulo-mercedes-secure-2026-constructors-championship). The BP3_Q4 JSON export is not currently present in this repository branch, so the query-level evidence is not independently reproducible from GitHub.
+  1. **Max Verstappen** (`+19`, P21 → P2, 2026 São Paulo GP). Verified in the committed [BP3_Q4 JSON output](../../outputs/qualifying_race_conversion/BP3_Q4_top_recoveries_and_losses.json): the record shows grid position 21, classified finish position 2 and 19 net places gained.
   2. **Sebastian Vettel** (`+18`, P20 → P2, 2019 German GP)
   3. **Kimi Antonelli** (`+18`, P19 → P1, 2026 Italian GP)
   4. **Max Verstappen** (`+18`, P20 → P2, 2021 Russian GP)
