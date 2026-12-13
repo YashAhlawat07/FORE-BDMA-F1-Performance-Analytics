@@ -34,7 +34,7 @@
 | **McLaren** | 841 | 23.567s | 24.590s | 5.000s | 897 | 56 (6.24%) | 23.810s | 110.559s |
 | **Racing Bulls** | 132 | 23.580s | **23.848s** | **3.847s** | 134 | 2 (1.49%) | 23.662s | 50.975s |
 
-- **Why Median Matters:** Including the 514 stops `> 60s` (primarily red-flag wait times, up to `3,069.017s` at the 2022 British GP Lap 1 red flag) inflates means substantially (e.g., Mercedes `24.032s` → `104.808s`). For the high-volume comparisons Mercedes, Red Bull, Ferrari and McLaren, medians shift by less than `0.3s` (Mercedes `23.180s` → `23.415s`). The `RB` row is an exception: its median shifts by `0.678s`, and it has only 72 primary stops.
+- **Why Median Matters:** Including the 514 stops `> 60s` (primarily red-flag wait times, up to `3,069.017s` at the 2022 British GP Lap 1 red flag) inflates means sharply. For the high-volume comparisons, mean pit-lane time rises by about `4.1x–4.5x` (Mercedes `24.032s` → `104.808s`; Red Bull `24.142s` → `100.773s`; Ferrari `24.259s` → `99.056s`; McLaren `24.590s` → `110.559s`). Some lower-volume constructor IDs show even larger inflation. For Mercedes, Red Bull, Ferrari and McLaren, medians shift by less than `0.3s`; the `RB` row is an exception, shifting by `0.678s` with only 72 primary stops.
 
 **Constructor-ID note:** `RB` (`constructorId: rb`) is a separate F1DB constructor record from **Red Bull** (`constructorId: red-bull`) and **Racing Bulls** (`constructorId: racing-bulls`). Do not combine these rows without an explicitly defined historical team-mapping method. The `RB` row's 72 primary stops are also a much smaller sample than the three leading high-volume teams.
 
