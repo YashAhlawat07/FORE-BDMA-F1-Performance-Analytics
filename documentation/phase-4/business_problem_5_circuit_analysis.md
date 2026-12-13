@@ -447,12 +447,12 @@ The ROAD category represents only seven races at one venue, so it is not a broad
 
 Rates below use actual starts as the denominator for podium, points-scoring and DNF rates. Actual starts are total entries less DNS and DNP entries.
 
-| Circuit type | Entries | Actual starts | Podium rate of starts | Points-scoring rate of starts | DNF rate of starts | Non-classified rate of entries |
-|---|---:|---:|---:|---:|---:|---:|
-| RACE | 3,720 | 3,691 | 14.87% | 49.58% | 12.92% | 14.03% |
-| STREET | 1,345 | 1,330 | 14.89% | 49.62% | 16.17% | 17.32% |
-| ROAD | 142 | 141 | 14.89% | 49.65% | 15.60% | 16.20% |
-| **Total** | **5,207** | **5,162** | — | — | **13.83%** | — |
+| Circuit type | Entries | Actual starts | DNF count | Podium rate of starts | Points-scoring rate of starts | DNF rate of starts | Non-classified entries | Non-classified rate of entries |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RACE | 3,720 | 3,691 | 477 | 14.87% | 49.58% | 12.92% | 522 | 14.03% |
+| STREET | 1,345 | 1,330 | 215 | 14.89% | 49.62% | 16.17% | 233 | 17.32% |
+| ROAD | 142 | 141 | 22 | 14.89% | 49.65% | 15.60% | 23 | 16.20% |
+| **Total** | **5,207** | **5,162** | **714** | — | — | **13.83%** | **778** | **14.95%** |
 
 The three circuit types have very similar podium and points-scoring rates in this pooled sample. The higher observed DNF rate for STREET and ROAD categories is descriptive only; circuit type is entangled with venue, season, car regulations and race events.
 
@@ -527,7 +527,7 @@ Generate charts only after executing and validating the real query outputs.
 
 ## 8. Managerial interpretation and recommendations
 
-If some circuit profiles consistently show lower classified-finish rates after accounting for season mix, teams could investigate reliability and preparation factors at those venues. If net position movement differs by profile, teams could examine whether qualifying position, pit strategy and race execution deserve different emphasis across venue types. The current dataset cannot isolate the cause or directly measure overtaking difficulty.
+The pooled results show very similar podium and points-scoring rates across the three circuit types, so circuit type alone offers limited separation on those outcomes in this dataset. STREET has a higher observed DNF rate than RACE (16.17% vs. 12.92% of actual starts), while ROAD is 15.60% but represents only seven races at one venue. DNF rates vary only slightly across lap-length bands (13.78%–13.90%) and more across turn-count bands (13.05%–14.68%). Teams should use these profiles as prompts for venue-specific review, then examine season, car, reliability and race-event context before changing preparation priorities. Net position movement is not an overtaking count, and the available data cannot isolate the cause of these differences.
 
 ## 9. Limitations
 
