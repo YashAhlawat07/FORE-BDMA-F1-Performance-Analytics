@@ -9,7 +9,7 @@
 
 **Decision supported:** Compare drivers using points contribution, points per start, top-10 consistency, classified-finish and DNF indicators, while recognising that car competitiveness affects every result. This analysis supports performance assessment; it does not independently determine recruitment or contract decisions.
 
-**MongoDB Queries:** `BP1_Q1`, `BP1_Q2`, `BP1_Q3`, `BP1_Q4` (outputs in `project/documentation/phase-3/outputs/`).
+**MongoDB Queries:** `BP1_Q1`, `BP1_Q2`, `BP1_Q3`, `BP1_Q4` (JSON exports: [`outputs/driver_performance/`](../../outputs/driver_performance/)).
 
 ---
 
@@ -41,8 +41,8 @@
 - **Consistent Scorers Without Frequent Wins:** **Carlos Sainz Jr.** (252 starts, 4 wins, 1,268.5 pts), **Sergio Pérez** (230 starts, 6 wins, 1,397 pts), and **Felipe Massa** (59 starts, 0 wins, **66.1%** top-10 rate, `stdDev = 3.64`) show strong points-scoring reliability despite limited wins.
 
 ### C. Season-by-Season Progression (`BP1_Q3`)
-- **Chart:** ![Driver Points & Efficiency](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp1_driver_points_and_efficiency.png)
-- **Season Trends:** ![Driver Season Trends](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp1_driver_season_trends.png)
+- **Chart:** ![Driver Points & Efficiency](../../visualisations/charts/bp1_driver_points_and_efficiency.png)
+- **Season Trends:** ![Driver Season Trends](../../visualisations/charts/bp1_driver_season_trends.png)
 
 ---
 
