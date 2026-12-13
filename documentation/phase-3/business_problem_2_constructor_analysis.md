@@ -26,7 +26,7 @@
 | 6 | **Force India** | 81 | 162 | 0 | 4 | 607.0 | 7.49 | 66.7% |
 
 ### B. Season-by-Season & Era Trends (`BP2_Q2` & `BP2_Q3`)
-- **Chart:** ![Constructor Points and Trends](file:///c:/Users/yasha/DBMS-Individual-Assignment-1/project/documentation/phase-3/charts/bp2_constructor_points_and_trends.png)
+- **Chart:** ![Constructor Points and Trends](../../visualisations/charts/bp2_constructor_points_and_trends.png)
 - **Era Shift (`2015–2021` vs. `2022–2026`):**
   - **Mercedes** dominated `2015–2021` (`~34+` pts/race in peak years), then declined in `2022–2026` (`~18.7` pts/race).
   - **Red Bull** and **McLaren** surged in `2022–2026`, with McLaren rising from midfield (`2015–2018`) to a championship contender in `2024–2026`.
