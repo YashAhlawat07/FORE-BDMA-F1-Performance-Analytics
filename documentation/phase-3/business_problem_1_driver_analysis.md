@@ -2,6 +2,13 @@
 
 **Central Question:** How can historical race results (`2015–2026`) evaluate driver performance, consistency, points accumulation, and season-by-season progression?  
 **Collections Used:** `race_results` (5,207 docs), `drivers` (59 docs).  
+
+## Managerial problem and decision supported
+
+**Managerial challenge:** Teams need to evaluate drivers beyond headline wins and podiums. Uneven points contributions, inconsistent finishes and non-finishes make it difficult to assess a driver's reliability and contribution to season-long team performance.
+
+**Decision supported:** Compare drivers using points contribution, points per start, top-10 consistency, classified-finish and DNF indicators, while recognising that car competitiveness affects every result. This analysis supports performance assessment; it does not independently determine recruitment or contract decisions.
+
 **MongoDB Queries:** `BP1_Q1`, `BP1_Q2`, `BP1_Q3`, `BP1_Q4` (outputs in `project/documentation/phase-3/outputs/`).
 
 ---
@@ -41,5 +48,5 @@
 
 ## 3. Interpretation, Recommendation & Limitations
 - **Finding → Interpretation:** Hamilton leads in total GP points (`3,725.5`) and top-10 consistency (`92.2%`), while Verstappen leads in wins (`76`), podiums (`141`), and average classified finish (`3.62`). Separating `DNF` from `DNS`/`DSQ` reveals that Verstappen's higher `DNF` count (`32` vs. Hamilton's `12`) partly explains why Hamilton edges him in total GP points despite fewer wins.
-- **Recommendation:** Team principals evaluating driver contracts should track **top-10 finish rate, classified finish rate, and `pointsPerStart`** alongside raw wins, as low-DNF consistency (e.g., Hamilton `4.7%`, Piastri `5.5%`, Norris `6.9%`) protects Constructors' Championship points.
+- **Recommendation:** Teams assessing driver performance should track **top-10 finish rate, classified-finish rate, DNF rate and `pointsPerStart`** alongside wins. These measures describe historical contribution and reliability, but should be interpreted alongside car competitiveness and team context.
 - **Limitation:** Driver performance is heavily confounded by car competitiveness; `race_results` does not isolate driver skill from constructor machinery, and `2019–2024` includes the +1 fastest-lap bonus point.
