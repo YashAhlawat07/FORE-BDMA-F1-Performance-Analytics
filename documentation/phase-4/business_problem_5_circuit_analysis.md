@@ -516,14 +516,17 @@ Differences in average positions gained across these bands are small. The slight
 - Do not create charts from hand-entered illustrative values; use the original query exports.
 
 
-## 7. Suggested visualisations
+## 7. Visualisations generated (local; repository files pending)
 
-- BP5_Q1: bar chart of Grand Prix count by circuit type; optionally show average turns and lap length separately.
-- BP5_Q2: grouped bars for classified-finish and podium rates by circuit type, with driver-entry sample sizes.
-- BP5_Q3: diverging bar chart of average net positions gained/lost by circuit type, with a zero reference line and sample sizes.
-- BP5_Q4: dot plot or heatmap of average positions gained by lap-length/turn-count group, showing sample sizes.
+The Phase 4 work generated six charts from the executed JSON outputs and checked the chart values against their source results:
 
-Generate charts only after executing and validating the real query outputs.
+- BP5_Q1: Grand Prix count and circuit profile by circuit type.
+- BP5_Q2: Outcomes and reliability rates by circuit type, with denominators and sample sizes.
+- BP5_Q3: Net grid-to-finish movement by circuit type.
+- BP5_Q4A: DNF rate and average net movement by lap-length band.
+- BP5_Q4B: DNF rate and average net movement by turn-count band.
+
+**Packaging note:** The six PNG files and five JSON source exports have not yet been committed to this repository branch. Add the original files from the local Phase 4 output/chart folders; do not recreate them from manually entered values.
 
 ## 8. Managerial interpretation and recommendations
 
