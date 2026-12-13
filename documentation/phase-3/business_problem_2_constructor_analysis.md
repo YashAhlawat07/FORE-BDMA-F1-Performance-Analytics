@@ -9,7 +9,7 @@
 
 **Decision supported:** Benchmark constructor points and results per race, points-scoring entry frequency, and the balance of contributions across both drivers. Historical results do not reveal budgets, cost-cap efficiency or financial return.
 
-**MongoDB Queries:** `BP2_Q1`, `BP2_Q2`, `BP2_Q3`, `BP2_Q4`.
+**MongoDB Queries:** `BP2_Q1`–`BP2_Q4` (JSON exports: [`outputs/constructor_performance/`](../../outputs/constructor_performance/)).
 
 ---
 
