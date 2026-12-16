@@ -1,32 +1,26 @@
-# Team Members and Responsibilities
+# Team Members and Project Workstreams
 
-**Course:** Big Data Management & Analytics (BDMA) — PGDM (BDA), FORE School of Management, New Delhi
+**Course:** Big Data Management & Analytics (BDMA) — PGDM (BDA), FORE School of Management, New Delhi  
+**Project:** Formula 1 Performance Analytics — Group 8
 
-## 1. Group Members & Proposed Work Allocation
+## Approved group
 
-> *These are the **proposed** responsibilities based on the current project plan. Group members may update them as needed. All five members must understand the full project for the academic viva.*
+The project team consists of the following five members. The group has confirmed that its five-member composition was approved for this project.
 
-| Name | Roll Number | GitHub Username | Proposed Responsibility |
-|---|---|---|---|
-| **Yash Ahlawat** | `075054` | `@YashAhlawat07` *(Owner)* | Project coordination, database design, MongoDB integration and overall review |
-| **Bhanu Priya** | `065019` | *[Pending username]* | Dataset source verification, data documentation and data dictionary |
-| **Saahil Srivastava** | `075038` | *[Pending username]* | Data-quality assessment, cleaning methodology and validation |
-| **Shreya Khandelwal** | `075044` | *[Pending username]* | MongoDB aggregation queries and analytical outputs |
-| **Arpit Ganotra** | `075012` | *[Pending username]* | Business interpretation, recommendations and presentation |
+| Name | Roll number | Project workstream |
+|---|---:|---|
+| **Yash Ahlawat** | `075054` | Project coordination, database design, MongoDB integration and overall review |
+| **Bhanu Priya** | `065019` | Dataset source verification and data documentation |
+| **Saahil Srivastava** | `075038` | Data-quality assessment and validation |
+| **Shreya Khandelwal** | `075044` | MongoDB aggregation queries and analytical outputs |
+| **Arpit Ganotra** | `075012` | Business interpretation, recommendations and presentation |
 
----
+These are the group's planned workstreams and do not independently certify individual contribution volume. All members should be prepared to explain the complete dataset, MongoDB model, analytical methods, findings and limitations during the viva.
 
-## 2. Contribution Tracking Template
+## Contribution evidence
 
-| Date | Member | Branch / PR | Completed Work Summary | Verified By |
-|---|---|---|---|---|
-| 2026-12-13 | Yash Ahlawat | `main` | Initialised private group repo and published Phase 1–3 artefacts | Group review pending |
-| *TBD* | Bhanu Priya | *feature/...* | *Record completed work here* | — |
-| *TBD* | Saahil Srivastava | *feature/...* | *Record completed work here* | — |
-| *TBD* | Shreya Khandelwal | *feature/...* | *Record completed work here* | — |
-| *TBD* | Arpit Ganotra | *feature/...* | *Record completed work here* | — |
+The repository preserves project artefacts, query outputs, documentation and Git history. Individual contribution claims should be supported by the actual work completed and reviewed by the group; no placeholder dates, branches or unverified GitHub usernames are presented as evidence here.
 
----
+## Acknowledgement
 
-## 3. Acknowledgement
-We thank our BDMA faculty at FORE School of Management for guidance on MongoDB data modelling and analytical rigour, and Marcel Overdijk & contributors for maintaining the open-source F1DB dataset under CC BY 4.0.
+We thank the BDMA faculty at FORE School of Management for guidance on MongoDB data modelling and analytical rigour, and Marcel Overdijk and contributors for maintaining the open-source F1DB dataset under CC BY 4.0.
