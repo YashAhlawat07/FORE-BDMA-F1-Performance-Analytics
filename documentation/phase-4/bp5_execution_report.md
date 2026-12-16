@@ -2,34 +2,41 @@
 
 **Project:** Formula 1 Performance Analytics: Driver, Constructor and Race Strategy Analysis  
 **Business Problem:** BP5 — Circuit Characteristics and Their Influence on Race Outcomes  
-**Database:** `f1_analytics_2015_2026` (`127.0.0.1:27017`, MongoDB `8.0.4`)  
-**Period:** 2015–2026 inclusive (`256` Grands Prix)
+**Database:** `f1_analytics_2015_2026` (MongoDB Community Server 8.0.4)  
+**Period:** 2015–2026 inclusive (256 Grands Prix)
 
 ---
 
 ## 1. Pre-Analysis Database Verification
+
 Verified directly against `f1_analytics_2015_2026` prior to running BP5 ([`bp5_pre_analysis_verification.json`](../../outputs/circuit_characteristics/bp5_pre_analysis_verification.json)):
-- **Total Documents:** **27,848** across all **9** collections (`drivers`: 59, `constructors`: 23, `circuits`: 33, `races`: 256, `race_results`: 5,207, `qualifying_results`: 5,190, `pit_stops`: 9,117, `driver_standings`: 5,364, `constructor_standings`: 2,599).
-- **Indexes:** **17** user-created indexes (+9 `_id_` indexes) intact.
-- **Join Integrity (`race_results.raceId` → `races.id`):** **0** orphan documents.
-- **Field & Null Checks:** `races.circuitType`, `races.courseLength`, `races.turns` have **0** nulls. In `race_results`, `positionNumber` is null in `778` rows (`714` DNF, `43` DNS, `17` DSQ, `2` DNP, `2` NC), and `gridPositionNumber` is null in `147` rows.
 
----
+- **Total documents:** 27,848 across nine collections.
+- **Indexes:** 17 user-created indexes (+9 `_id_` indexes) intact.
+- **Join integrity (`race_results.raceId` → `races.id`):** zero orphan documents.
+- **Field and null checks:** `races.circuitType`, `races.courseLength` and `races.turns` have zero nulls. In `race_results`, `positionNumber` is null in 778 rows (714 DNF, 43 DNS, 17 DSQ, 2 DNP, 2 NC), and `gridPositionNumber` is null in 147 rows.
 
-## 2. Specification Note & Execution Method
-- **Local Spec Availability:** `documentation/phase-4/business_problem_5_circuit_analysis.md` and `BP5_work_log_and_handover.md` were not present in the local workspace (as noted in instructions, the separate GitHub draft PR was not touched). Therefore, `BP5_Q1` through `BP5_Q4A/B` were authored directly from Section 5 requirements and validated against live database distributions.
-- **Execution Method:** Executed read-only via [`phase4_bp5_run.py`](../../scripts/phase4/phase4_bp5_run.py) against `127.0.0.1:27017` (all pipelines are also Compass-ready in [`bp5_query_library.md`](./bp5_query_library.md)).
+## 2. Specification and Execution Method
 
----
+- **Specification:** The BP5 specification and work log are committed in [`business_problem_5_circuit_analysis.md`](./business_problem_5_circuit_analysis.md) and [`BP5_work_log_and_handover.md`](./BP5_work_log_and_handover.md).
+- **Execution:** Read-only execution via [`phase4_bp5_run.py`](../../scripts/phase4/phase4_bp5_run.py) against the local MongoDB database. The corresponding pipelines are documented in [`bp5_query_library.md`](./bp5_query_library.md) for inspection and reproduction in MongoDB Compass.
 
-## 3. Query Execution & Reconciliation Status
+## 3. Query Execution and Reconciliation
 
-| Query ID | Source Collection(s) | Output Rows | Status | Output File |
+| Query ID | Source collection(s) | Output rows | Status | Output file |
 |---|---|---:|---|---|
-| `BP5_Q1_circuit_characteristics` | `races` | 3 | **PASS** (256 races reconciled) | [`BP5_Q1_circuit_characteristics.json`](../../outputs/circuit_characteristics/BP5_Q1_circuit_characteristics.json) |
-| `BP5_Q2_circuit_type_race_outcomes` | `race_results` + `races` | 3 | **PASS** (5,207 entries reconciled) | [`BP5_Q2_circuit_type_race_outcomes.json`](../../outputs/circuit_characteristics/BP5_Q2_circuit_type_race_outcomes.json) |
-| `BP5_Q3_circuit_type_position_changes` | `race_results` + `races` | 3 | **PASS** (4,319 valid classified starts) | [`BP5_Q3_circuit_type_position_changes.json`](../../outputs/circuit_characteristics/BP5_Q3_circuit_type_position_changes.json) |
-| `BP5_Q4A_track_length_bands` | `race_results` + `races` | 3 | **PASS** (256 races, 5,207 entries) | [`BP5_Q4A_track_length_bands.json`](../../outputs/circuit_characteristics/BP5_Q4A_track_length_bands.json) |
-| `BP5_Q4B_turn_count_bands` | `race_results` + `races` | 3 | **PASS** (256 races, 5,207 entries) | [`BP5_Q4B_turn_count_bands.json`](../../outputs/circuit_characteristics/BP5_Q4B_turn_count_bands.json) |
+| `BP5_Q1_circuit_characteristics` | `races` | 3 | **PASS** (256 races reconciled) | [JSON](../../outputs/circuit_characteristics/BP5_Q1_circuit_characteristics.json) |
+| `BP5_Q2_circuit_type_race_outcomes` | `race_results` + `races` | 3 | **PASS** (5,207 entries reconciled) | [JSON](../../outputs/circuit_characteristics/BP5_Q2_circuit_type_race_outcomes.json) |
+| `BP5_Q3_circuit_type_position_changes` | `race_results` + `races` | 3 | **PASS** (4,319 valid classified starts) | [JSON](../../outputs/circuit_characteristics/BP5_Q3_circuit_type_position_changes.json) |
+| `BP5_Q4A_track_length_bands` | `race_results` + `races` | 3 | **PASS** (256 races, 5,207 entries) | [JSON](../../outputs/circuit_characteristics/BP5_Q4A_track_length_bands.json) |
+| `BP5_Q4B_turn_count_bands` | `race_results` + `races` | 3 | **PASS** (256 races, 5,207 entries) | [JSON](../../outputs/circuit_characteristics/BP5_Q4B_turn_count_bands.json) |
 
-*(Combined export: [`bp5_summary.json`](../../outputs/circuit_characteristics/bp5_summary.json))*
+Combined export: [`bp5_summary.json`](../../outputs/circuit_characteristics/bp5_summary.json).
+
+## 4. Interpretation Safeguards
+
+- Podium, points-scoring and DNF rates use actual starts (entries less DNS and DNP); non-classified rate uses all entries.
+- `positionsGained = gridPositionNumber - positionNumber`; it is net movement, not a count of overtakes.
+- DNF is not interchangeable with DNS, DNP, DSQ or NC.
+- Circuit type is confounded with venue, season, regulation, car performance and race events; results are descriptive, not causal.
+- ROAD contains only seven Grands Prix at one venue and should not be generalised.
